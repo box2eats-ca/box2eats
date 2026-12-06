@@ -7,6 +7,9 @@
 //
 // To send email: set RESEND_API_KEY and CONTACT_TO in the environment.
 // To route into GoHighLevel instead: POST the payload to GHL_WEBHOOK_URL.
+// To route into the client's JotForm account: set JOTFORM_CONTACT_FORM_ID.
+
+import { submitToJotform, CONTACT_FIELD_MAP } from "@/lib/jotform";
 
 type ContactPayload = {
   name?: string;
@@ -51,7 +54,15 @@ Phone: ${body.phone || "-"}
 ${body.message}`;
 
   try {
-    // Preferred: GoHighLevel webhook, if configured.
+    // First choice: the client's JotForm account, if a form ID is configured.
+    // Fires the form's own notification emails. Throws on failure so we fail
+    // closed rather than fall through to another provider.
+    if (process.env.JOTFORM_CONTACT_FORM_ID) {
+      await submitToJotform(process.env.JOTFORM_CONTACT_FORM_ID, CONTACT_FIELD_MAP, body);
+      return Response.json({ ok: true });
+    }
+
+    // Next: GoHighLevel webhook, if configured.
     if (process.env.GHL_WEBHOOK_URL) {
       const res = await fetch(process.env.GHL_WEBHOOK_URL, {
         method: "POST",
@@ -87,7 +98,7 @@ ${body.message}`;
     // reaches no inbox. In development, log and accept so the form is testable.
     if (process.env.NODE_ENV === "production") {
       console.error(
-        "[contact] no email provider configured (set RESEND_API_KEY or GHL_WEBHOOK_URL)"
+        "[contact] no provider configured (set JOTFORM_CONTACT_FORM_ID, GHL_WEBHOOK_URL or RESEND_API_KEY)"
       );
       return Response.json(
         {

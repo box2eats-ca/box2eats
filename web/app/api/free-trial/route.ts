@@ -6,7 +6,11 @@
 // GoHighLevel (GHL_WEBHOOK_URL) if configured, otherwise email via Resend
 // (RESEND_API_KEY). With no provider in production we FAIL CLOSED so we never
 // tell a visitor they are booked while the lead reaches no inbox. In
-// development we log and accept so the form is testable.
+// development we log and accept so the form is testable. The preferred provider
+// is the client's JotForm account (set JOTFORM_FREE_TRIAL_FORM_ID), tried ahead
+// of GHL and Resend.
+
+import { submitToJotform, FREE_TRIAL_FIELD_MAP } from "@/lib/jotform";
 
 type FreeTrialPayload = {
   name?: string;
@@ -57,7 +61,15 @@ Preferred location: ${body.location}
 Program of interest: ${body.program || "Not sure yet"}`;
 
   try {
-    // Preferred: GoHighLevel webhook, if configured.
+    // First choice: the client's JotForm account, if a form ID is configured.
+    // Fires the form's own notification emails. Throws on failure so we fail
+    // closed rather than fall through to another provider.
+    if (process.env.JOTFORM_FREE_TRIAL_FORM_ID) {
+      await submitToJotform(process.env.JOTFORM_FREE_TRIAL_FORM_ID, FREE_TRIAL_FIELD_MAP, body);
+      return Response.json({ ok: true });
+    }
+
+    // Next: GoHighLevel webhook, if configured.
     if (process.env.GHL_WEBHOOK_URL) {
       const res = await fetch(process.env.GHL_WEBHOOK_URL, {
         method: "POST",
@@ -91,7 +103,7 @@ Program of interest: ${body.program || "Not sure yet"}`;
     // No provider configured. Fail closed in production.
     if (process.env.NODE_ENV === "production") {
       console.error(
-        "[free-trial] no lead provider configured (set GHL_WEBHOOK_URL or RESEND_API_KEY)"
+        "[free-trial] no lead provider configured (set JOTFORM_FREE_TRIAL_FORM_ID, GHL_WEBHOOK_URL or RESEND_API_KEY)"
       );
       return Response.json(
         {
