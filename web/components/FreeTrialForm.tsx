@@ -24,10 +24,23 @@ const PROGRAM_OPTIONS = [
 
 type Status = "idle" | "sending" | "error";
 
-export default function FreeTrialForm({ compact = false }: { compact?: boolean }) {
+export default function FreeTrialForm({
+  compact = false,
+  dark = false,
+}: {
+  compact?: boolean;
+  dark?: boolean;
+}) {
   const router = useRouter();
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+
+  // Field/label styling adapts to the surface the form sits on: light by
+  // default, or a dark surface (/free-class reserve card) when `dark`.
+  const labelCls = `mb-1 block text-sm font-semibold${dark ? " text-white" : ""}`;
+  const fieldCls = dark
+    ? "w-full rounded border border-white/25 bg-white/[0.06] px-3 py-2 text-base text-white outline-none transition [color-scheme:dark] placeholder:text-white/40 focus:border-white focus-visible:ring-2 focus-visible:ring-white/60"
+    : "w-full rounded border border-black/20 bg-white px-3 py-2 text-base text-neutral-900 outline-none focus:border-black focus-visible:ring-2 focus-visible:ring-black/50";
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -58,22 +71,16 @@ export default function FreeTrialForm({ compact = false }: { compact?: boolean }
   return (
     <form onSubmit={onSubmit} className="space-y-4 text-left">
       <div className={compact ? "space-y-4" : "grid gap-4 sm:grid-cols-2"}>
-        <Field name="name" label="Name" required autoComplete="name" />
-        <Field name="email" label="Email" type="email" required autoComplete="email" inputMode="email" />
+        <Field name="name" label="Name" required autoComplete="name" labelCls={labelCls} fieldCls={fieldCls} />
+        <Field name="email" label="Email" type="email" required autoComplete="email" inputMode="email" labelCls={labelCls} fieldCls={fieldCls} />
       </div>
       <div className={compact ? "space-y-4" : "grid gap-4 sm:grid-cols-2"}>
-        <Field name="phone" label="Phone" type="tel" required autoComplete="tel" inputMode="tel" />
+        <Field name="phone" label="Phone" type="tel" required autoComplete="tel" inputMode="tel" labelCls={labelCls} fieldCls={fieldCls} />
         <div>
-          <label htmlFor="location" className="mb-1 block text-sm font-semibold">
+          <label htmlFor="location" className={labelCls}>
             Preferred location <span style={{ color: RED }}>*</span>
           </label>
-          <select
-            id="location"
-            name="location"
-            required
-            defaultValue=""
-            className="w-full rounded border border-black/20 bg-white px-3 py-2 text-base text-neutral-900 outline-none focus:border-black focus-visible:ring-2 focus-visible:ring-black/50"
-          >
+          <select id="location" name="location" required defaultValue="" className={fieldCls}>
             <option value="" disabled>
               Choose a gym
             </option>
@@ -86,15 +93,10 @@ export default function FreeTrialForm({ compact = false }: { compact?: boolean }
         </div>
       </div>
       <div>
-        <label htmlFor="program" className="mb-1 block text-sm font-semibold">
+        <label htmlFor="program" className={labelCls}>
           Program of interest
         </label>
-        <select
-          id="program"
-          name="program"
-          defaultValue={PROGRAM_OPTIONS[0]}
-          className="w-full rounded border border-black/20 bg-white px-3 py-2 text-base text-neutral-900 outline-none focus:border-black focus-visible:ring-2 focus-visible:ring-black/50"
-        >
+        <select id="program" name="program" defaultValue={PROGRAM_OPTIONS[0]} className={fieldCls}>
           {PROGRAM_OPTIONS.map((p) => (
             <option key={p} value={p}>
               {p}
@@ -117,7 +119,7 @@ export default function FreeTrialForm({ compact = false }: { compact?: boolean }
       >
         {status === "sending" ? "Booking..." : "Book My Free Class"}
       </button>
-      <p className="text-xs text-black/50">
+      <p className={`text-xs ${dark ? "text-white/60" : "text-black/50"}`}>
         After booking you will complete a quick waiver. Your first group class is free.
       </p>
     </form>
@@ -131,6 +133,8 @@ function Field({
   required = false,
   autoComplete,
   inputMode,
+  labelCls,
+  fieldCls,
 }: {
   name: string;
   label: string;
@@ -138,10 +142,12 @@ function Field({
   required?: boolean;
   autoComplete?: string;
   inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"];
+  labelCls: string;
+  fieldCls: string;
 }) {
   return (
     <div>
-      <label htmlFor={name} className="mb-1 block text-sm font-semibold">
+      <label htmlFor={name} className={labelCls}>
         {label} {required && <span style={{ color: RED }}>*</span>}
       </label>
       <input
@@ -151,7 +157,7 @@ function Field({
         required={required}
         autoComplete={autoComplete}
         inputMode={inputMode}
-        className="w-full rounded border border-black/20 px-3 py-2 text-base text-neutral-900 outline-none focus:border-black focus-visible:ring-2 focus-visible:ring-black/50"
+        className={fieldCls}
       />
     </div>
   );
