@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Hero from "@/components/Hero";
 import Section from "@/components/Section";
 import PricingCTA from "@/components/PricingCTA";
-import FamilyCalculator from "@/components/FamilyCalculator";
+import PricingStepper from "@/components/PricingStepper";
 import FaqAccordion from "@/components/FaqAccordion";
-import { INDIVIDUAL, FAMILY, GST_NOTE, money } from "@/content/pricing";
+import { FAMILY, GST_NOTE } from "@/content/pricing";
 import { SITE } from "@/content/nav";
 
 const RED = "#E11D2A";
@@ -59,70 +58,7 @@ export default function MembershipsPage() {
         intro={FAMILY.blurb}
         className="border-b border-neutral-200"
       >
-        <div className="grid gap-6 lg:grid-cols-2">
-          {/* Individual plan */}
-          <div className="flex flex-col rounded-xl border border-neutral-200 bg-white p-6 shadow-[0_2px_16px_rgba(0,0,0,0.06)] sm:p-8">
-            <h3 className="text-xl font-black uppercase tracking-tight">Individual membership</h3>
-            <div className="mt-4 flex items-baseline gap-2">
-              <span className="text-5xl font-black tabular-nums">${INDIVIDUAL.price}</span>
-              <span className="text-neutral-500">
-                / {INDIVIDUAL.period} {INDIVIDUAL.gstLabel}
-              </span>
-            </div>
-            <ul className="mt-6 space-y-3">
-              {INDIVIDUAL.features.map((f) => (
-                <li key={f} className="flex items-start gap-3 text-neutral-700">
-                  <span aria-hidden className="mt-0.5 text-sm font-black" style={{ color: RED }}>
-                    ✓
-                  </span>
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href={SITE.freeClass}
-                className="rounded px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:brightness-110"
-                style={{ backgroundColor: RED }}
-              >
-                Start With A Free Class
-              </Link>
-              <a
-                href={SITE.membershipCheckout}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded border border-neutral-300 px-6 py-3 text-sm font-bold uppercase tracking-wide text-neutral-900 transition hover:bg-neutral-100"
-              >
-                Join Now
-              </a>
-            </div>
-          </div>
-
-          {/* Family table + calculator */}
-          <div className="space-y-6">
-            <div className="overflow-hidden rounded-xl border border-neutral-200">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-neutral-100 text-xs uppercase tracking-wide text-neutral-500">
-                  <tr>
-                    <th className="px-4 py-3 font-semibold">Family members</th>
-                    <th className="px-4 py-3 font-semibold">Monthly total</th>
-                    <th className="px-4 py-3 font-semibold">Average per person</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-neutral-200">
-                  {FAMILY.rows.map((r) => (
-                    <tr key={r.members}>
-                      <td className="px-4 py-3 font-semibold tabular-nums">{r.members}</td>
-                      <td className="px-4 py-3 tabular-nums">${money(r.monthly)}</td>
-                      <td className="px-4 py-3 tabular-nums">${money(r.perPerson)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <FamilyCalculator />
-          </div>
-        </div>
+        <PricingStepper />
         <p className="mt-6 text-xs text-neutral-500">{GST_NOTE}</p>
       </Section>
 
