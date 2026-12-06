@@ -1,6 +1,7 @@
 import Hero from "@/components/Hero";
 import ThreeGyms from "@/components/ThreeGyms";
 import GetStarted from "@/components/GetStarted";
+import ExpectAccordion, { type ExpectFaq } from "@/components/ExpectAccordion";
 import type { PageContent, ContentBlock } from "@/content/types";
 
 type ProgramPageProps = {
@@ -55,6 +56,74 @@ function firstParagraph(blocks: ContentBlock[]): ContentBlock | undefined {
   return blocks.find((b) => b.tag === "p" && b.t.length > 40);
 }
 
+type Benefit = { title: string; body: string };
+type ParsedExpect = {
+  heading?: string;
+  droppedName?: string;
+  intro: string[];
+  benefits: Benefit[];
+  faqs: ExpectFaq[];
+  tail: ContentBlock[];
+};
+
+/**
+ * Parse the cleaned "What To Expect" blocks into a scannable structure (design
+ * agent's Option 1): a section heading, an optional intro, numbered benefit
+ * cards and an FAQ accordion. Data-driven, no hand-written copy.
+ *
+ * - The content leads with two H2s: a program-name repeat and a "Built to ..."
+ *   heading. With two or more leading H2s the first is dropped as redundant and
+ *   the last is the section heading.
+ * - After the heading, consecutive paragraphs are the intro.
+ * - An H3/H4 followed by a paragraph is a benefit, or an FAQ when the heading
+ *   ends in "?". Anything that does not pair up (orphan headings, lists, stray
+ *   paragraphs, extra H2s) falls through to `tail` and is rendered as prose, so
+ *   nothing is ever dropped.
+ */
+function parseExpect(body: ContentBlock[]): ParsedExpect {
+  let i = 0;
+  const leadH2: ContentBlock[] = [];
+  while (i < body.length && body[i].tag === "h2") {
+    leadH2.push(body[i]);
+    i++;
+  }
+  let heading: string | undefined;
+  let droppedName: string | undefined;
+  if (leadH2.length >= 2) {
+    droppedName = leadH2[0].t;
+    heading = leadH2[leadH2.length - 1].t;
+  } else if (leadH2.length === 1) {
+    heading = leadH2[0].t;
+  }
+
+  const intro: string[] = [];
+  while (i < body.length && body[i].tag === "p") {
+    intro.push(body[i].t);
+    i++;
+  }
+
+  const benefits: Benefit[] = [];
+  const faqs: ExpectFaq[] = [];
+  const tail: ContentBlock[] = [];
+  for (; i < body.length; i++) {
+    const b = body[i];
+    const next = body[i + 1];
+    const isHeading = b.tag === "h3" || b.tag === "h4";
+    if (isHeading && next && next.tag === "p") {
+      if (b.t.trim().endsWith("?")) {
+        faqs.push({ q: b.t.trim(), a: next.t.trim() });
+      } else {
+        benefits.push({ title: b.t.trim(), body: next.t.trim() });
+      }
+      i++;
+    } else {
+      tail.push(b);
+    }
+  }
+
+  return { heading, droppedName, intro, benefits, faqs, tail };
+}
+
 export default function ProgramPage({
   content,
   audience,
@@ -68,6 +137,19 @@ export default function ProgramPage({
   // When a custom hero subtitle is supplied the hero no longer carries the lead
   // paragraph, so keep it in the body rather than dropping it.
   const body = heroSubtitle ? blocks : blocks.filter((b) => b !== lead);
+  const expect = parseExpect(body);
+  const faqJsonLd =
+    expect.faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: expect.faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }
+      : null;
   const hero = heroImage ?? content.images[0];
   const gallery = content.images.slice(1, 4);
 
@@ -98,11 +180,63 @@ export default function ProgramPage({
       )}
 
       <section className="border-t border-neutral-200 bg-white text-black">
-        <div className="mx-auto max-w-3xl px-5 py-16 sm:py-20">
+        {faqJsonLd && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+          />
+        )}
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
           <p className="mb-3 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
             What To Expect
           </p>
-          <Prose blocks={body} />
+
+          {expect.heading && (
+            <h2 className="max-w-[760px] text-3xl font-black uppercase tracking-tight text-balance sm:text-4xl">
+              {expect.heading}
+            </h2>
+          )}
+
+          {expect.intro.length > 0 && (
+            <div className="mt-5 max-w-[760px] space-y-4 text-lg leading-relaxed text-neutral-700">
+              {expect.intro.map((t, i) => (
+                <p key={i}>{t}</p>
+              ))}
+            </div>
+          )}
+
+          {expect.benefits.length > 0 && (
+            <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {expect.benefits.map((b, i) => (
+                <article key={i} className="b2f-expect-card">
+                  <span className="b2f-expect-num" aria-hidden>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="font-display text-lg font-semibold uppercase leading-tight tracking-[0.005em] text-neutral-900 text-balance">
+                    {b.title}
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-neutral-600 text-pretty">
+                    {b.body}
+                  </p>
+                </article>
+              ))}
+            </div>
+          )}
+
+          {expect.faqs.length > 0 && (
+            <div className="mt-14">
+              <h3 className="mb-2 font-display text-2xl font-semibold uppercase tracking-tight text-neutral-900 sm:text-[26px]">
+                Common Questions
+              </h3>
+              <ExpectAccordion items={expect.faqs} />
+            </div>
+          )}
+
+          {expect.tail.length > 0 && (
+            <div className="mt-12 max-w-3xl">
+              <Prose blocks={expect.tail} />
+            </div>
+          )}
         </div>
       </section>
 

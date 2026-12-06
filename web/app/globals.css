@@ -126,3 +126,77 @@ html {
     border-width: 0 36px 36px 0;
   }
 }
+
+/* "What To Expect" numbered benefit cards: a chamfered top-left corner with a
+   red corner-triangle hugging the cut. No border-radius. */
+.b2f-expect-card {
+  --cut: 46px;
+  position: relative;
+  background: #f4f4f4;
+  padding: 46px 34px 40px;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+}
+.b2f-expect-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--cut);
+  height: var(--cut);
+  background: #e11d2a;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+.b2f-expect-num {
+  display: block;
+  font-family: var(--font-oswald), sans-serif;
+  font-weight: 700;
+  font-size: clamp(40px, 5vw, 54px);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: #171717;
+  margin-bottom: 18px;
+}
+
+/* "What To Expect" FAQ accordion: a plus/minus indicator (no icon set, no
+   emoji). The vertical bar collapses when the panel is open. */
+.b2f-faq-ind {
+  position: relative;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+}
+.b2f-faq-ind::before,
+.b2f-faq-ind::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: #171717;
+  transform: translate(-50%, -50%);
+}
+.b2f-faq-ind::before {
+  width: 18px;
+  height: 2px;
+}
+.b2f-faq-ind::after {
+  width: 2px;
+  height: 18px;
+  transition: transform 0.2s ease;
+}
+.b2f-faq-btn:hover .b2f-faq-ind::before,
+.b2f-faq-btn:hover .b2f-faq-ind::after {
+  background: #e11d2a;
+}
+.b2f-faq-ind-open::before,
+.b2f-faq-ind-open::after {
+  background: #e11d2a;
+}
+.b2f-faq-ind-open::after {
+  transform: translate(-50%, -50%) scaleY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .b2f-faq-ind::after {
+    transition: none;
+  }
+}
