@@ -187,12 +187,18 @@ export default function Page() {
       </Section>
 
       {/* How to join the competitive team */}
-      <Section
-        dark
-        eyebrow="How To Join The Fight Team"
-        title="How To Join The Competitive Team"
-        intro="There is no shortcut and no pressure. It starts the same way it starts for everyone."
-      >
+      <Section>
+        <div className="mb-10 max-w-3xl">
+          <p className="mb-2 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
+            How To Join The Fight Team
+          </p>
+          <h2 className="text-3xl font-black uppercase tracking-tight text-neutral-900 sm:text-4xl">
+            How To Join The Competitive Team
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-neutral-600">
+            There is no shortcut and no pressure. It starts the same way it starts for everyone.
+          </p>
+        </div>
         <ol className="grid grid-cols-1 gap-5 sm:grid-cols-3">
           {[
             [
@@ -210,13 +216,13 @@ export default function Page() {
           ].map(([title, body], i) => (
             <li
               key={title}
-              className="relative overflow-hidden border border-white/10 bg-white/5 p-6"
+              className="relative overflow-hidden border border-white/10 bg-[#111] p-6"
               style={{ clipPath: CARD_CHAMFER }}
             >
               <div className="mb-3 text-3xl font-black" style={{ color: RED }}>
                 {i + 1}
               </div>
-              <h3 className="text-lg font-bold uppercase tracking-tight">{title}</h3>
+              <h3 className="text-lg font-bold uppercase tracking-tight text-white">{title}</h3>
               <p className="mt-2 text-base leading-relaxed text-white/75">{body}</p>
             </li>
           ))}

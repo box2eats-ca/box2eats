@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { LOCATIONS } from "@/content/locations";
 import { SITE } from "@/content/nav";
@@ -36,14 +37,24 @@ export default function ThreeGyms({
           {LOCATIONS.map((l) => (
             <div
               key={l.slug}
-              className={`relative flex flex-col overflow-hidden border p-6 ${card}`}
+              className={`relative flex flex-col overflow-hidden border ${card}`}
               style={{ clipPath: "polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 18px)" }}
             >
-              <h3 className="text-xl font-black uppercase tracking-tight" style={{ color: RED }}>
-                {l.city}
-              </h3>
-              <p className={`mt-2 flex-1 text-sm ${sub}`}>{l.address}</p>
-              <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
+              <div className="relative w-full bg-neutral-900" style={{ aspectRatio: "16 / 10" }}>
+                <Image
+                  src={l.exterior}
+                  alt={`${l.name} gym exterior`}
+                  fill
+                  sizes="(min-width: 640px) 33vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="text-xl font-black uppercase tracking-tight" style={{ color: RED }}>
+                  {l.city}
+                </h3>
+                <p className={`mt-2 flex-1 text-sm ${sub}`}>{l.address}</p>
+                <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
                 <Link
                   href={`/locations/${l.slug}`}
                   aria-label={`${l.city} gym details`}
@@ -67,6 +78,7 @@ export default function ThreeGyms({
                 >
                   Call
                 </a>
+                </div>
               </div>
             </div>
           ))}

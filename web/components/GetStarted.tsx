@@ -20,26 +20,28 @@ export default function GetStarted({
     ["Come train", "Show up a few minutes early and a coach will get you set up."],
   ];
   return (
-    <section className="bg-neutral-950 text-white">
+    <section className="bg-white text-black">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
         <div className="mb-10 max-w-3xl">
           <p className="mb-2 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
             Start Here
           </p>
-          <h2 className="text-3xl font-black uppercase tracking-tight sm:text-4xl">{title}</h2>
-          <p className="mt-4 text-base leading-relaxed text-white/70">{intro}</p>
+          <h2 className="text-3xl font-black uppercase tracking-tight text-neutral-900 sm:text-4xl">
+            {title}
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-neutral-600">{intro}</p>
         </div>
         <ol className="grid gap-6 sm:grid-cols-3">
           {steps.map(([h, p], i) => (
             <li
               key={h}
-              className="relative overflow-hidden border border-white/15 bg-black p-6"
+              className="relative overflow-hidden border border-white/10 bg-[#111] p-6"
               style={{ clipPath: "polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 18px)" }}
             >
               <span className="text-3xl font-black" style={{ color: RED }}>
                 {i + 1}
               </span>
-              <h3 className="mt-3 text-lg font-black uppercase tracking-tight">{h}</h3>
+              <h3 className="mt-3 text-lg font-black uppercase tracking-tight text-white">{h}</h3>
               <p className="mt-2 text-sm text-white/70">{p}</p>
             </li>
           ))}
