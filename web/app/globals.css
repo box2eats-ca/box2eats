@@ -147,3 +147,25 @@ html {
   color: #171717;
   margin-bottom: 18px;
 }
+
+/* /locations tabbed gym switcher: the feature panel eases in once the switcher
+   enhances (plays on the active panel at load; tab swaps after are instant).
+   Honours reduced motion. */
+@keyframes b2f-gympanel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.b2f-gympanel-in {
+  animation: b2f-gympanel-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .b2f-gympanel-in {
+    animation: none;
+  }
+}

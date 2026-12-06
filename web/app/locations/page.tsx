@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Hero from "@/components/Hero";
-import ThreeGyms from "@/components/ThreeGyms";
+import LocationsGyms from "./LocationsGyms";
 import GetStarted from "@/components/GetStarted";
 import { SITE } from "@/content/nav";
 
@@ -26,7 +26,7 @@ export default function LocationsPage() {
         minH="58vh"
       />
 
-      <ThreeGyms />
+      <LocationsGyms />
 
       <GetStarted />
     </>
