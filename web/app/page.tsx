@@ -5,7 +5,7 @@ import Section from "@/components/Section";
 import PricingCTA from "@/components/PricingCTA";
 import HomeHero from "@/components/HomeHero";
 import PricingStepper from "@/components/PricingStepper";
-import FaqAccordion from "@/components/FaqAccordion";
+import FaqDark from "@/components/FaqDark";
 import HomeFreeClassSplit from "@/components/HomeFreeClassSplit";
 import { PROGRAMS } from "@/content/programs";
 import { SITE } from "@/content/nav";
@@ -278,18 +278,36 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 13. FAQ */}
-      <section id="faq" className="scroll-mt-24 bg-white text-black">
+      {/* 13. FAQ (dark, two-column: red panel + accordion) */}
+      <section id="faq" className="scroll-mt-24 border-t border-white/10" style={{ backgroundColor: "#0b0b0d", color: "#fff" }}>
         <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
-          <div className="mb-10 text-center">
-            <p className="mb-2 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
-              Good To Know
-            </p>
-            <h2 className="text-3xl font-black uppercase tracking-tight sm:text-4xl">
-              Frequently Asked Questions
-            </h2>
+          <div className="grid gap-8 lg:grid-cols-[1fr_1.9fr] lg:gap-10">
+            {/* Left: tall red panel */}
+            <div
+              className="flex flex-col justify-center p-8 sm:p-10"
+              style={{
+                backgroundColor: RED,
+                clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)",
+              }}
+            >
+              <p className="text-sm font-bold uppercase tracking-widest text-white/85">Good To Know</p>
+              <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-[0.95] sm:text-5xl">
+                Frequently Asked Questions
+              </h2>
+              <p className="mt-4 max-w-sm text-base leading-relaxed text-white/90">
+                Answers to the questions we hear most. Still not sure? Reach out and our coaches will help.
+              </p>
+              <Link
+                href="/contact"
+                className="mt-7 inline-flex items-center justify-center self-start bg-white px-7 py-3.5 font-display text-sm font-bold uppercase tracking-wide text-neutral-900 transition hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                style={{ clipPath: "polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px)" }}
+              >
+                Contact Us
+              </Link>
+            </div>
+            {/* Right: accordion */}
+            <FaqDark items={FAQ} />
           </div>
-          <FaqAccordion items={FAQ} />
         </div>
       </section>
 
