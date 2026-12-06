@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Hero from "@/components/Hero";
 import Section from "@/components/Section";
 import PricingCTA from "@/components/PricingCTA";
@@ -44,30 +45,68 @@ export default function AboutPage() {
       <Hero
         title="A Boxing Family"
         subtitle="More than a boxing gym. A family-driven community built on passion, hard work and growth."
-        image={PHOTOS.community[0].src}
-        align="left"
+        art="/photos/heroes/wire-about.webp"
+        align="center"
         minH="56vh"
         ctas={[{ label: "Start With A Free Class", href: SITE.freeClass }]}
       />
 
-      {/* Our story: real site About copy, used verbatim (split into paragraphs). */}
-      <Section dark eyebrow="Our Story" title="Where It Started">
-        <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-white/85">
-          <p>
-            Box2Fit is more than a boxing gym. It&apos;s a family-driven boxing community built on
-            passion, hard work, and growth.
-          </p>
-          <p>
-            What started over ten years ago as a father and daughter training together in a park has
-            grown into three thriving boxing clubs rooted in a love for the sport.
-          </p>
-          <p>
-            Today, our team of dedicated coaches combines world-class training with that same
-            family-first foundation, helping men, women, and children build strength, confidence, and
-            skill in a supportive, high-energy environment.
-          </p>
+      {/* Our story: real site About copy, used verbatim. Light two-column with a
+          real community photo on the right. */}
+      <section className="scroll-mt-24 bg-white text-neutral-900">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+            <div>
+              <p className="mb-3 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
+                Our Story
+              </p>
+              <h2 className="text-3xl font-black uppercase tracking-tight text-neutral-900 sm:text-4xl">
+                Where It Started
+              </h2>
+              <div className="mt-5 max-w-xl space-y-5 text-lg leading-relaxed text-neutral-700">
+                <p>
+                  Box2Fit is more than a boxing gym. It&apos;s a family-driven boxing community built on
+                  passion, hard work, and growth.
+                </p>
+                <p>
+                  What started over ten years ago as a father and daughter training together in a park
+                  has grown into three thriving boxing clubs rooted in a love for the sport.
+                </p>
+                <p>
+                  Today, our team of dedicated coaches combines world-class training with that same
+                  family-first foundation, helping men, women, and children build strength, confidence,
+                  and skill in a supportive, high-energy environment.
+                </p>
+              </div>
+            </div>
+            <div className="flex justify-center lg:justify-end">
+              <div className="relative w-full max-w-[535px]">
+                <Image
+                  src={PHOTOS.community[0].src}
+                  alt={PHOTOS.community[0].alt}
+                  width={535}
+                  height={535}
+                  sizes="(min-width: 1024px) 480px, (min-width: 640px) 70vw, 100vw"
+                  className="h-auto w-full object-cover"
+                  style={{
+                    clipPath:
+                      "polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px)",
+                  }}
+                />
+                <span
+                  aria-hidden
+                  className="absolute right-0 top-0 h-0 w-0"
+                  style={{
+                    borderStyle: "solid",
+                    borderWidth: "0 34px 34px 0",
+                    borderColor: `transparent ${RED} transparent transparent`,
+                  }}
+                />
+              </div>
+            </div>
+          </div>
         </div>
-      </Section>
+      </section>
 
       {/* Our values */}
       <Section

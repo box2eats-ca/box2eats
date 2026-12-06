@@ -136,7 +136,7 @@ Logo `/brand/box2fit-logo.png`. Hero video `/video/hero.mp4` (poster `/img/home/
 
 ### Hard rules (repeat for every page and every design option)
 - Black / white / red `#E11D2A` only. One accent. No decorative gradients.
-- Real client photography and video only. No stock, no AI imagery. Approved exceptions (user-requested, nav/home only): the Programs mega-menu uses AI illustrations in `/photos/nav/` (keyed by `NAV_CARD_IMAGES`), and the home free-class section uses an AI heavy-bag image `/photos/fighter/heavy-bag.webp` (hung from the top and slowly swinging). AI barbed-wire hero art, user-requested 2026-12-06: the four photo-less page heroes (`/classes`, `/memberships`, `/contact`, `/forms`) use decorative black-on-black wire in `/photos/heroes/wire-*.webp`, framing the headline from the sides. The rest of the site keeps real photos.
+- Real client photography and video only. No stock, no AI imagery. Approved exceptions (user-requested, nav/home only): the Programs mega-menu uses AI illustrations in `/photos/nav/` (keyed by `NAV_CARD_IMAGES`), and the home free-class section uses an AI heavy-bag image `/photos/fighter/heavy-bag.webp` (hung from the top and slowly swinging). AI barbed-wire hero art, user-requested 2026-12-06: five page heroes (`/classes`, `/memberships`, `/contact`, `/forms`, `/about`) use decorative black-on-black wire in `/photos/heroes/wire-*.webp`, framing the headline from the sides. The rest of the site keeps real photos.
 - Real facts only. Never invent member counts, ratings or numbers.
 - Oswald uppercase display, Geist Sans body. No em dashes.
 - `web/` is owned by the website build; design explorations live outside it.
