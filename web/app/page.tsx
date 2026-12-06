@@ -310,8 +310,7 @@ export default function Home() {
               </Link>
               <Link
                 href="/faq"
-                className="mt-3 inline-flex items-center justify-center self-start border border-white/70 px-7 py-3.5 font-display text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                style={{ clipPath: "polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px)" }}
+                className="btn-chamfer-tl mt-3 inline-flex items-center justify-center self-start border border-white px-7 py-3.5 font-display text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 View All FAQs
               </Link>

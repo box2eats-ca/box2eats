@@ -59,3 +59,24 @@ html {
     transform: rotate(0deg);
   }
 }
+
+/* Outlined chamfer button: the clip-path cuts the top-left corner, but a border
+   cannot be painted along that diagonal cut, so the outline would break at the
+   corner. Draw the missing diagonal with a thin rotated bar in the border colour
+   (currentColor), nudged just inside the cut so the element's own clip keeps it.
+   Pair with a 1px border whose colour matches the text colour. */
+.btn-chamfer-tl {
+  position: relative;
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px);
+}
+.btn-chamfer-tl::before {
+  content: "";
+  position: absolute;
+  left: -2.3px;
+  top: 7.2px;
+  width: 20px;
+  height: 1px;
+  background: currentColor;
+  transform: rotate(-45deg);
+  pointer-events: none;
+}
