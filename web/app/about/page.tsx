@@ -81,18 +81,21 @@ export default function AboutPage() {
             </div>
             <div className="flex justify-center lg:justify-end">
               <div className="relative w-full max-w-[535px]">
-                <Image
-                  src={PHOTOS.community[0].src}
-                  alt={PHOTOS.community[0].alt}
-                  width={535}
-                  height={535}
-                  sizes="(min-width: 1024px) 480px, (min-width: 640px) 70vw, 100vw"
-                  className="h-auto w-full object-cover"
+                <div
+                  className="relative aspect-square overflow-hidden"
                   style={{
                     clipPath:
                       "polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px)",
                   }}
-                />
+                >
+                  <Image
+                    src={PHOTOS.community[0].src}
+                    alt={PHOTOS.community[0].alt}
+                    fill
+                    sizes="(min-width: 1024px) 480px, (min-width: 640px) 70vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
                 <span
                   aria-hidden
                   className="absolute right-0 top-0 h-0 w-0"
