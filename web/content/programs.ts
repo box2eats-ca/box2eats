@@ -25,11 +25,21 @@ function firstPara(c: PageContent): string {
   return (p?.t ?? c.metaDescription).slice(0, 140);
 }
 
+// Custom on-brand card images (dark cinematic boxing style). Kids Boxing
+// keeps its real photo since image generators refuse images of children.
+const CARD_IMAGES: Record<string, string> = {
+  "/fitness-boxing": "/programs/fitness-boxing.webp",
+  "/youth-program": "/programs/youth-program.webp",
+  "/she-hits": "/programs/she-hits.webp",
+  "/technical-boxing": "/programs/technical-boxing.webp",
+  "/personal-training": "/programs/personal-training.webp",
+};
+
 function prog(label: string, href: string, c: PageContent, imgIndex = 2): Program {
   const imgs = (c as PageContent).images;
-  // Indexes 0-1 are usually the barbed-wire hero graphic; real photos start
-  // around index 2. Fall back down the list so cards show distinct imagery.
-  const image = imgs[imgIndex] ?? imgs[imgs.length - 1] ?? imgs[0];
+  // Prefer the custom card image; otherwise fall back to a scraped photo
+  // (indexes 0-1 are the barbed-wire hero graphic, real photos start ~2).
+  const image = CARD_IMAGES[href] ?? imgs[imgIndex] ?? imgs[imgs.length - 1] ?? imgs[0];
   return { label, href, image, blurb: firstPara(c as PageContent) };
 }
 
