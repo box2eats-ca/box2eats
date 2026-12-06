@@ -8,6 +8,12 @@ type ProgramPageProps = {
   /** Short "who it's for" line. Kept factual, no invented claims. */
   audience?: string;
   heroImage?: string;
+  /** Decorative barbed-wire hero art. When set, the hero renders the centred
+   *  art instead of a photo. Only /punch-out-parkinsons uses it. */
+  heroArt?: string;
+  /** Override the hero subtitle. Defaults to the lead paragraph; when set, the
+   *  full lead paragraph is kept in the What To Expect body so nothing is lost. */
+  heroSubtitle?: string;
   /** Append the boxing "three gyms" + "get started" modules. Off for non-program
    *  pages such as Box2Eats. */
   appendModules?: boolean;
@@ -16,7 +22,10 @@ type ProgramPageProps = {
 const RED = "#E11D2A";
 
 export function cleanTitle(t: string): string {
-  return t.split("|")[0].split("-")[0].split(" - ")[0].trim();
+  // Strip only the site-name suffix: the " | <descriptor>" tail and the
+  // " - Box 2 FIt" tail. Never split on a bare hyphen, which would cut a name
+  // like "Punch-Out Parkinson's" down to "Punch".
+  return t.split(" | ")[0].split(" - ")[0].trim();
 }
 
 // Drop obvious noise: duplicates, boilerplate, the page title repeated, tiny
@@ -50,11 +59,15 @@ export default function ProgramPage({
   content,
   audience,
   heroImage,
+  heroArt,
+  heroSubtitle,
   appendModules = true,
 }: ProgramPageProps) {
   const blocks = cleanBlocks(content);
   const lead = firstParagraph(blocks);
-  const body = blocks.filter((b) => b !== lead);
+  // When a custom hero subtitle is supplied the hero no longer carries the lead
+  // paragraph, so keep it in the body rather than dropping it.
+  const body = heroSubtitle ? blocks : blocks.filter((b) => b !== lead);
   const hero = heroImage ?? content.images[0];
   const gallery = content.images.slice(1, 4);
 
@@ -62,28 +75,29 @@ export default function ProgramPage({
     <>
       <Hero
         title={cleanTitle(content.title)}
-        subtitle={lead?.t}
-        image={hero}
+        subtitle={heroSubtitle ?? lead?.t}
+        art={heroArt}
+        image={heroArt ? undefined : hero}
         ctas={[
           { label: "Book Your Free Class", href: "/free-class" },
           { label: "View Schedule", href: "/schedule" },
         ]}
-        align="left"
+        align={heroArt ? "center" : "left"}
         minH="58vh"
       />
 
       {audience && (
-        <section className="bg-black text-white">
+        <section className="bg-white text-neutral-900">
           <div className="mx-auto max-w-3xl px-5 py-14 sm:py-16">
             <p className="mb-3 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
               Who It&rsquo;s For
             </p>
-            <p className="text-lg leading-relaxed text-white/85">{audience}</p>
+            <p className="text-lg leading-relaxed text-neutral-800">{audience}</p>
           </div>
         </section>
       )}
 
-      <section className="bg-white text-black">
+      <section className="border-t border-neutral-200 bg-white text-black">
         <div className="mx-auto max-w-3xl px-5 py-16 sm:py-20">
           <p className="mb-3 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
             What To Expect
