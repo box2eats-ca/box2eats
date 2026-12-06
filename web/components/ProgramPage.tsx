@@ -75,9 +75,12 @@ type ParsedExpect = {
  *   the last is the section heading.
  * - After the heading, consecutive paragraphs are the intro.
  * - An H3/H4 followed by a paragraph is a benefit, or an FAQ when the heading
- *   ends in "?". Anything that does not pair up (orphan headings, lists, stray
- *   paragraphs, extra H2s) falls through to `tail` and is rendered as prose, so
- *   nothing is ever dropped.
+ *   ends in "?". Benefits are only collected before the first FAQ, so any
+ *   heading+paragraph pairs after the FAQ block (e.g. logistics/details) fall
+ *   through to `tail` instead of becoming stray benefit cards.
+ * - Anything that does not pair up (orphan headings, lists, stray paragraphs,
+ *   extra H2s) also falls through to `tail` and is rendered as prose, so nothing
+ *   is ever dropped.
  */
 function parseExpect(body: ContentBlock[]): ParsedExpect {
   let i = 0;
@@ -104,16 +107,17 @@ function parseExpect(body: ContentBlock[]): ParsedExpect {
   const benefits: Benefit[] = [];
   const faqs: ExpectFaq[] = [];
   const tail: ContentBlock[] = [];
+  let seenFaq = false;
   for (; i < body.length; i++) {
     const b = body[i];
     const next = body[i + 1];
-    const isHeading = b.tag === "h3" || b.tag === "h4";
-    if (isHeading && next && next.tag === "p") {
-      if (b.t.trim().endsWith("?")) {
-        faqs.push({ q: b.t.trim(), a: next.t.trim() });
-      } else {
-        benefits.push({ title: b.t.trim(), body: next.t.trim() });
-      }
+    const pairs = (b.tag === "h3" || b.tag === "h4") && next && next.tag === "p";
+    if (pairs && b.t.trim().endsWith("?")) {
+      faqs.push({ q: b.t.trim(), a: next!.t.trim() });
+      seenFaq = true;
+      i++;
+    } else if (pairs && !seenFaq) {
+      benefits.push({ title: b.t.trim(), body: next!.t.trim() });
       i++;
     } else {
       tail.push(b);
@@ -204,11 +208,6 @@ export default function ProgramPage({
             </div>
           )}
 
-          {expect.tail.length > 0 && (
-            <div className="mt-12 max-w-3xl">
-              <Prose blocks={expect.tail} />
-            </div>
-          )}
         </div>
       </section>
 
@@ -260,6 +259,19 @@ export default function ProgramPage({
               {/* Right: the accordion */}
               <ExpectAccordion items={expect.faqs} />
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* Details: leftover logistics/prose that is not a benefit or an FAQ,
+          rendered after the accordion rather than dropped. */}
+      {expect.tail.length > 0 && (
+        <section className="bg-white text-black">
+          <div className="mx-auto max-w-3xl px-5 py-16 sm:py-20">
+            <p className="mb-3 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
+              Details
+            </p>
+            <Prose blocks={expect.tail} />
           </div>
         </section>
       )}

@@ -14,6 +14,7 @@ export default function Page() {
   return (
     <ProgramPage
       content={content}
+      heroSubtitle="She Hits is our women-only boxing program built for real confidence, real skill, and real community."
     />
   );
 }

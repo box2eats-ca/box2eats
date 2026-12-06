@@ -10,42 +10,6 @@
     },
     {
       "tag": "h2",
-      "t": "Led by Coach Esmeralda La Sasso"
-    },
-    {
-      "tag": "h3",
-      "t": "Cost: $189"
-    },
-    {
-      "tag": "p",
-      "t": "Length: Month (structured week-by-week progression)"
-    },
-    {
-      "tag": "h3",
-      "t": "Bonus Included:"
-    },
-    {
-      "tag": "p",
-      "t": "1 full month of classes included with your program membership."
-    },
-    {
-      "tag": "h3",
-      "t": "Attend classes at any of our three locations:"
-    },
-    {
-      "tag": "li",
-      "t": "Langley"
-    },
-    {
-      "tag": "li",
-      "t": "Cloverdale"
-    },
-    {
-      "tag": "h2",
-      "t": "Is She Hits Right for You?"
-    },
-    {
-      "tag": "h2",
       "t": "Train Bold. Train Together."
     },
     {
@@ -53,12 +17,8 @@
       "t": "She Hits is our women-only boxing program built for real confidence, real skill, and real community. In a supportive, no-pressure environment, women learn proper boxing fundamentals, practical self-defense concepts, and powerful conditioning that builds strength, endurance, and coordination. Led by Coach Esmeralda LoSasso and our top women coaches, She Hits helps you feel stronger, safer, and more capable every session."
     },
     {
-      "tag": "h2",
-      "t": "Photo gallery"
-    },
-    {
-      "tag": "li",
-      "t": "CONFIDENCE THROUGH REAL SKILLShe Hits is built around learning true boxing fundamentals in a supportive, women-only environment. From stance and footwork to punches and defense, every session helps you build real confidence through real technique."
+      "tag": "p",
+      "t": "Led by Coach Esmeralda La Sasso"
     },
     {
       "tag": "h3",
@@ -69,20 +29,12 @@
       "t": "She Hits is built around learning true boxing fundamentals in a supportive, women-only environment. From stance and footwork to punches and defense, every session helps you build real confidence through real technique."
     },
     {
-      "tag": "li",
-      "t": "PRACTICAL SELF-DEFENSE & PROGRESSIONClasses focus on awareness, distance control, proper mechanics, and safe power generation. You’ll develop skills week by week while improving strength, coordination, and overall conditioning."
-    },
-    {
       "tag": "h3",
       "t": "PRACTICAL SELF-DEFENSE & PROGRESSION"
     },
     {
       "tag": "p",
       "t": "Classes focus on awareness, distance control, proper mechanics, and safe power generation. You’ll develop skills week by week while improving strength, coordination, and overall conditioning."
-    },
-    {
-      "tag": "li",
-      "t": "COMMUNITY & ACCOUNTABILITYTrain alongside a strong group of women who show up for each other. Led by experienced women coaches, She Hits creates an encouraging space that keeps you motivated, consistent, and leveling up together."
     },
     {
       "tag": "h3",
@@ -123,6 +75,54 @@
     {
       "tag": "p",
       "t": "Wear comfortable athletic clothing and training shoes. Bring a water bottle and a towel. Boxing gloves can be provided if needed. Most importantly, come ready to learn, train hard, and support the women around you."
+    },
+    {
+      "tag": "h3",
+      "t": "Cost: $189"
+    },
+    {
+      "tag": "p",
+      "t": "Length: Month (structured week-by-week progression)"
+    },
+    {
+      "tag": "h3",
+      "t": "Bonus Included:"
+    },
+    {
+      "tag": "p",
+      "t": "1 full month of classes included with your program membership."
+    },
+    {
+      "tag": "h3",
+      "t": "Attend classes at any of our three locations:"
+    },
+    {
+      "tag": "li",
+      "t": "Langley"
+    },
+    {
+      "tag": "li",
+      "t": "Cloverdale"
+    },
+    {
+      "tag": "h2",
+      "t": "Is She Hits Right for You?"
+    },
+    {
+      "tag": "h2",
+      "t": "Photo gallery"
+    },
+    {
+      "tag": "li",
+      "t": "CONFIDENCE THROUGH REAL SKILLShe Hits is built around learning true boxing fundamentals in a supportive, women-only environment. From stance and footwork to punches and defense, every session helps you build real confidence through real technique."
+    },
+    {
+      "tag": "li",
+      "t": "PRACTICAL SELF-DEFENSE & PROGRESSIONClasses focus on awareness, distance control, proper mechanics, and safe power generation. You’ll develop skills week by week while improving strength, coordination, and overall conditioning."
+    },
+    {
+      "tag": "li",
+      "t": "COMMUNITY & ACCOUNTABILITYTrain alongside a strong group of women who show up for each other. Led by experienced women coaches, She Hits creates an encouraging space that keeps you motivated, consistent, and leveling up together."
     }
   ],
   "images": [
