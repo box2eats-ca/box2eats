@@ -243,7 +243,7 @@ export default function Home() {
       </section>
 
       {/* 11. Our story (short intro; full coaching team added in Phase 2) */}
-      <section id="about" className="scroll-mt-24 border-t border-white/10 bg-neutral-950 text-white">
+      <section id="about" className="scroll-mt-24 bg-white text-neutral-900">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
             <div>
@@ -251,7 +251,14 @@ export default function Home() {
                 About Box2Fit
               </p>
               <h2 className="text-3xl font-black uppercase tracking-tight sm:text-4xl">A Boxing Family</h2>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">{aboutText}</p>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-neutral-600">{aboutText}</p>
+              <Link
+                href="/about"
+                className="mt-7 inline-flex items-center justify-center px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+                style={{ backgroundColor: "#111111", clipPath: "polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px)" }}
+              >
+                Learn Our Story
+              </Link>
             </div>
             <div className="flex justify-center lg:justify-end">
               <Image
