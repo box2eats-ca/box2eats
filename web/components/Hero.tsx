@@ -9,6 +9,10 @@ type HeroProps = {
   title: ReactNode;
   subtitle?: string;
   image?: string;
+  /** Decorative black-on-black art (e.g. barbed wire framing the sides). Shown
+   *  at full opacity with no darkening gradient, and fit to the width on phones
+   *  so the side art stays visible. Mutually exclusive with `image`. */
+  art?: string;
   ctas?: HeroCTA[];
   align?: "center" | "left";
   minH?: string;
@@ -18,6 +22,7 @@ export default function Hero({
   title,
   subtitle,
   image,
+  art,
   ctas = [],
   align = "center",
   minH = "60vh",
@@ -27,15 +32,30 @@ export default function Hero({
       className="relative isolate flex items-center overflow-hidden bg-black text-white"
       style={{ minHeight: minH }}
     >
-      {image && (
+      {art ? (
+        // Decorative, already black with an empty centre: full opacity, no
+        // gradient. object-contain on phones keeps the side wire in frame; the
+        // empty black middle is where the headline sits.
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={image}
+          src={art}
           alt=""
-          className="absolute inset-0 -z-10 h-full w-full object-cover opacity-55"
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-contain object-center sm:object-cover"
         />
+      ) : (
+        <>
+          {image && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={image}
+              alt=""
+              className="absolute inset-0 -z-10 h-full w-full object-cover opacity-55"
+            />
+          )}
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/60 to-black/30" />
+        </>
       )}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/60 to-black/30" />
       <div
         className={`mx-auto w-full max-w-7xl px-5 py-20 ${
           align === "center" ? "text-center" : "text-left"

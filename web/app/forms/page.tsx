@@ -15,6 +15,7 @@ export default function FormsPage() {
       <Hero
         title="Forms"
         subtitle="Complete your waiver before your first session. Need to cancel a membership? Use the cancellation form."
+        art="/photos/heroes/wire-forms.webp"
         minH="40vh"
       />
       <Section dark center title="Complete Your Forms">

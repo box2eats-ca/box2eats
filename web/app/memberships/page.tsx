@@ -41,6 +41,7 @@ export default function MembershipsPage() {
       <Hero
         title="Memberships & Pricing"
         subtitle="Simple, transparent pricing. One membership gives you access to all three Box2Fit gyms, with no long-term contract."
+        art="/photos/heroes/wire-memberships.webp"
         align="left"
         minH="52vh"
         ctas={[

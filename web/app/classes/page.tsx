@@ -17,6 +17,7 @@ export default function ClassesPage() {
       <Hero
         title="Our Classes"
         subtitle="Boxing, strength and conditioning programs designed for all levels, goals and training styles. Find yours."
+        art="/photos/heroes/wire-classes.webp"
         minH="45vh"
       />
       <Section

@@ -16,6 +16,7 @@ export default function ContactPage() {
       <Hero
         title="Get In Touch"
         subtitle="Questions about classes, memberships or training? Send us a message and we'll get right back to you."
+        art="/photos/heroes/wire-contact.webp"
         minH="40vh"
       />
       <Section>
