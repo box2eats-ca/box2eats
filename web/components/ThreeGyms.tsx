@@ -34,7 +34,11 @@ export default function ThreeGyms({
         </div>
         <div className="grid gap-4 sm:grid-cols-3">
           {LOCATIONS.map((l) => (
-            <div key={l.slug} className={`flex flex-col rounded-lg border p-6 ${card}`}>
+            <div
+              key={l.slug}
+              className={`relative flex flex-col overflow-hidden border p-6 ${card}`}
+              style={{ clipPath: "polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 18px)" }}
+            >
               <h3 className="text-xl font-black uppercase tracking-tight" style={{ color: RED }}>
                 {l.city}
               </h3>

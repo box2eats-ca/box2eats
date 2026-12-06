@@ -31,7 +31,11 @@ export default function GetStarted({
         </div>
         <ol className="grid gap-6 sm:grid-cols-3">
           {steps.map(([h, p], i) => (
-            <li key={h} className="rounded-lg border border-white/15 bg-black p-6">
+            <li
+              key={h}
+              className="relative overflow-hidden border border-white/15 bg-black p-6"
+              style={{ clipPath: "polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 18px)" }}
+            >
               <span className="text-3xl font-black" style={{ color: RED }}>
                 {i + 1}
               </span>
