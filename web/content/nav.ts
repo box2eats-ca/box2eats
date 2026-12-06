@@ -72,6 +72,7 @@ export const FOOTER_LINKS: NavLink[] = [
 export const SECONDARY_LINKS: NavLink[] = [
   { label: "Box2Eats", href: "/box2eats" },
   { label: "Box 2 Fit Online", href: "/online" },
+  { label: "FAQ", href: "/faq" },
   { label: "Contact Us", href: "/contact" },
 ];
 

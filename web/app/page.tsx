@@ -295,7 +295,7 @@ export default function Home() {
               }}
             >
               <p className="text-sm font-bold uppercase tracking-widest text-white/85">Good To Know</p>
-              <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-[0.95] sm:text-5xl">
+              <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-[0.95] text-white sm:text-5xl">
                 Frequently Asked Questions
               </h2>
               <p className="mt-4 max-w-sm text-base leading-relaxed text-white/90">
@@ -308,9 +308,16 @@ export default function Home() {
               >
                 Contact Us
               </Link>
+              <Link
+                href="/faq"
+                className="mt-3 inline-flex items-center justify-center self-start border border-white/70 px-7 py-3.5 font-display text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                style={{ clipPath: "polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px)" }}
+              >
+                View All FAQs
+              </Link>
             </div>
-            {/* Right: accordion */}
-            <FaqDark items={FAQ} />
+            {/* Right: accordion (first 9 on the homepage; full list at /faq) */}
+            <FaqDark items={FAQ.slice(0, 9)} />
           </div>
         </div>
       </section>
