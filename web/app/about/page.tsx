@@ -113,6 +113,7 @@ export default function AboutPage() {
 
       {/* Our values */}
       <Section
+        dark
         eyebrow="What We Stand For"
         title="Our Values"
         intro="Everything we do comes back to the same foundation we started with."
@@ -121,11 +122,11 @@ export default function AboutPage() {
           {VALUES.map((v) => (
             <div
               key={v.title}
-              className="relative flex flex-col overflow-hidden border border-black/10 bg-neutral-50 p-6"
+              className="relative flex flex-col overflow-hidden bg-[#1a1a1a] p-6"
               style={{ clipPath: "polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 18px)" }}
             >
-              <h3 className="text-lg font-black uppercase tracking-tight">{v.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-black/70">{v.body}</p>
+              <h3 className="text-lg font-black uppercase tracking-tight text-white">{v.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-white/70">{v.body}</p>
               <span
                 aria-hidden
                 className="absolute bottom-0 right-0 h-7 w-7"
@@ -134,17 +135,6 @@ export default function AboutPage() {
             </div>
           ))}
         </div>
-      </Section>
-
-      {/* Our coaches: generic line only. No individual bios yet. */}
-      <Section dark center title="Our Coaches" eyebrow="The Team">
-        <p className="mx-auto max-w-2xl text-center text-lg leading-relaxed text-white/80">
-          Our team of dedicated coaches combines world-class training with a family-first foundation,
-          helping every member build strength, confidence and skill.
-        </p>
-        {/* TODO (client to supply): individual coach profiles - names, photos,
-            experience, qualifications and competitive backgrounds. We have no
-            real coach bios yet, so none are shown. */}
       </Section>
 
       {/* Real-photo gallery (decorative) */}

@@ -33,14 +33,14 @@ export default function PricingCTA({
               href={primaryHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded bg-black px-7 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-neutral-800"
+              className="rounded bg-white px-7 py-3 text-sm font-bold uppercase tracking-wide text-black transition hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
             >
               {primaryLabel}
             </a>
           ) : (
             <Link
               href={primaryHref}
-              className="rounded bg-black px-7 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-neutral-800"
+              className="rounded bg-white px-7 py-3 text-sm font-bold uppercase tracking-wide text-black transition hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
             >
               {primaryLabel}
             </Link>
