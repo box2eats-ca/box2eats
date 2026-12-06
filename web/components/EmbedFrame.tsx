@@ -8,6 +8,8 @@ type EmbedFrameProps = {
   /** where "open directly" points if the embed fails to load/display */
   fallbackHref?: string;
   className?: string;
+  /** Recolour the caption/fallback link for a dark section background. */
+  dark?: boolean;
 };
 
 export default function EmbedFrame({
@@ -16,6 +18,7 @@ export default function EmbedFrame({
   height = 900,
   fallbackHref,
   className = "",
+  dark = false,
 }: EmbedFrameProps) {
   return (
     <div className={`w-full ${className}`}>
@@ -27,13 +30,13 @@ export default function EmbedFrame({
         style={{ height }}
         allow="payment; fullscreen"
       />
-      <p className="mt-3 text-center text-sm text-black/50">
+      <p className={`mt-3 text-center text-sm ${dark ? "text-white/60" : "text-black/50"}`}>
         Trouble viewing{" "}
         <a
           href={fallbackHref ?? src}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-semibold underline"
+          className={`font-semibold underline ${dark ? "text-white hover:text-white/80" : ""}`}
         >
           open it directly
         </a>

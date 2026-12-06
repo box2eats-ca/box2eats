@@ -24,7 +24,7 @@ export default function OnlinePage() {
     <ProgramPage
       content={content}
       heroArt="/photos/heroes/wire-online.webp"
-      heroTitle="The #1 At Home Boxing Workouts"
+      heroTitle="Box 2 Fit Online"
       heroSubtitle="Join Box 2 Fit members all around the world from the convenience of your home everyday."
       ctas={[
         { label: "Start Membership", href: SITE.membershipCheckout, external: true },
@@ -33,6 +33,7 @@ export default function OnlinePage() {
       afterExpect={
         <Section
           id="library"
+          dark
           center
           title="On-Demand Library"
           intro="Browse featured workouts. Membership unlocks the full library."
@@ -42,6 +43,7 @@ export default function OnlinePage() {
             title="Box 2 Fit on-demand video library"
             height={720}
             fallbackHref="https://app.arketa.co/box2fitcom/videos"
+            dark
           />
         </Section>
       }
