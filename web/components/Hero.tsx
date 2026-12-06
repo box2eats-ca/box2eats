@@ -57,9 +57,9 @@ export default function Hero({
         </>
       )}
       <div
-        className={`mx-auto w-full max-w-7xl px-5 py-20 ${
-          align === "center" ? "text-center" : "text-left"
-        }`}
+        className={`mx-auto w-full max-w-7xl py-20 ${
+          art ? "px-[22%] sm:px-5" : "px-5"
+        } ${align === "center" ? "text-center" : "text-left"}`}
       >
         <h1 className="text-4xl font-black uppercase leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
           {title}
