@@ -37,3 +37,25 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
+
+/* Heavy bag: a slow pendulum swing about its chain (top-centre). Transform
+   only. Honours reduced motion by hanging still. */
+@keyframes b2f-swing {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+.b2f-bag-swing {
+  transform-origin: top center;
+  animation: b2f-swing 4.5s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .b2f-bag-swing {
+    animation: none;
+    transform: rotate(0deg);
+  }
+}

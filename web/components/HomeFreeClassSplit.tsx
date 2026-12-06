@@ -11,10 +11,11 @@ const CUT_BTN = "polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px)";
 // Red strip: chamfer the top-left corner, run flush to top and bottom.
 const STRIP_CUT = "polygon(0 26px, 26px 0, 100% 0, 100% 100%, 0 100%)";
 
-// AI-generated fighter cutout (transparent, 550x1024), used ONLY in this
-// section at the user's explicit request. The rest of the site uses real
-// client photography. See docs/design/DESIGN.md.
-const FIGHTER = "/photos/fighter/fighter-cutout.webp";
+// AI-generated heavy bag (transparent, 302x1200, chain to the top edge), used
+// ONLY in this section at the user's explicit request. It hangs from the top of
+// the section and swings slowly. The rest of the site uses real client
+// photography. See docs/design/DESIGN.md.
+const HEAVY_BAG = "/photos/fighter/heavy-bag.webp";
 const BOXING_BC_WHITE = "/brand/boxingbc-logo-white.png";
 
 type Feature = { title: string; body: string; icon: "shield" | "pin" | "timer" | "users" };
@@ -52,22 +53,22 @@ export default function HomeFreeClassSplit() {
   return (
     <section className="relative overflow-hidden" style={{ backgroundColor: INK }}>
       <div className="relative mx-auto max-w-7xl px-6 sm:px-10">
-        {/* Desktop visual: red strip + fighter, pinned to the full height of the
-            content box so the strip spans top to bottom and the fighter stands
-            flush on the bottom edge. Scaled by height so no head is clipped. */}
+        {/* Desktop visual: red strip spanning the full content-box height, with
+            the heavy bag hanging from the top edge (chain appears to come from
+            above the section) and swinging slowly. */}
         <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 hidden w-[42%] lg:block">
           <div
             className="absolute inset-y-0 left-1/2 w-[220px] -translate-x-1/2"
             style={{ backgroundColor: RED, clipPath: STRIP_CUT }}
           />
-          <div className="absolute inset-0 flex items-end justify-center">
+          <div className="absolute inset-0 flex items-start justify-center">
             <Image
-              src={FIGHTER}
+              src={HEAVY_BAG}
               alt=""
-              width={550}
-              height={1024}
-              sizes="340px"
-              className="h-[94%] w-auto max-w-full object-contain object-bottom drop-shadow-[0_20px_30px_rgba(0,0,0,0.45)]"
+              width={302}
+              height={1200}
+              sizes="190px"
+              className="b2f-bag-swing h-[92%] w-auto max-w-full object-contain object-top drop-shadow-[0_26px_34px_rgba(0,0,0,0.5)]"
             />
           </div>
         </div>
@@ -128,21 +129,22 @@ export default function HomeFreeClassSplit() {
           </div>
         </div>
 
-        {/* Mobile visual: strip + fighter below the text, flush to the bottom. */}
-        <div className="relative min-h-[430px] lg:hidden">
+        {/* Mobile visual: strip + heavy bag below the text, hanging from the top
+            of the block and swinging. */}
+        <div className="relative min-h-[430px] overflow-hidden lg:hidden">
           <div
             aria-hidden
-            className="absolute inset-y-0 left-1/2 w-[150px] -translate-x-1/2 sm:w-[190px]"
+            className="absolute inset-y-0 left-1/2 w-[130px] -translate-x-1/2 sm:w-[170px]"
             style={{ backgroundColor: RED, clipPath: STRIP_CUT }}
           />
-          <div className="absolute inset-0 flex items-end justify-center">
+          <div className="absolute inset-0 flex items-start justify-center">
             <Image
-              src={FIGHTER}
+              src={HEAVY_BAG}
               alt=""
-              width={550}
-              height={1024}
-              sizes="(min-width: 640px) 280px, 220px"
-              className="h-full w-auto max-w-full object-contain object-bottom drop-shadow-[0_20px_30px_rgba(0,0,0,0.45)]"
+              width={302}
+              height={1200}
+              sizes="(min-width: 640px) 150px, 120px"
+              className="b2f-bag-swing h-[94%] w-auto max-w-full object-contain object-top drop-shadow-[0_18px_26px_rgba(0,0,0,0.5)]"
             />
           </div>
         </div>
