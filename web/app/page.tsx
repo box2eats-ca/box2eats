@@ -283,7 +283,7 @@ export default function Home() {
       <InstagramSection />
 
       {/* 13. FAQ (dark, two-column: red panel + accordion) */}
-      <section id="faq" className="scroll-mt-24 border-t border-white/10" style={{ backgroundColor: "#0b0b0d", color: "#fff" }}>
+      <section id="faq" className="scroll-mt-24 border-t border-neutral-200" style={{ backgroundColor: "#ffffff", color: "#171717" }}>
         <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
           <div className="grid gap-8 lg:grid-cols-[1fr_1.9fr] lg:gap-10">
             {/* Left: red panel, top-aligned and sticky on desktop */}

@@ -46,7 +46,7 @@ export default async function InstagramSection() {
   const posts = await getInstagramPosts();
 
   return (
-    <section id="instagram" className="scroll-mt-24 bg-neutral-100 text-neutral-900">
+    <section id="instagram" className="scroll-mt-24 bg-black text-white">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
         {posts ? (
           <>
@@ -71,7 +71,7 @@ export default async function InstagramSection() {
               @{IG_HANDLE}
             </p>
             <h2 className="text-3xl font-black uppercase tracking-tight sm:text-4xl">Follow Us On Instagram</h2>
-            <p className="mt-4 text-base leading-relaxed text-neutral-600">
+            <p className="mt-4 text-base leading-relaxed text-white/70">
               See the latest from inside the gyms, class highlights and our community.
             </p>
             <div className="mt-7">
@@ -90,7 +90,7 @@ function FollowButton() {
       href={SITE.social.instagram}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center justify-center px-7 py-3.5 font-display text-sm font-bold uppercase tracking-wide text-white transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+      className="inline-flex items-center justify-center px-7 py-3.5 font-display text-sm font-bold uppercase tracking-wide text-white transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       style={{ backgroundColor: RED, clipPath: "polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px)" }}
     >
       Follow on Instagram
@@ -111,7 +111,7 @@ function IgTile({ post }: { post: IgPost }) {
         href={post.permalink}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative block aspect-square overflow-hidden bg-neutral-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+        className="group relative block aspect-square overflow-hidden bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         {/* Instagram CDN URLs are signed and short-lived; serve them unoptimized. */}
         <Image

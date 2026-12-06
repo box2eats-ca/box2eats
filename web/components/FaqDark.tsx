@@ -29,7 +29,7 @@ export default function FaqDark({ items }: { items: FaqItem[] }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpen(isOpen ? null : i)}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
                 style={{ backgroundColor: isOpen ? RED : "#1a1a1a" }}
               >
                 <span className="font-display text-[15px] font-semibold uppercase tracking-wide text-white">
@@ -41,7 +41,7 @@ export default function FaqDark({ items }: { items: FaqItem[] }) {
               </button>
             </h3>
             <div id={panelId} role="region" aria-labelledby={btnId} hidden={!isOpen}>
-              <p className="px-5 py-4 text-[15px] leading-relaxed text-white/70">{item.a}</p>
+              <p className="px-5 py-4 text-[15px] leading-relaxed text-neutral-600">{item.a}</p>
             </div>
           </div>
         );
