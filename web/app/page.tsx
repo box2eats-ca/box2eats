@@ -29,7 +29,7 @@ export default function Home() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/box2fit-logo.png" alt="Box 2 Fit" className="mx-auto mb-6 h-14 w-auto sm:h-20" />
         <h1 className="text-4xl font-black uppercase leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
-          Box2Fit Training Studio
+          Three Gyms. One Membership. One Community.
         </h1>
         <p className="mx-auto mt-5 max-w-2xl text-lg text-white/80">
           High-energy boxing and performance training for all levels. Step in, put in the work, and level up.
