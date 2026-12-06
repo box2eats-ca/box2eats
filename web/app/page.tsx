@@ -3,7 +3,7 @@ import Link from "next/link";
 import Section from "@/components/Section";
 import ClassCard from "@/components/ClassCard";
 import PricingCTA from "@/components/PricingCTA";
-import VideoBackground from "@/components/VideoBackground";
+import HomeHero from "@/components/HomeHero";
 import FamilyCalculator from "@/components/FamilyCalculator";
 import FaqAccordion from "@/components/FaqAccordion";
 import HomeFreeClassSplit from "@/components/HomeFreeClassSplit";
@@ -32,41 +32,7 @@ export default function Home() {
   return (
     <>
       {/* 1. Main video banner + free trial button */}
-      <VideoBackground videoSrc="/video/hero.mp4" poster="/img/home/00.png" minH="86vh">
-        <h1 className="text-4xl font-black uppercase leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
-          Three Gyms. One Membership. One Community.
-        </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-lg font-bold uppercase tracking-wide text-white sm:text-xl">
-          Real Boxing. Real Fitness. Real Community.
-        </p>
-        <p className="mx-auto mt-3 max-w-2xl text-base text-white/80">
-          From your first class to your first fight. All ages. All fitness levels. No experience
-          necessary.
-        </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
-          <Link
-            href={SITE.freeClass}
-            className="rounded px-8 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:brightness-110"
-            style={{ backgroundColor: RED }}
-          >
-            Book Your Free Class
-          </Link>
-          <Link
-            href="/schedule"
-            className="rounded border border-white/40 px-8 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white/10"
-          >
-            View Class Schedules
-          </Link>
-        </div>
-        <p className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm font-semibold uppercase tracking-widest text-white/70">
-          {LOCATIONS.map((l, i) => (
-            <span key={l.slug} className="flex items-center gap-3">
-              {i > 0 && <span aria-hidden className="text-white/30">|</span>}
-              {l.city}
-            </span>
-          ))}
-        </p>
-      </VideoBackground>
+      <HomeHero />
 
       {/* 2 + 3. Free class split: selling points, rating slot and Boxing BC badge */}
       <HomeFreeClassSplit />
