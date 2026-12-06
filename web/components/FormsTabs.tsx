@@ -22,8 +22,13 @@ export default function FormsTabs() {
   const [active, setActive] = useState<string>("waiver");
 
   useEffect(() => {
-    const h = window.location.hash.replace("#", "");
-    if (TABS.some((t) => t.id === h)) setActive(h);
+    const apply = () => {
+      const h = window.location.hash.replace("#", "");
+      if (TABS.some((t) => t.id === h)) setActive(h);
+    };
+    apply(); // initial load / cross-page navigation to #waiver|#cancellation
+    window.addEventListener("hashchange", apply); // same-page nav from menu/footer
+    return () => window.removeEventListener("hashchange", apply);
   }, []);
 
   return (

@@ -82,8 +82,23 @@ ${body.message}`;
       return Response.json({ ok: true });
     }
 
-    // No provider configured yet: accept and log so the form works in dev.
-    console.log("[contact] (no provider configured) submission:\n" + text);
+    // No provider configured. In production this is a misconfiguration — fail
+    // CLOSED so we never tell a visitor their message was sent while the lead
+    // reaches no inbox. In development, log and accept so the form is testable.
+    if (process.env.NODE_ENV === "production") {
+      console.error(
+        "[contact] no email provider configured (set RESEND_API_KEY or GHL_WEBHOOK_URL)"
+      );
+      return Response.json(
+        {
+          ok: false,
+          error:
+            "We couldn't send your message right now. Please email us directly at box2fit@gmail.com or call (778) 384-6284.",
+        },
+        { status: 503 }
+      );
+    }
+    console.log("[contact] (dev, no provider configured) submission:\n" + text);
     return Response.json({ ok: true });
   } catch (err) {
     console.error("[contact] send failed:", err);
