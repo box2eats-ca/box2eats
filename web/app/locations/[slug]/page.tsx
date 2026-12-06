@@ -1,39 +1,39 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Hero from "@/components/Hero";
 import Section from "@/components/Section";
 import GetStarted from "@/components/GetStarted";
-import PHOTOS from "@/content/photos";
 import { LOCATIONS } from "@/content/locations";
 import { SITE } from "@/content/nav";
 
 const RED = "#E11D2A";
+// Feature-photo frame: top-left + bottom-right chamfer, red corner-triangle on
+// the outer wrapper (matches the /about Our Story and /competitive-boxing BC
+// frames).
+const FRAME_CHAMFER =
+  "polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px)";
 
-// Per-city copy and a representative Box2Fit photo for each gym. These are real
-// photos from content/photos.ts; they show genuine Box2Fit training but are NOT
-// claimed to be that specific gym (hero alt is empty, no caption claims it).
-// Phase: swap in gym-specific photography once the client supplies it.
+// Per-city copy for each gym. The hero uses the gym's own barbed-wire art and
+// the Visit Us section uses its exterior photo (both from content/locations.ts).
 const DETAILS: Record<
   string,
-  { heroImage: string; metaDescription: string; intro: string }
+  { metaDescription: string; intro: string }
 > = {
   "white-rock": {
-    heroImage: PHOTOS.locations[0].src,
     metaDescription:
       "Box2Fit White Rock is a real boxing and fitness gym on Finley Street in White Rock, BC. Group boxing, kids and youth programs, She Hits and more. Your first class is free, and one membership covers all three Box2Fit gyms.",
     intro:
       "Box2Fit White Rock is one of our three Metro Vancouver gyms. Train real boxing and fitness with a community that pushes you, close to home in White Rock.",
   },
   "langley-bypass": {
-    heroImage: PHOTOS.locations[1].src,
     metaDescription:
       "Box2Fit Langley Bypass is a real boxing and fitness gym on the Langley Bypass in Langley, BC. Group boxing, kids and youth programs, She Hits and more. Your first class is free, and one membership covers all three Box2Fit gyms.",
     intro:
       "Box2Fit Langley Bypass is one of our three Metro Vancouver gyms. Train real boxing and fitness with a community that pushes you, right on the Langley Bypass.",
   },
   cloverdale: {
-    heroImage: PHOTOS.programs[0].src,
     metaDescription:
       "Box2Fit Cloverdale is a real boxing and fitness gym on 64 Avenue in Cloverdale, BC. Group boxing, kids and youth programs, She Hits and more. Your first class is free, and one membership covers all three Box2Fit gyms.",
     intro:
@@ -80,66 +80,101 @@ export default async function LocationPage({
       <Hero
         title={loc.name}
         subtitle={loc.address}
-        image={detail.heroImage}
+        art={loc.heroArt}
         ctas={[
           { label: "Book Your Free Class", href: SITE.freeClass },
           { label: "View Class Schedules", href: "/schedule" },
         ]}
-        align="left"
+        align="center"
         minH="58vh"
       />
 
-      <Section
-        eyebrow="Visit Us"
-        title={`Find Box2Fit ${loc.city}`}
-        intro={detail.intro}
-      >
-        <div className="grid gap-8 lg:grid-cols-2">
+      <Section>
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
+          {/* Left: the Visit Us copy, stacked */}
           <div>
             <p className="text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
-              Address
+              Visit Us
             </p>
-            <p className="mt-2 text-lg leading-relaxed text-black/80">{loc.address}</p>
-            <div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold">
-              <a
-                href={loc.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded px-6 py-3 uppercase tracking-wide text-white transition hover:brightness-110"
-                style={{ backgroundColor: RED }}
-              >
-                Get Directions
-              </a>
-              <a
-                href={SITE.phoneHref}
-                className="rounded border border-black/20 px-6 py-3 uppercase tracking-wide text-black transition hover:bg-black/5"
-              >
-                Call {SITE.phone}
-              </a>
+            <h2 className="mt-2 text-3xl font-black uppercase tracking-tight sm:text-4xl">
+              Find Box2Fit {loc.city}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-black/70">{detail.intro}</p>
+
+            <div className="mt-8">
+              <p className="text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
+                Address
+              </p>
+              <p className="mt-2 text-lg leading-relaxed text-black/80">{loc.address}</p>
+              <div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold">
+                <a
+                  href={loc.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded px-6 py-3 uppercase tracking-wide text-white transition hover:brightness-110"
+                  style={{ backgroundColor: RED }}
+                >
+                  Get Directions
+                </a>
+                <a
+                  href={SITE.phoneHref}
+                  className="rounded border border-black/20 px-6 py-3 uppercase tracking-wide text-black transition hover:bg-black/5"
+                >
+                  Call {SITE.phone}
+                </a>
+              </div>
+            </div>
+
+            <div className="mt-8">
+              <p className="text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
+                One Membership, All Three Gyms
+              </p>
+              <p className="mt-2 text-base leading-relaxed text-black/80">
+                Your Box2Fit membership is not tied to a single gym. Train here in {loc.city}, or drop
+                in at either of our other two locations whenever it suits you:
+              </p>
+              <ul className="mt-4 space-y-2">
+                {others.map((o) => (
+                  <li key={o.slug}>
+                    <Link
+                      href={`/locations/${o.slug}`}
+                      className="font-semibold underline underline-offset-4 hover:opacity-70"
+                    >
+                      {o.name}
+                    </Link>
+                    <span className="text-black/60"> · {o.address}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
-          <div>
-            <p className="text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
-              One Membership, All Three Gyms
-            </p>
-            <p className="mt-2 text-base leading-relaxed text-black/80">
-              Your Box2Fit membership is not tied to a single gym. Train here in {loc.city}, or drop
-              in at either of our other two locations whenever it suits you:
-            </p>
-            <ul className="mt-4 space-y-2">
-              {others.map((o) => (
-                <li key={o.slug}>
-                  <Link
-                    href={`/locations/${o.slug}`}
-                    className="font-semibold underline underline-offset-4 hover:opacity-70"
-                  >
-                    {o.name}
-                  </Link>
-                  <span className="text-black/60"> · {o.address}</span>
-                </li>
-              ))}
-            </ul>
+          {/* Right: this gym's exterior photo, chamfered with the red triangle.
+              Stacks below the text on mobile. */}
+          <div className="flex justify-center lg:justify-end">
+            <div className="relative w-full max-w-[560px]">
+              <div
+                className="relative overflow-hidden"
+                style={{ aspectRatio: "4 / 3", clipPath: FRAME_CHAMFER }}
+              >
+                <Image
+                  src={loc.exterior}
+                  alt={`${loc.name} gym exterior`}
+                  fill
+                  sizes="(min-width: 1024px) 540px, 90vw"
+                  className="object-cover"
+                />
+              </div>
+              <span
+                aria-hidden
+                className="absolute top-0 right-0 h-0 w-0"
+                style={{
+                  borderStyle: "solid",
+                  borderWidth: "0 34px 34px 0",
+                  borderColor: `transparent ${RED} transparent transparent`,
+                }}
+              />
+            </div>
           </div>
         </div>
       </Section>
@@ -192,34 +227,6 @@ export default async function LocationPage({
             <span className="mt-4 text-sm font-semibold uppercase tracking-wide underline underline-offset-4 group-hover:opacity-70">
               View schedules
             </span>
-          </Link>
-        </div>
-      </Section>
-
-      <Section
-        eyebrow="Get In Touch"
-        title="Contact Box2Fit"
-        intro="Questions about getting started, memberships or programs? Reach out and we will help you find the right fit."
-      >
-        <div className="flex flex-wrap gap-4 text-sm font-semibold">
-          <a
-            href={SITE.phoneHref}
-            className="rounded px-6 py-3 uppercase tracking-wide text-white transition hover:brightness-110"
-            style={{ backgroundColor: RED }}
-          >
-            Call {SITE.phone}
-          </a>
-          <a
-            href={SITE.emailHref}
-            className="rounded border border-black/20 px-6 py-3 uppercase tracking-wide text-black transition hover:bg-black/5"
-          >
-            Email {SITE.email}
-          </a>
-          <Link
-            href={SITE.freeClass}
-            className="rounded border border-black/20 px-6 py-3 uppercase tracking-wide text-black transition hover:bg-black/5"
-          >
-            Book Your Free Class
           </Link>
         </div>
       </Section>
