@@ -11,5 +11,14 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ProgramPage content={content} appendModules={false} />;
+  return (
+    <ProgramPage
+      content={content}
+      heroArt="/photos/heroes/art-box2eats.webp"
+      heroSubtitle="Box2Eats delivers chef-prepared, performance-focused meals designed to support active lifestyles, busy schedules, and real results."
+      featureImage="/img/box2eats/01.png"
+      galleryEyebrow="Inside Box2Eats"
+      galleryLine="A look at the chef-prepared meals that fuel training, recovery and performance."
+    />
+  );
 }

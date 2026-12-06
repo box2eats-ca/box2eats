@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Hero from "@/components/Hero";
@@ -20,6 +21,19 @@ type ProgramPageProps = {
    *  first entries are the decorative barbed-wire plates. Falls back to the first
    *  real gallery photo when omitted. */
   featureImage?: string;
+  /** Override the hero headline. Defaults to the cleaned page title; pass this
+   *  when the scraped title is unusable (e.g. /online). */
+  heroTitle?: ReactNode;
+  /** Override the hero CTAs. Defaults to Book Your Free Class + View Schedule. */
+  ctas?: { label: string; href: string; external?: boolean }[];
+  /** Gallery intro copy. Defaults suit a boxing class; override for other pages. */
+  galleryEyebrow?: string;
+  galleryLine?: string;
+  /** Extra section rendered right after What To Expect (e.g. the /online library
+   *  embed). */
+  afterExpect?: ReactNode;
+  /** Extra section rendered after the appended modules (e.g. a closing CTA). */
+  footer?: ReactNode;
   /** Append the boxing "three gyms" + "get started" modules. Off for non-program
    *  pages such as Box2Eats. */
   appendModules?: boolean;
@@ -32,12 +46,13 @@ const FRAME_CHAMFER =
 // Red corner-triangle, top-right of the feature photo.
 const TRI_CLIP = "polygon(100% 0, 0 0, 100% 100%)";
 
-// Images kept out of the feature photo and the gallery, so only candid real
+// Images kept out of the feature photo and the gallery, so only clean real
 // photos show. The barbed-wire background plates used as the old program heroes
 // (hash-verified, not photos): one shared red graphic at 00.png and 01.png in
 // each boxing program, plus the magenta she-hits plate at 00.jpg. Also the
-// she-hits promo banner at 01.jpg, a real photo but a logo/text marketing
-// composite that reads oddly in an "Inside The Class" candid gallery.
+// she-hits promo banner at 01.jpg (a logo/text marketing composite), the
+// darkened Box2Eats hero plate at 00.jpg, and the Box2Fit Online device-mockup
+// marketing graphic (the only /online image), none of which are candid photos.
 const NON_PHOTO_IMAGES = new Set<string>([
   ...[
     "fitness-boxing",
@@ -50,6 +65,8 @@ const NON_PHOTO_IMAGES = new Set<string>([
   ].flatMap((p) => [`/img/${p}/00.png`, `/img/${p}/01.png`]),
   "/img/she-hits/00.jpg",
   "/img/she-hits/01.jpg",
+  "/img/box2eats/00.jpg",
+  "/img/online/00.png",
 ]);
 
 export function cleanTitle(t: string): string {
@@ -71,7 +88,7 @@ function cleanBlocks(content: PageContent): ContentBlock[] {
     if (!t || t.length < 3) continue;
     if (key === title) continue;
     if (seen.has(key)) continue;
-    if (/^(home|shop|cart|search|log ?in|menu|skip to content|photo gallery|gallery)$/i.test(t)) continue;
+    if (/^(home|shop|cart|search|log ?in|menu|skip to content|photo gallery|gallery|send us a message)$/i.test(t)) continue;
     if (/cookie|add to cart|subscribe|©|all rights reserved/i.test(t)) continue;
     // Drop concatenated "HEADINGDescription…" gallery list-item artifacts
     // (the clean split appears separately as an h3 + p).
@@ -164,6 +181,12 @@ export default function ProgramPage({
   heroArt,
   heroSubtitle,
   featureImage,
+  heroTitle,
+  ctas,
+  galleryEyebrow = "Inside The Class",
+  galleryLine = "A look at the training, the coaching and the community.",
+  afterExpect,
+  footer,
   appendModules = true,
 }: ProgramPageProps) {
   const blocks = cleanBlocks(content);
@@ -185,10 +208,11 @@ export default function ProgramPage({
         }
       : null;
   const hero = heroImage ?? content.images[0];
-  // Centred wire-art heroes give the title less room than a left-aligned photo
-  // hero, so step long multi-word titles (e.g. "Beast Camp Boxing Training")
-  // down a size to clear the wire at every width.
-  const compactTitle = Boolean(heroArt) && cleanTitle(content.title).split(/\s+/).length >= 3;
+  // Centred art heroes give the title less room than a left-aligned photo hero,
+  // so step long multi-word titles (e.g. "Beast Camp Boxing Training") down a
+  // size to clear the art at every width.
+  const titleText = typeof heroTitle === "string" ? heroTitle : cleanTitle(content.title);
+  const compactTitle = Boolean(heroArt) && titleText.split(/\s+/).length >= 3;
 
   // Real photos only, de-duplicated, with the barbed-wire plates removed.
   const photos = [...new Set(content.images)].filter((src) => !NON_PHOTO_IMAGES.has(src));
@@ -204,14 +228,16 @@ export default function ProgramPage({
   return (
     <>
       <Hero
-        title={cleanTitle(content.title)}
+        title={heroTitle ?? cleanTitle(content.title)}
         subtitle={heroSubtitle ?? lead?.t}
         art={heroArt}
         image={heroArt ? undefined : hero}
-        ctas={[
-          { label: "Book Your Free Class", href: "/free-class" },
-          { label: "View Schedule", href: "/schedule" },
-        ]}
+        ctas={
+          ctas ?? [
+            { label: "Book Your Free Class", href: "/free-class" },
+            { label: "View Schedule", href: "/schedule" },
+          ]
+        }
         align={heroArt ? "center" : "left"}
         compactTitle={compactTitle}
         minH="58vh"
@@ -280,6 +306,8 @@ export default function ProgramPage({
 
         </div>
       </section>
+
+      {afterExpect}
 
       {/* Common Questions: dark two-column, red panel + accordion (matches the
           homepage FAQ). Rendered only when the page has FAQs. */}
@@ -357,13 +385,13 @@ export default function ProgramPage({
             <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
               <div className="mb-10 max-w-3xl">
                 <p className="mb-3 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
-                  Inside The Class
+                  {galleryEyebrow}
                 </p>
                 <h2 className="text-3xl font-black uppercase tracking-tight text-balance sm:text-4xl">
                   {cleanTitle(content.title)} At Box2Fit
                 </h2>
                 <p className="mt-4 text-lg leading-relaxed text-neutral-700">
-                  A look at the training, the coaching and the community.
+                  {galleryLine}
                 </p>
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -398,6 +426,8 @@ export default function ProgramPage({
           <GetStarted />
         </>
       )}
+
+      {footer}
     </>
   );
 }
