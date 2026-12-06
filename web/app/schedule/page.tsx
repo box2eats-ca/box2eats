@@ -9,7 +9,7 @@ import data from "@/content/pages/schedule.json";
 const content = data as PageContent;
 
 // Pull the three locations (name + address) out of the scraped blocks so the
-// schedule page carries accessible, text-based location info — the class times
+// schedule page carries accessible, text-based location info - the class times
 // themselves live inside the timetable images (as on the original site).
 const LOCATIONS = (() => {
   // Photos: content.images[0] and the last are decorative barbed-wire graphics;
@@ -21,7 +21,7 @@ const LOCATIONS = (() => {
     if (b.tag === "h3" && /^box2fit\s*-/i.test(b.t)) {
       const next = content.blocks[i + 1];
       out.push({
-        name: b.t.replace(/^box2fit\s*-\s*/i, "BOX2FIT — "),
+        name: b.t.replace(/^box2fit\s*-\s*/i, "BOX2FIT - "),
         address: next && next.tag === "p" ? next.t : "",
         photo: photos[idx++],
       });
@@ -75,7 +75,7 @@ export default function SchedulePage() {
           <a href="tel:+17783846284" className="font-semibold underline">
             (778) 384-6284
           </a>{" "}
-          or drop in — our team will help you find a class that fits your week.
+          or drop in - our team will help you find a class that fits your week.
         </p>
       </Section>
       <PricingCTA

@@ -8,7 +8,7 @@ import { PROGRAMS } from "@/content/programs";
 export const metadata: Metadata = {
   title: "Our Classes | Box 2 Fit",
   description:
-    "Boxing, fitness, youth and specialty classes at Box 2 Fit — find the program that fits your goals.",
+    "Boxing, fitness, youth and specialty classes at Box 2 Fit - find the program that fits your goals.",
 };
 
 export default function ClassesPage() {
@@ -21,7 +21,7 @@ export default function ClassesPage() {
       />
       <Section
         title="Programs"
-        intro="From first-timers to competitors — every program is coach-led and built to push you."
+        intro="From first-timers to competitors - every program is coach-led and built to push you."
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {PROGRAMS.map((p) => (

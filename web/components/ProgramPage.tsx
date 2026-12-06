@@ -13,7 +13,7 @@ type ProgramPageProps = {
 const RED = "#E11D2A";
 
 export function cleanTitle(t: string): string {
-  return t.split("|")[0].split("–")[0].split(" - ")[0].trim();
+  return t.split("|")[0].split("-")[0].split(" - ")[0].trim();
 }
 
 // Drop obvious noise: duplicates, boilerplate, the page title repeated, tiny

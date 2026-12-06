@@ -25,8 +25,12 @@ function firstPara(c: PageContent): string {
   return (p?.t ?? c.metaDescription).slice(0, 140);
 }
 
-function prog(label: string, href: string, c: PageContent): Program {
-  return { label, href, image: (c as PageContent).images[0], blurb: firstPara(c as PageContent) };
+function prog(label: string, href: string, c: PageContent, imgIndex = 2): Program {
+  const imgs = (c as PageContent).images;
+  // Indexes 0-1 are usually the barbed-wire hero graphic; real photos start
+  // around index 2. Fall back down the list so cards show distinct imagery.
+  const image = imgs[imgIndex] ?? imgs[imgs.length - 1] ?? imgs[0];
+  return { label, href, image, blurb: firstPara(c as PageContent) };
 }
 
 export const PROGRAMS: Program[] = [

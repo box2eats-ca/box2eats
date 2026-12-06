@@ -7,7 +7,7 @@ import { SITE } from "@/content/nav";
 export const metadata: Metadata = {
   title: "Contact | Box 2 Fit",
   description:
-    "Get in touch with Box 2 Fit — questions about classes, memberships, personal training or Punch Out Parkinson's.",
+    "Get in touch with Box 2 Fit - questions about classes, memberships, personal training or Punch Out Parkinson's.",
 };
 
 export default function ContactPage() {

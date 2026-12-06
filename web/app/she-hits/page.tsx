@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ProgramPage content={content} eyebrow="She Hits — Women's Boxing" />;
+  return <ProgramPage content={content} eyebrow="She Hits - Women's Boxing" />;
 }

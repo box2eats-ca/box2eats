@@ -26,7 +26,7 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
                 className="text-xl leading-none"
                 style={{ color: RED }}
               >
-                {isOpen ? "–" : "+"}
+                {isOpen ? "-" : "+"}
               </span>
             </button>
             {isOpen && (

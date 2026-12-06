@@ -6,7 +6,7 @@ import PricingCTA from "@/components/PricingCTA";
 import { SITE } from "@/content/nav";
 
 export const metadata: Metadata = {
-  title: "Box 2 Fit Online — Train On Demand",
+  title: "Box 2 Fit Online - Train On Demand",
   description:
     "Stream Box 2 Fit boxing and fitness workouts on demand, anywhere. Start your online membership today.",
 };

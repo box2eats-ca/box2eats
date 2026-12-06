@@ -21,13 +21,21 @@ export default function Footer() {
         <nav aria-label="Main" className="text-sm">
           <h3 className="mb-3 font-bold uppercase tracking-wide">Explore</h3>
           <ul className="space-y-2 text-white/70">
-            {NAV.map((n) => (
-              <li key={n.label}>
-                <Link href={n.href} className="hover:text-white">
-                  {n.label}
-                </Link>
-              </li>
-            ))}
+            {NAV.map((n) =>
+              n.external ? (
+                <li key={n.label}>
+                  <a href={n.href} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                    {n.label}
+                  </a>
+                </li>
+              ) : (
+                <li key={n.label}>
+                  <Link href={n.href} className="hover:text-white">
+                    {n.label}
+                  </Link>
+                </li>
+              )
+            )}
           </ul>
         </nav>
 
@@ -71,8 +79,19 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <div className="border-t border-white/10 px-6 py-5 text-center text-xs text-white/50">
-        © {YEAR} Box 2 Fit. All rights reserved.
+      <div className="flex flex-col items-center justify-between gap-2 border-t border-white/10 px-6 py-5 text-center text-xs text-white/50 sm:flex-row">
+        <span>© {YEAR} Box 2 Fit. All rights reserved.</span>
+        <span>
+          Powered by{" "}
+          <a
+            href={SITE.velleDigital}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-white/70 hover:text-white"
+          >
+            Velle Digital
+          </a>
+        </span>
       </div>
     </footer>
   );

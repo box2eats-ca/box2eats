@@ -46,7 +46,7 @@ export async function POST(req: Request) {
   const text = `New Box 2 Fit enquiry
 Name: ${body.name}
 Email: ${body.email}
-Phone: ${body.phone || "—"}
+Phone: ${body.phone || "-"}
 
 ${body.message}`;
 
@@ -82,7 +82,7 @@ ${body.message}`;
       return Response.json({ ok: true });
     }
 
-    // No provider configured. In production this is a misconfiguration — fail
+    // No provider configured. In production this is a misconfiguration - fail
     // CLOSED so we never tell a visitor their message was sent while the lead
     // reaches no inbox. In development, log and accept so the form is testable.
     if (process.env.NODE_ENV === "production") {

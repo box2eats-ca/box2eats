@@ -39,7 +39,7 @@ export default function ContactForm() {
   if (status === "ok") {
     return (
       <div className="rounded-lg border border-green-600/30 bg-green-50 p-6 text-center">
-        <p className="text-lg font-bold text-green-800">Thanks — message sent!</p>
+        <p className="text-lg font-bold text-green-800">Thanks - message sent!</p>
         <p className="mt-1 text-green-700">
           We&rsquo;ll get back to you soon. For anything urgent, call{" "}
           <a href="tel:+17783846284" className="font-semibold underline">

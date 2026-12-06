@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Box 2 Fit",
   description:
-    "Box 2 Fit — boxing, fitness classes, personal training, youth programs and the Punch Out Parkinson's community in Cloverdale.",
+    "Box 2 Fit - boxing, fitness classes, personal training, youth programs and the Punch Out Parkinson's community in Cloverdale.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
