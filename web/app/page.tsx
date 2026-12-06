@@ -282,9 +282,9 @@ export default function Home() {
       <section id="faq" className="scroll-mt-24 border-t border-white/10" style={{ backgroundColor: "#0b0b0d", color: "#fff" }}>
         <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
           <div className="grid gap-8 lg:grid-cols-[1fr_1.9fr] lg:gap-10">
-            {/* Left: tall red panel */}
+            {/* Left: red panel, top-aligned and sticky on desktop */}
             <div
-              className="flex flex-col justify-center p-8 sm:p-10"
+              className="flex flex-col self-start p-8 sm:p-10 lg:sticky lg:top-[136px]"
               style={{
                 backgroundColor: RED,
                 clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)",
