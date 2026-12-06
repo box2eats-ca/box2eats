@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Section from "@/components/Section";
-import ClassCard from "@/components/ClassCard";
 import PricingCTA from "@/components/PricingCTA";
 import HomeHero from "@/components/HomeHero";
 import FamilyCalculator from "@/components/FamilyCalculator";
@@ -28,39 +27,103 @@ const aboutText =
   home.blocks.find((b) => /more than a boxing gym/i.test(b.t))?.t ??
   "Box2Fit is more than a boxing gym. It is a family-driven boxing community built on passion, discipline and hard work.";
 
+// Four featured programs for the homepage "Programs For Every Level" cards, in
+// the reference 2x2 order. Every other program is one click away via /classes.
+const CARD_ORDER = ["/personal-training", "/she-hits", "/kids-boxing", "/fitness-boxing"];
+const programCards = CARD_ORDER.map((href) => PROGRAMS.find((p) => p.href === href)).filter(
+  (p): p is (typeof PROGRAMS)[number] => Boolean(p),
+);
+
 export default function Home() {
   return (
     <>
       {/* 1. Main video banner + free trial button */}
       <HomeHero />
 
-      {/* 4. Boxing programs (moved above the free-class split per homepage order) */}
-      <section className="border-t border-white/10 bg-black text-white">
+      {/* 4. Boxing programs: light "Programs For Every Level" block (red panel +
+          free-class prompt on the left, 2x2 photo cards on the right). */}
+      <section className="border-t-4 bg-neutral-50 text-neutral-900" style={{ borderColor: RED }}>
         <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
-          <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-3xl">
-              <p className="mb-2 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
-                Train Your Way
-              </p>
-              <h2 className="text-3xl font-black uppercase tracking-tight sm:text-4xl">
-                Programs For Every Level
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-white/70">
-                Boxing, strength and conditioning for all levels, goals and training styles, from
-                complete beginners to competitive athletes.
-              </p>
+          <div className="grid gap-6 lg:grid-cols-3">
+            {/* Left: tall red panel + free-class prompt */}
+            <div className="flex flex-col">
+              <div
+                className="flex flex-1 flex-col justify-center p-8 text-white sm:p-10"
+                style={{ backgroundColor: RED }}
+              >
+                <p className="text-xs font-bold uppercase tracking-widest text-white">
+                  Train Your Way
+                </p>
+                <h2 className="mt-3 text-3xl font-black uppercase leading-[0.95] tracking-tight sm:text-4xl">
+                  Programs For Every Level
+                </h2>
+                <p className="mt-4 text-sm leading-relaxed text-white">
+                  Boxing, strength and conditioning for all levels, goals and training styles, from
+                  complete beginners to competitive athletes.
+                </p>
+                <Link
+                  href="/classes"
+                  className="mt-6 inline-block self-start border-2 border-white px-6 py-3 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-white hover:text-[#E11D2A]"
+                >
+                  View All Programs
+                </Link>
+              </div>
+              <div className="mt-6">
+                <h3 className="text-lg font-black uppercase tracking-tight text-neutral-900">
+                  Not Sure Where To Start?
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+                  All ages, all fitness levels, no experience necessary.
+                </p>
+                <Link
+                  href={SITE.freeClass}
+                  className="mt-4 inline-block px-6 py-3 text-xs font-bold uppercase tracking-widest text-white transition hover:brightness-110"
+                  style={{ backgroundColor: RED }}
+                >
+                  Book Your Free Class
+                </Link>
+              </div>
             </div>
-            <Link
-              href="/classes"
-              className="shrink-0 rounded border-2 border-white px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white hover:text-black"
-            >
-              View All Programs
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {PROGRAMS.map((p) => (
-              <ClassCard key={p.href} title={p.label} blurb={p.blurb} href={p.href} image={p.image} />
-            ))}
+
+            {/* Right: 2x2 program cards */}
+            <div className="grid gap-6 sm:grid-cols-2 lg:col-span-2">
+              {programCards.map((p) => (
+                <Link
+                  key={p.href}
+                  href={p.href}
+                  className="group relative flex flex-col overflow-hidden bg-white shadow-[0_2px_16px_rgba(0,0,0,0.08)] transition hover:shadow-[0_8px_28px_rgba(0,0,0,0.16)]"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={p.image} alt="" className="h-44 w-full object-cover" />
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3
+                      className="text-lg font-black uppercase tracking-tight"
+                      style={{ color: RED }}
+                    >
+                      {p.label}
+                    </h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-neutral-600 line-clamp-2">
+                      {p.blurb}
+                    </p>
+                    <span
+                      className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest"
+                      style={{ color: RED }}
+                    >
+                      Learn More
+                      <span aria-hidden className="transition-transform group-hover:translate-x-1">
+                        →
+                      </span>
+                    </span>
+                  </div>
+                  {/* Red bottom-right corner accent (reference). */}
+                  <span
+                    aria-hidden
+                    className="absolute bottom-0 right-0 h-8 w-8"
+                    style={{ backgroundColor: RED, clipPath: "polygon(100% 0, 100% 100%, 0 100%)" }}
+                  />
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
