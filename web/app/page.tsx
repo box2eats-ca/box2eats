@@ -43,13 +43,17 @@ export default function Home() {
       {/* 4. Boxing programs: light "Programs For Every Level" block (red panel +
           free-class prompt on the left, 2x2 photo cards on the right). */}
       <section className="border-t-4 bg-neutral-50 text-neutral-900" style={{ borderColor: RED }}>
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-5 pb-16 sm:pb-20">
           <div className="grid gap-6 lg:grid-cols-3">
-            {/* Left: tall red panel + free-class prompt */}
+            {/* Left: tall red panel (reaches the section top) + free-class prompt */}
             <div className="flex flex-col">
               <div
-                className="flex flex-1 flex-col justify-center p-8 text-white sm:p-10"
-                style={{ backgroundColor: RED }}
+                className="flex flex-1 flex-col justify-center p-8 text-white [--cut:22px] sm:p-10 lg:[--cut:28px]"
+                style={{
+                  backgroundColor: RED,
+                  clipPath:
+                    "polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%)",
+                }}
               >
                 <p className="text-xs font-bold uppercase tracking-widest text-white">
                   Train Your Way
@@ -85,8 +89,9 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right: 2x2 program cards */}
-            <div className="grid gap-6 sm:grid-cols-2 lg:col-span-2">
+            {/* Right: 2x2 program cards (keep their top offset; only the red
+                panel reaches the section top) */}
+            <div className="grid gap-6 pt-10 sm:grid-cols-2 lg:col-span-2 lg:pt-20">
               {programCards.map((p) => (
                 <Link
                   key={p.href}
