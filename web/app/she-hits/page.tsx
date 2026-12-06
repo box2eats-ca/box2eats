@@ -14,7 +14,6 @@ export default function Page() {
   return (
     <ProgramPage
       content={content}
-      audience="Women's boxing for all levels, in a supportive and welcoming environment."
     />
   );
 }

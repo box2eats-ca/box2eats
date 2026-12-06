@@ -14,7 +14,6 @@ export default function Page() {
   return (
     <ProgramPage
       content={content}
-      audience="For members who want a high-intensity strength and conditioning challenge. All fitness levels welcome."
     />
   );
 }

@@ -14,7 +14,6 @@ export default function Page() {
   return (
     <ProgramPage
       content={content}
-      audience="For youth and teens developing skills, discipline and fitness through boxing."
     />
   );
 }

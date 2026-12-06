@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Hero from "@/components/Hero";
 import ThreeGyms from "@/components/ThreeGyms";
 import GetStarted from "@/components/GetStarted";
@@ -6,8 +7,6 @@ import type { PageContent, ContentBlock } from "@/content/types";
 
 type ProgramPageProps = {
   content: PageContent;
-  /** Short "who it's for" line. Kept factual, no invented claims. */
-  audience?: string;
   heroImage?: string;
   /** Decorative barbed-wire hero art. When set, the hero renders the centred
    *  art instead of a photo. Only /punch-out-parkinsons uses it. */
@@ -126,7 +125,6 @@ function parseExpect(body: ContentBlock[]): ParsedExpect {
 
 export default function ProgramPage({
   content,
-  audience,
   heroImage,
   heroArt,
   heroSubtitle,
@@ -168,24 +166,7 @@ export default function ProgramPage({
         minH="58vh"
       />
 
-      {audience && (
-        <section className="bg-white text-neutral-900">
-          <div className="mx-auto max-w-3xl px-5 py-14 sm:py-16">
-            <p className="mb-3 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
-              Who It&rsquo;s For
-            </p>
-            <p className="text-lg leading-relaxed text-neutral-800">{audience}</p>
-          </div>
-        </section>
-      )}
-
-      <section className="border-t border-neutral-200 bg-white text-black">
-        {faqJsonLd && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-          />
-        )}
+      <section className="bg-white text-black">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
           <p className="mb-3 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
             What To Expect
@@ -223,15 +204,6 @@ export default function ProgramPage({
             </div>
           )}
 
-          {expect.faqs.length > 0 && (
-            <div className="mt-14">
-              <h3 className="mb-2 font-display text-2xl font-semibold uppercase tracking-tight text-neutral-900 sm:text-[26px]">
-                Common Questions
-              </h3>
-              <ExpectAccordion items={expect.faqs} />
-            </div>
-          )}
-
           {expect.tail.length > 0 && (
             <div className="mt-12 max-w-3xl">
               <Prose blocks={expect.tail} />
@@ -239,6 +211,58 @@ export default function ProgramPage({
           )}
         </div>
       </section>
+
+      {/* Common Questions: dark two-column, red panel + accordion (matches the
+          homepage FAQ). Rendered only when the page has FAQs. */}
+      {expect.faqs.length > 0 && (
+        <section className="bg-black text-white">
+          {faqJsonLd && (
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+            />
+          )}
+          <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
+            <div className="grid gap-8 lg:grid-cols-[1fr_1.9fr] lg:gap-10">
+              {/* Left: red panel, top-aligned and sticky on desktop */}
+              <div
+                className="flex flex-col self-start p-8 sm:p-10 lg:sticky lg:top-[136px]"
+                style={{
+                  backgroundColor: RED,
+                  clipPath:
+                    "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)",
+                }}
+              >
+                <p className="text-sm font-bold uppercase tracking-widest text-white/85">
+                  Good To Know
+                </p>
+                <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-[0.95] text-white sm:text-5xl">
+                  Common Questions
+                </h2>
+                <p className="mt-4 max-w-sm text-base leading-relaxed text-white/90">
+                  Answers to the questions we hear most. Still not sure? Reach out and our coaches
+                  will help.
+                </p>
+                <Link
+                  href="/contact"
+                  className="mt-7 inline-flex items-center justify-center self-start bg-white px-7 py-3.5 font-display text-sm font-bold uppercase tracking-wide text-neutral-900 transition hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  style={{ clipPath: "polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px)" }}
+                >
+                  Contact Us
+                </Link>
+                <Link
+                  href="/faq"
+                  className="btn-chamfer-tl mt-3 inline-flex items-center justify-center self-start border border-white px-7 py-3.5 font-display text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  View All FAQs
+                </Link>
+              </div>
+              {/* Right: the accordion */}
+              <ExpectAccordion items={expect.faqs} />
+            </div>
+          </div>
+        </section>
+      )}
 
       {gallery.length > 0 && (
         <section className="bg-black">

@@ -14,7 +14,6 @@ export default function Page() {
   return (
     <ProgramPage
       content={content}
-      audience="For kids building confidence, focus and fitness through boxing in a fun, coach-led setting."
     />
   );
 }

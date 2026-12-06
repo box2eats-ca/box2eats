@@ -1,50 +1,49 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useState } from "react";
 
 export type ExpectFaq = { q: string; a: string };
 
+const RED = "#E11D2A";
+
 /**
- * "What To Expect" FAQ disclosure accordion (design agent's Option 1). Real
- * <button> toggles with aria-expanded / aria-controls, one panel open at a time,
- * keyboard operable with a visible focus ring. The +/- indicator and its
- * reduced-motion handling live in globals.css (.b2f-faq-ind).
+ * Program-page "Common Questions" accordion. Matches the homepage dark FAQ bars
+ * (FaqDark) but tuned for a black section: #1a1a1a bars, white question text,
+ * the open row turns solid red, and the answer is readable on black. Real
+ * disclosure semantics (aria-expanded / aria-controls), keyboard operable,
+ * visible focus ring. One row open at a time, the first open by default.
  */
 export default function ExpectAccordion({ items }: { items: ExpectFaq[] }) {
-  const [open, setOpen] = useState<number | null>(null);
-  const base = useId().replace(/:/g, "");
+  const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <div className="max-w-[860px] border-t border-neutral-200">
-      {items.map((it, i) => {
-        const expanded = open === i;
-        const qid = `${base}-q${i}`;
-        const aid = `${base}-a${i}`;
+    <div className="flex flex-col gap-2.5">
+      {items.map((item, i) => {
+        const isOpen = open === i;
+        const panelId = `expect-faq-panel-${i}`;
+        const btnId = `expect-faq-btn-${i}`;
         return (
-          <div key={i} className="border-b border-neutral-200">
-            <h4 className="m-0">
+          <div key={i}>
+            <h3 className="m-0">
               <button
-                id={qid}
+                id={btnId}
                 type="button"
-                aria-expanded={expanded}
-                aria-controls={aid}
-                onClick={() => setOpen(expanded ? null : i)}
-                className="b2f-faq-btn flex w-full items-center justify-between gap-5 bg-transparent py-[22px] pr-1 text-left font-display text-base font-medium uppercase leading-tight tracking-[0.005em] text-neutral-900 transition-colors hover:text-[#E11D2A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#E11D2A] sm:text-lg"
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                onClick={() => setOpen(isOpen ? null : i)}
+                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                style={{ backgroundColor: isOpen ? RED : "#1a1a1a" }}
               >
-                <span>{it.q}</span>
-                <span aria-hidden className={`b2f-faq-ind ${expanded ? "b2f-faq-ind-open" : ""}`} />
+                <span className="font-display text-[15px] font-semibold uppercase tracking-wide text-white">
+                  {item.q}
+                </span>
+                <span aria-hidden className="shrink-0 text-2xl font-light leading-none text-white">
+                  {isOpen ? "−" : "+"}
+                </span>
               </button>
-            </h4>
-            <div
-              id={aid}
-              role="region"
-              aria-labelledby={qid}
-              hidden={!expanded}
-              className="pr-1 pb-6"
-            >
-              <p className="m-0 max-w-[64ch] text-[15px] leading-relaxed text-neutral-600 text-pretty">
-                {it.a}
-              </p>
+            </h3>
+            <div id={panelId} role="region" aria-labelledby={btnId} hidden={!isOpen}>
+              <p className="px-5 py-4 text-[15px] leading-relaxed text-white/70">{item.a}</p>
             </div>
           </div>
         );
