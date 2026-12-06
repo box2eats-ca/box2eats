@@ -16,6 +16,9 @@ type HeroProps = {
   ctas?: HeroCTA[];
   align?: "center" | "left";
   minH?: string;
+  /** Step the headline down a size, for long titles (e.g. on art heroes where
+   *  the content is inset and a very large headline would crowd the wire). */
+  compactTitle?: boolean;
 };
 
 export default function Hero({
@@ -26,6 +29,7 @@ export default function Hero({
   ctas = [],
   align = "center",
   minH = "60vh",
+  compactTitle = false,
 }: HeroProps) {
   return (
     <section
@@ -65,7 +69,13 @@ export default function Hero({
           art ? "px-[22%]" : "px-5"
         } ${align === "center" ? "text-center" : "text-left"}`}
       >
-        <h1 className="text-4xl font-black uppercase leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
+        <h1
+          className={`font-black uppercase leading-[0.95] tracking-tight ${
+            compactTitle
+              ? "text-3xl sm:text-5xl lg:text-6xl"
+              : "text-4xl sm:text-6xl lg:text-7xl"
+          }`}
+        >
           {title}
         </h1>
         {subtitle && (
