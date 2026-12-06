@@ -37,47 +37,52 @@ export default function Header() {
   const [expanded, setExpanded] = useState<string | null>(null);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-black text-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3">
-        <Link href="/" className="flex items-center" onClick={() => setOpen(false)} aria-label="Box 2 Fit home">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/box2fit-logo.png" alt="Box 2 Fit" className="h-9 w-auto sm:h-10" />
-        </Link>
+    <header className="sticky top-0 z-50 text-white">
+      {/* Top bar: logo + Join / mobile toggle */}
+      <div className="border-b border-white/10 bg-black">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3">
+          <Link href="/" className="flex items-center" onClick={() => setOpen(false)} aria-label="Box 2 Fit home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/box2fit-logo.png" alt="Box 2 Fit" className="h-9 w-auto sm:h-11" />
+          </Link>
 
-        {/* desktop nav */}
-        <nav className="hidden items-center gap-1 lg:flex">
-          {NAV.map((item) => (
-            <DesktopItem key={item.label} item={item} />
-          ))}
           <a
             href={SITE.membershipCheckout}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-3 rounded px-4 py-2 text-sm font-bold uppercase tracking-wide text-white transition hover:brightness-110"
+            className="hidden rounded px-5 py-2 text-sm font-bold uppercase tracking-wide text-white transition hover:brightness-110 lg:inline-block"
             style={{ backgroundColor: RED }}
           >
             Join
           </a>
-        </nav>
 
-        {/* mobile toggle */}
-        <button
-          type="button"
-          aria-label="Toggle menu"
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded border border-white/20 lg:hidden"
-        >
-          <span className="sr-only">Menu</span>
-          <div className="space-y-1.5">
-            <span className="block h-0.5 w-6 bg-white" />
-            <span className="block h-0.5 w-6 bg-white" />
-            <span className="block h-0.5 w-6 bg-white" />
-          </div>
-        </button>
+          <button
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded border border-white/20 lg:hidden"
+          >
+            <span className="sr-only">Menu</span>
+            <div className="space-y-1.5">
+              <span className="block h-0.5 w-6 bg-white" />
+              <span className="block h-0.5 w-6 bg-white" />
+              <span className="block h-0.5 w-6 bg-white" />
+            </div>
+          </button>
+        </div>
       </div>
 
-      {/* mobile drawer */}
+      {/* Red navigation bar (desktop) */}
+      <nav className="hidden lg:block" style={{ backgroundColor: RED }}>
+        <div className="mx-auto flex max-w-7xl items-center justify-center gap-1 px-5">
+          {NAV.map((item) => (
+            <DesktopItem key={item.label} item={item} />
+          ))}
+        </div>
+      </nav>
+
+      {/* Mobile drawer */}
       {open && (
         <div className="border-t border-white/10 bg-black lg:hidden">
           <nav className="mx-auto max-w-7xl px-5 py-3">
@@ -112,7 +117,7 @@ export default function Header() {
 
 function DesktopItem({ item }: { item: NavLink }) {
   const linkClass =
-    "flex items-center gap-1 rounded px-3 py-2 text-sm font-semibold uppercase tracking-wide text-white/90 hover:bg-white/5 hover:text-white";
+    "flex items-center gap-1 px-4 py-3 text-[15px] font-semibold text-white/95 hover:text-white";
   if (!item.children) {
     return (
       <NavAnchor item={item} className={linkClass}>
@@ -124,11 +129,11 @@ function DesktopItem({ item }: { item: NavLink }) {
     <div className="group relative">
       <NavAnchor item={item} className={linkClass}>
         {item.label}
-        <span aria-hidden className="text-[10px]">
+        <span aria-hidden className="text-[10px] opacity-80">
           ▾
         </span>
       </NavAnchor>
-      <div className="invisible absolute left-0 top-full min-w-56 translate-y-1 rounded-md border border-white/10 bg-black p-2 opacity-0 shadow-xl transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+      <div className="invisible absolute left-1/2 top-full z-10 min-w-56 -translate-x-1/2 translate-y-1 rounded-md border border-white/10 bg-black p-2 opacity-0 shadow-xl transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
         {item.children.map((c) => (
           <NavAnchor
             key={c.label}
@@ -168,7 +173,7 @@ function MobileItem({
             onClick={onToggle}
             className="px-3 py-3 text-white/60"
           >
-            {expanded ? "-" : "+"}
+            {expanded ? "–" : "+"}
           </button>
         )}
       </div>

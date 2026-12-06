@@ -10,6 +10,12 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-oswald);
+}
+
+/* Headings and the nav use the condensed display face. */
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: var(--font-oswald), var(--font-geist-sans), sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
