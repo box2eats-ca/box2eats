@@ -34,10 +34,7 @@ export default function Home() {
       {/* 1. Main video banner + free trial button */}
       <HomeHero />
 
-      {/* 2 + 3. Free class split: selling points, rating slot and Boxing BC badge */}
-      <HomeFreeClassSplit />
-
-      {/* 4. Boxing programs */}
+      {/* 4. Boxing programs (moved above the free-class split per homepage order) */}
       <section className="border-t border-white/10 bg-black text-white">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
           <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
@@ -67,6 +64,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* 2 + 3. Free class split: selling points, rating slot and Boxing BC badge */}
+      <HomeFreeClassSplit />
 
       {/* 5. Membership pricing + family discounts + calculator */}
       <section id="pricing" className="scroll-mt-24 border-t border-white/10 bg-black text-white">

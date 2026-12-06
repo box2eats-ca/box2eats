@@ -48,3 +48,22 @@ export const PROGRAMS: Program[] = [
   prog("Beast Camp", "/beast-camp", beast as PageContent),
   prog("Punch Out Parkinson's", "/punch-out-parkinsons", pop as PageContent),
 ];
+
+// Phase 2 programs that live on their own dedicated pages (not in the homepage
+// PROGRAMS grid, which is held). Shown on the /classes hub alongside PROGRAMS.
+export const EXTRA_PROGRAMS: Program[] = [
+  {
+    label: "Competitive Boxing Team",
+    href: "/competitive-boxing",
+    image: "/photos/programs/technical-boxing-sparring.webp",
+    blurb:
+      "Train the sport of boxing with our registered Boxing BC program: technical coaching, supervised sparring and amateur development.",
+  },
+  {
+    label: "Private Boxing Lessons",
+    href: "/private-training",
+    image: "/photos/coaches/ring-corner-coaching.webp",
+    blurb:
+      "One-on-one boxing and personal training built around your goals, from first-timers to competitive athletes, with a dedicated coach.",
+  },
+];

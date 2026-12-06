@@ -3,7 +3,7 @@ import Hero from "@/components/Hero";
 import Section from "@/components/Section";
 import ClassCard from "@/components/ClassCard";
 import PricingCTA from "@/components/PricingCTA";
-import { PROGRAMS } from "@/content/programs";
+import { PROGRAMS, EXTRA_PROGRAMS } from "@/content/programs";
 
 export const metadata: Metadata = {
   title: "Our Classes | Box 2 Fit",
@@ -24,7 +24,7 @@ export default function ClassesPage() {
         intro="From first-timers to competitors - every program is coach-led and built to push you."
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {PROGRAMS.map((p) => (
+          {[...PROGRAMS, ...EXTRA_PROGRAMS].map((p) => (
             <ClassCard
               key={p.href}
               title={p.label}
