@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import Section from "@/components/Section";
 import PricingCTA from "@/components/PricingCTA";
 import HomeHero from "@/components/HomeHero";
@@ -241,76 +242,58 @@ export default function Home() {
       */}
 
       {/* 7. Competitive boxing team and Boxing BC registration */}
-      <section id="competitive" className="scroll-mt-24 border-t border-white/10 bg-neutral-950 text-white">
-        <div className="mx-auto max-w-5xl px-5 py-16 text-center sm:py-20">
-          <p className="mb-3 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
-            Registered with Boxing BC
-          </p>
-          <h2 className="text-3xl font-black uppercase tracking-tight sm:text-4xl">
-            More Than Fitness. We Are A Boxing Club.
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-lg text-white/80">
-            Whether you are putting on boxing gloves for the first time or preparing to step into the
-            ring, Box2Fit provides the coaching, training and environment to help you develop as a
-            boxer. We teach the sport of boxing and give athletes real opportunities to compete.
-          </p>
-          <p className="mx-auto mt-4 max-w-2xl text-sm text-white/60">
-            Members are never required to spar or compete. Boxing for fitness and recreational boxing
-            stay open to everyone. Competitive participation is subject to Boxing BC registration,
-            eligibility and coaching requirements.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link
-              href={SITE.freeClass}
-              className="rounded px-7 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:brightness-110"
-              style={{ backgroundColor: RED }}
-            >
-              Start Your Boxing Journey
-            </Link>
-          </div>
-          {/* TODO (Phase 2): fighter profiles, coach bios, fight photos and
-              upcoming events on a dedicated Competitive Boxing page, once the
-              client supplies real fighter and event data. */}
-        </div>
-      </section>
-
-      {/* 8. Three gym locations */}
+      {/* Three gym locations (sits directly above the Fight Team section) */}
       <section id="locations" className="scroll-mt-24 border-t border-white/10 bg-black text-white">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
-          <div className="mb-10 max-w-3xl">
+          <div className="mx-auto mb-10 max-w-3xl text-center">
             <p className="mb-2 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
               Three Gyms, One Membership
             </p>
             <h2 className="text-3xl font-black uppercase tracking-tight sm:text-4xl">Our Locations</h2>
-            <p className="mt-4 text-base leading-relaxed text-white/70">
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/70">
               One membership gives you access to the full Box2Fit experience across all three gyms.
               Train wherever works for you.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-3">
             {LOCATIONS.map((l) => (
-              <div key={l.slug} className="flex flex-col rounded-lg border border-white/15 bg-neutral-950 p-6">
-                <h3 className="text-xl font-black uppercase tracking-tight" style={{ color: RED }}>
-                  {l.city}
-                </h3>
-                <p className="mt-2 flex-1 text-sm text-white/75">{l.address}</p>
-                <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
-                  <a
-                    href={l.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-white underline underline-offset-4 hover:text-white/70"
-                  >
-                    Directions
-                  </a>
-                  <a href={SITE.phoneHref} className="text-white underline underline-offset-4 hover:text-white/70">
-                    Call
-                  </a>
+              <div
+                key={l.slug}
+                className="flex flex-col overflow-hidden rounded-lg border border-white/15 bg-neutral-950 text-center"
+              >
+                {/* Placeholder Street View exterior (see content/locations.ts) */}
+                <div className="relative aspect-[5/4] w-full bg-neutral-900">
+                  <Image
+                    src={l.exterior}
+                    alt={`${l.name} exterior`}
+                    fill
+                    sizes="(min-width: 640px) 33vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="text-xl font-black uppercase tracking-tight" style={{ color: RED }}>
+                    {l.city}
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm text-white/75">{l.address}</p>
+                  <div className="mt-4 flex flex-wrap justify-center gap-4 text-sm font-semibold">
+                    <a
+                      href={l.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white underline underline-offset-4 hover:text-white/70"
+                    >
+                      Directions
+                    </a>
+                    <a href={SITE.phoneHref} className="text-white underline underline-offset-4 hover:text-white/70">
+                      Call
+                    </a>
+                  </div>
                 </div>
               </div>
             ))}
           </div>
-          <div className="mt-8">
+          <div className="mt-8 text-center">
             <Link
               href="/schedule"
               className="inline-block rounded border-2 border-white px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white hover:text-black"
@@ -323,12 +306,30 @@ export default function Home() {
 
       {/* 11. Our story (short intro; full coaching team added in Phase 2) */}
       <section id="about" className="scroll-mt-24 border-t border-white/10 bg-neutral-950 text-white">
-        <div className="mx-auto max-w-3xl px-5 py-16 text-center sm:py-20">
-          <p className="mb-3 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
-            About Box2Fit
-          </p>
-          <h2 className="text-3xl font-black uppercase tracking-tight sm:text-4xl">A Boxing Family</h2>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white/80">{aboutText}</p>
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+            <div>
+              <p className="mb-3 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
+                About Box2Fit
+              </p>
+              <h2 className="text-3xl font-black uppercase tracking-tight sm:text-4xl">A Boxing Family</h2>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">{aboutText}</p>
+            </div>
+            <div className="flex justify-center lg:justify-end">
+              <Image
+                src="/photos/about/boxing-family-ring.webp"
+                alt="Box2Fit coach greeting a Punch Out Parkinson's participant in the ring"
+                width={535}
+                height={535}
+                sizes="(min-width: 1024px) 480px, (min-width: 640px) 70vw, 100vw"
+                className="h-auto w-full max-w-[535px] object-cover"
+                style={{
+                  clipPath:
+                    "polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px)",
+                }}
+              />
+            </div>
+          </div>
         </div>
       </section>
 

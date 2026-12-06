@@ -9,6 +9,10 @@ export type Location = {
   address: string;
   /** Pre-encoded Google Maps query for directions links. */
   mapsUrl: string;
+  // TODO: placeholder exterior photos (Google Street View captures supplied by
+  // the user); replace with the client's own exterior photography before
+  // launch. Keep the Street View watermark intact until then.
+  exterior: string;
 };
 
 const maps = (q: string) =>
@@ -21,6 +25,7 @@ export const LOCATIONS: Location[] = [
     city: "White Rock",
     address: "1522 Finley Street, Unit 216, White Rock, BC",
     mapsUrl: maps("Box2Fit, 1522 Finley Street, Unit 216, White Rock, BC"),
+    exterior: "/photos/locations/white-rock-exterior.webp",
   },
   {
     slug: "langley-bypass",
@@ -28,6 +33,7 @@ export const LOCATIONS: Location[] = [
     city: "Langley Bypass",
     address: "20560 Langley Bypass, Langley, BC",
     mapsUrl: maps("Box2Fit, 20560 Langley Bypass, Langley, BC"),
+    exterior: "/photos/locations/langley-bypass-exterior.webp",
   },
   {
     slug: "cloverdale",
@@ -35,5 +41,6 @@ export const LOCATIONS: Location[] = [
     city: "Cloverdale",
     address: "17767 64 Avenue, Unit 102, Cloverdale, BC",
     mapsUrl: maps("Box2Fit, 17767 64 Avenue, Unit 102, Cloverdale, BC"),
+    exterior: "/photos/locations/cloverdale-exterior.webp",
   },
 ];

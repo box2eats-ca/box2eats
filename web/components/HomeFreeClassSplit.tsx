@@ -8,6 +8,8 @@ const INK = "#0b0b0d"; // tinted near-black, not pure #000
 // Small cut-corner (chamfer) motif, reused across the site.
 const CUT_TL = "polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px)";
 const CUT_BTN = "polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px)";
+// Red strip: chamfer the top-left corner, run flush to top and bottom.
+const STRIP_CUT = "polygon(0 26px, 26px 0, 100% 0, 100% 100%, 0 100%)";
 
 // AI-generated fighter cutout (transparent, 550x1024), used ONLY in this
 // section at the user's explicit request. The rest of the site uses real
@@ -49,9 +51,29 @@ const FEATURES: Feature[] = [
 export default function HomeFreeClassSplit() {
   return (
     <section className="relative overflow-hidden" style={{ backgroundColor: INK }}>
-      <div className="mx-auto grid max-w-7xl items-stretch gap-10 px-6 py-14 sm:px-10 lg:grid-cols-[1.35fr_1fr] lg:gap-6 lg:py-16">
+      <div className="relative mx-auto max-w-7xl px-6 sm:px-10">
+        {/* Desktop visual: red strip + fighter, pinned to the full height of the
+            content box so the strip spans top to bottom and the fighter stands
+            flush on the bottom edge. Scaled by height so no head is clipped. */}
+        <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 hidden w-[42%] lg:block">
+          <div
+            className="absolute inset-y-0 left-1/2 w-[220px] -translate-x-1/2"
+            style={{ backgroundColor: RED, clipPath: STRIP_CUT }}
+          />
+          <div className="absolute inset-0 flex items-end justify-center">
+            <Image
+              src={FIGHTER}
+              alt=""
+              width={550}
+              height={1024}
+              sizes="340px"
+              className="h-[94%] w-auto max-w-full object-contain object-bottom drop-shadow-[0_20px_30px_rgba(0,0,0,0.45)]"
+            />
+          </div>
+        </div>
+
         {/* Left: offer + features */}
-        <div className="flex flex-col justify-center">
+        <div className="flex flex-col justify-center py-14 lg:w-[56%] lg:py-16">
           <p className="font-display text-sm font-semibold uppercase tracking-[0.24em]" style={{ color: RED }}>
             Start Here
           </p>
@@ -106,24 +128,23 @@ export default function HomeFreeClassSplit() {
           </div>
         </div>
 
-        {/* Right: red strip + fighter cutout, bottom-anchored */}
-        <div className="relative flex min-h-[360px] items-end justify-center lg:min-h-0">
+        {/* Mobile visual: strip + fighter below the text, flush to the bottom. */}
+        <div className="relative min-h-[430px] lg:hidden">
           <div
             aria-hidden
-            className="absolute inset-y-0 left-1/2 w-[150px] -translate-x-1/2 sm:w-[190px] lg:w-[220px]"
-            style={{
-              backgroundColor: RED,
-              clipPath: "polygon(0 26px, 26px 0, 100% 0, 100% 100%, 0 100%)",
-            }}
+            className="absolute inset-y-0 left-1/2 w-[150px] -translate-x-1/2 sm:w-[190px]"
+            style={{ backgroundColor: RED, clipPath: STRIP_CUT }}
           />
-          <Image
-            src={FIGHTER}
-            alt=""
-            width={550}
-            height={1024}
-            sizes="(min-width: 1024px) 320px, (min-width: 640px) 260px, 220px"
-            className="relative z-10 h-auto w-[210px] max-w-full object-contain object-bottom drop-shadow-[0_20px_30px_rgba(0,0,0,0.45)] sm:w-[260px] lg:w-[300px] xl:w-[320px]"
-          />
+          <div className="absolute inset-0 flex items-end justify-center">
+            <Image
+              src={FIGHTER}
+              alt=""
+              width={550}
+              height={1024}
+              sizes="(min-width: 640px) 280px, 220px"
+              className="h-full w-auto max-w-full object-contain object-bottom drop-shadow-[0_20px_30px_rgba(0,0,0,0.45)]"
+            />
+          </div>
         </div>
       </div>
     </section>
