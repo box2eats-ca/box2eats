@@ -1,0 +1,103 @@
+{
+  "slug": "youth-program",
+  "url": "https://box2fit.com/pages/youth-boxing-at-box2fit",
+  "title": "Youth Boxing Program | Box2Fit Kids & Teens Training – Box 2 FIt",
+  "metaDescription": "Structured youth boxing classes at Box2Fit designed to build confidence, discipline, coordination, and fitness in a safe, supportive environment.",
+  "blocks": [
+    {
+      "tag": "h2",
+      "t": "Youth Program"
+    },
+    {
+      "tag": "h2",
+      "t": "Built for the Next Generation"
+    },
+    {
+      "tag": "p",
+      "t": "Our Youth Program is designed to help kids and teens build confidence, discipline, and strength through structured boxing and fitness training. Led by experienced coaches, each class focuses on skill development, coordination, and positive habits in a safe and supportive environment where youth can grow both physically and mentally."
+    },
+    {
+      "tag": "h2",
+      "t": "Photo gallery"
+    },
+    {
+      "tag": "li",
+      "t": "CONFIDENCE & DISCIPLINEYouth boxing helps build confidence, focus, and discipline through structured training that encourages respect, consistency, and positive habits."
+    },
+    {
+      "tag": "h3",
+      "t": "CONFIDENCE & DISCIPLINE"
+    },
+    {
+      "tag": "p",
+      "t": "Youth boxing helps build confidence, focus, and discipline through structured training that encourages respect, consistency, and positive habits."
+    },
+    {
+      "tag": "li",
+      "t": "SKILL DEVELOPMENTClasses focus on boxing fundamentals, coordination, and movement using age-appropriate drills designed to improve balance, agility, and overall fitness."
+    },
+    {
+      "tag": "h3",
+      "t": "SKILL DEVELOPMENT"
+    },
+    {
+      "tag": "p",
+      "t": "Classes focus on boxing fundamentals, coordination, and movement using age-appropriate drills designed to improve balance, agility, and overall fitness."
+    },
+    {
+      "tag": "li",
+      "t": "SAFE & SUPPORTIVELed by experienced coaches, our youth program provides a safe, welcoming environment where kids and teens can train, grow, and have fun."
+    },
+    {
+      "tag": "h3",
+      "t": "SAFE & SUPPORTIVE"
+    },
+    {
+      "tag": "p",
+      "t": "Led by experienced coaches, our youth program provides a safe, welcoming environment where kids and teens can train, grow, and have fun."
+    },
+    {
+      "tag": "h3",
+      "t": "Who is the Youth Program for?"
+    },
+    {
+      "tag": "p",
+      "t": "Our Youth Program is designed for kids and teens of all experience levels. Whether your child is brand new to boxing or already active in sports, classes are structured to meet them where they are."
+    },
+    {
+      "tag": "h3",
+      "t": "What will my child learn in class?"
+    },
+    {
+      "tag": "p",
+      "t": "Participants learn boxing fundamentals, coordination, movement, and age-appropriate strength training while developing confidence, focus, and discipline in a positive environment."
+    },
+    {
+      "tag": "h3",
+      "t": "Is the program safe for kids and teens?"
+    },
+    {
+      "tag": "p",
+      "t": "Yes. All classes are non-contact and led by experienced coaches who prioritize safety, proper technique, and supportive instruction at all times."
+    },
+    {
+      "tag": "h3",
+      "t": "What should my child bring to class?"
+    },
+    {
+      "tag": "p",
+      "t": "Comfortable athletic clothing, running shoes, and a water bottle are all that’s needed. Boxing gloves and equipment can be provided if needed."
+    }
+  ],
+  "images": [
+    "/img/youth-program/00.png",
+    "/img/youth-program/01.png",
+    "/img/youth-program/02.png",
+    "/img/youth-program/03.png",
+    "/img/youth-program/04.png",
+    "/img/youth-program/05.png"
+  ],
+  "iframes": [
+    "https://box2fit.com/web-pixels@d4a53066w2b0955a2p2349baaeme3f4b52d/custom/web-pixel-shopify-custom-pixel@0540/sandbox/legacy/pages/youth-boxing-at-box2fit"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "classes",
+  "url": "https://box2fit.com/pages/all-classes",
+  "title": "All Classes | Boxing & Fitness Training at Box2Fit – Box 2 FIt",
+  "metaDescription": "Explore all Box2Fit classes including fitness boxing, technical boxing, Beast Camp, personal training, and kids boxing across White Rock, Cloverdale, and Langley.",
+  "blocks": [
+    {
+      "tag": "h2",
+      "t": "BOX2FIT CLASSES"
+    },
+    {
+      "tag": "h2",
+      "t": "YOUTH PROGRAM"
+    },
+    {
+      "tag": "h2",
+      "t": "Fitness Boxing"
+    },
+    {
+      "tag": "h2",
+      "t": "Personal Training"
+    },
+    {
+      "tag": "h2",
+      "t": "Technical Boxing"
+    },
+    {
+      "tag": "h2",
+      "t": "Punch-Out Parkinson’s"
+    },
+    {
+      "tag": "h2",
+      "t": "Beast Camp"
+    }
+  ],
+  "images": [
+    "/img/classes/00.png",
+    "/img/classes/01.png",
+    "/img/classes/02.png",
+    "/img/classes/03.png",
+    "/img/classes/04.png",
+    "/img/classes/05.jpg",
+    "/img/classes/06.jpg",
+    "/img/classes/07.png"
+  ],
+  "iframes": [
+    "https://box2fit.com/web-pixels@d4a53066w2b0955a2p2349baaeme3f4b52d/custom/web-pixel-shopify-custom-pixel@0540/sandbox/legacy/pages/all-classes"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "slug": "personal-training",
+  "url": "https://box2fit.com/pages/personal-training",
+  "title": "Personal Training | Box2Fit – Box 2 FIt",
+  "metaDescription": "Personal Training at Box2Fit offers one-on-one coaching with customized boxing and fitness programs designed to help you reach your goals faster.",
+  "blocks": [
+    {
+      "tag": "h2",
+      "t": "Personal Training"
+    },
+    {
+      "tag": "h2",
+      "t": "Built Around Your Goals"
+    },
+    {
+      "tag": "p",
+      "t": "Our Personal Training program delivers customized, one-on-one or small-group coaching designed to help you reach your specific fitness goals efficiently and safely. Each session combines boxing-based training, strength work, and conditioning, guided by experienced coaches who focus on proper technique, progression, and accountability. Whether your goal is fat loss, strength, endurance, or overall fitness, Personal Training at Box2Fit helps you train smarter, stay consistent, and achieve real, lasting results."
+    },
+    {
+      "tag": "h2",
+      "t": "Photo gallery"
+    },
+    {
+      "tag": "li",
+      "t": "CUSTOMIZED TRAININGPersonal Training delivers tailored workouts built around your goals, combining boxing, strength training, and conditioning to improve strength, endurance, and overall fitness."
+    },
+    {
+      "tag": "h3",
+      "t": "CUSTOMIZED TRAINING"
+    },
+    {
+      "tag": "p",
+      "t": "Personal Training delivers tailored workouts built around your goals, combining boxing, strength training, and conditioning to improve strength, endurance, and overall fitness."
+    },
+    {
+      "tag": "li",
+      "t": "TECHNIQUE & PROGRESSIONSessions focus on proper form, movement, and progressive training to help you build strength safely, improve performance, and avoid plateaus."
+    },
+    {
+      "tag": "h3",
+      "t": "TECHNIQUE & PROGRESSION"
+    },
+    {
+      "tag": "p",
+      "t": "Sessions focus on proper form, movement, and progressive training to help you build strength safely, improve performance, and avoid plateaus."
+    },
+    {
+      "tag": "li",
+      "t": "COACH-LED ACCOUNTABILITYWork one-on-one or in small groups with experienced coaches who keep you motivated, accountable, and progressing with every session."
+    },
+    {
+      "tag": "h3",
+      "t": "COACH-LED ACCOUNTABILITY"
+    },
+    {
+      "tag": "p",
+      "t": "Work one-on-one or in small groups with experienced coaches who keep you motivated, accountable, and progressing with every session."
+    },
+    {
+      "tag": "h3",
+      "t": "Who is Personal Training for?"
+    },
+    {
+      "tag": "p",
+      "t": "Personal Training is ideal for anyone looking for customized guidance and faster results. Whether you’re new to training, returning after time off, or working toward specific fitness goals, sessions are tailored to your needs and experience level."
+    },
+    {
+      "tag": "h3",
+      "t": "What can I expect in a Personal Training session?"
+    },
+    {
+      "tag": "p",
+      "t": "Each session is customized to your goals and may include boxing-based training, strength work, conditioning, and mobility. Your coach will focus on proper technique, progression, and accountability to help you train efficiently and safely."
+    },
+    {
+      "tag": "h3",
+      "t": "Do I need boxing or fitness experience to start?"
+    },
+    {
+      "tag": "p",
+      "t": "No experience is required. Our coaches meet you where you are, provide clear instruction, and adjust each workout to match your ability and comfort level."
+    },
+    {
+      "tag": "h3",
+      "t": "What should I bring to Personal Training?"
+    },
+    {
+      "tag": "p",
+      "t": "Wear comfortable athletic clothing and bring indoor training shoes and a water bottle. All boxing equipment can be provided if needed."
+    }
+  ],
+  "images": [
+    "/img/personal-training/00.png",
+    "/img/personal-training/01.png",
+    "/img/personal-training/02.png",
+    "/img/personal-training/03.png",
+    "/img/personal-training/04.png",
+    "/img/personal-training/05.png"
+  ],
+  "iframes": [
+    "https://box2fit.com/web-pixels@d4a53066w2b0955a2p2349baaeme3f4b52d/custom/web-pixel-shopify-custom-pixel@0540/sandbox/legacy/pages/personal-training"
+  ]
+}

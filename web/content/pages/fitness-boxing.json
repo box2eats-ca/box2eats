@@ -1,0 +1,103 @@
+{
+  "slug": "fitness-boxing",
+  "url": "https://box2fit.com/pages/fitness-boxing",
+  "title": "Fitness Boxing Classes | Box2Fit – Box 2 FIt",
+  "metaDescription": "Fitness Boxing at Box2Fit delivers high-energy boxing workouts that build strength, endurance, and confidence in a coach-led, supportive environment.",
+  "blocks": [
+    {
+      "tag": "h2",
+      "t": "Fitness Boxing"
+    },
+    {
+      "tag": "h2",
+      "t": "Built to Get You Results"
+    },
+    {
+      "tag": "p",
+      "t": "Our Fitness Boxing program delivers a high-energy, full-body workout that combines boxing-based cardio, strength training, and conditioning. Led by experienced coaches, each class focuses on proper technique, endurance, and movement to help you burn calories, build strength, and improve overall fitness in a motivating and supportive environment. Designed for all fitness levels, Fitness Boxing helps you train hard, stay consistent, and feel stronger every session."
+    },
+    {
+      "tag": "h2",
+      "t": "Photo gallery"
+    },
+    {
+      "tag": "li",
+      "t": "FULL-BODY CONDITIONINGFitness Boxing delivers a high-energy, full-body workout that builds strength, endurance, and cardio fitness through boxing-based training and functional movement."
+    },
+    {
+      "tag": "h3",
+      "t": "FULL-BODY CONDITIONING"
+    },
+    {
+      "tag": "p",
+      "t": "Fitness Boxing delivers a high-energy, full-body workout that builds strength, endurance, and cardio fitness through boxing-based training and functional movement."
+    },
+    {
+      "tag": "li",
+      "t": "SKILL & TECHNIQUEClasses focus on proper boxing technique, coordination, and movement while improving stamina, agility, and overall performance for all fitness levels."
+    },
+    {
+      "tag": "h3",
+      "t": "SKILL & TECHNIQUE"
+    },
+    {
+      "tag": "p",
+      "t": "Classes focus on proper boxing technique, coordination, and movement while improving stamina, agility, and overall performance for all fitness levels."
+    },
+    {
+      "tag": "li",
+      "t": "COACH-LED & MOTIVATINGLed by experienced coaches, each class offers a supportive, high-energy environment that keeps you accountable, motivated, and consistent."
+    },
+    {
+      "tag": "h3",
+      "t": "COACH-LED & MOTIVATING"
+    },
+    {
+      "tag": "p",
+      "t": "Led by experienced coaches, each class offers a supportive, high-energy environment that keeps you accountable, motivated, and consistent."
+    },
+    {
+      "tag": "h3",
+      "t": "Who is Fitness Boxing for?"
+    },
+    {
+      "tag": "p",
+      "t": "Fitness Boxing is designed for adults of all fitness levels. Whether you’re new to boxing or looking for a high-energy workout, classes are structured so you can train at your own pace."
+    },
+    {
+      "tag": "h3",
+      "t": "What can I expect in a Fitness Boxing class?"
+    },
+    {
+      "tag": "p",
+      "t": "Each class combines boxing-based cardio, strength training, and conditioning. You’ll work on technique, movement, endurance, and full-body fitness in a fun, motivating environment."
+    },
+    {
+      "tag": "h3",
+      "t": "Do I need boxing experience to join?"
+    },
+    {
+      "tag": "p",
+      "t": "No experience is required. Our coaches provide clear instruction and modifications to ensure everyone feels confident and supported throughout class."
+    },
+    {
+      "tag": "h3",
+      "t": "What should I bring to class?"
+    },
+    {
+      "tag": "p",
+      "t": "Wear comfortable athletic clothing, bring indoor training shoes and a water bottle. Gloves and equipment are available if needed."
+    }
+  ],
+  "images": [
+    "/img/fitness-boxing/00.png",
+    "/img/fitness-boxing/01.png",
+    "/img/fitness-boxing/02.png",
+    "/img/fitness-boxing/03.png",
+    "/img/fitness-boxing/04.png",
+    "/img/fitness-boxing/05.png"
+  ],
+  "iframes": [
+    "https://box2fit.com/web-pixels@d4a53066w2b0955a2p2349baaeme3f4b52d/custom/web-pixel-shopify-custom-pixel@0540/sandbox/legacy/pages/fitness-boxing"
+  ]
+}

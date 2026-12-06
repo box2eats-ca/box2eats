@@ -1,0 +1,101 @@
+{
+  "slug": "home",
+  "url": "https://box2fit.com/",
+  "title": "Box 2 FIt",
+  "metaDescription": "",
+  "blocks": [
+    {
+      "tag": "h1",
+      "t": "Box2Fit Training Studio"
+    },
+    {
+      "tag": "p",
+      "t": "High-energy boxing and performance training for all levels. Step in, put in the work, and level up."
+    },
+    {
+      "tag": "p",
+      "t": "TRAIN YOUR WAY"
+    },
+    {
+      "tag": "p",
+      "t": "Boxing, strength, and conditioning programs designed for all levels, goals, and training styles."
+    },
+    {
+      "tag": "p",
+      "t": "Three Locations. One Membership."
+    },
+    {
+      "tag": "p",
+      "t": "Three locations delivering the Box2Fit experience, with consistent training, coaching, and community at each gym."
+    },
+    {
+      "tag": "p",
+      "t": "FUEL TO PERFORM"
+    },
+    {
+      "tag": "p",
+      "t": "Fresh, performance-focused meals created to support training intensity, recovery, and long-term results."
+    },
+    {
+      "tag": "p",
+      "t": "REP THE GRIND"
+    },
+    {
+      "tag": "p",
+      "t": "Box2Fit apparel and training gear built for performance, comfort, and everyday wear."
+    },
+    {
+      "tag": "h1",
+      "t": "PERSONAL TRAINING"
+    },
+    {
+      "tag": "h1",
+      "t": "YOUTH TRAINING"
+    },
+    {
+      "tag": "h1",
+      "t": "SHE HITS"
+    },
+    {
+      "tag": "h2",
+      "t": "Punching Back Against Parkinson’s"
+    },
+    {
+      "tag": "p",
+      "t": "Punch Out Parkinson’s supports people living with Parkinson’s disease through non contact boxing, movement, and community. Our program uses exercise to help manage symptoms, improve balance, strength, coordination, and support overall quality of life in a safe and motivating environment. Designed for all fitness levels and stages of diagnosis, classes are adaptable and welcoming. Beyond physical benefits, Punch Out Parkinson’s builds confidence, connection, and resilience, helping participants move forward together with strength and purpose."
+    },
+    {
+      "tag": "h1",
+      "t": "BEAST CAMP"
+    },
+    {
+      "tag": "h2",
+      "t": "ABOUT BOX2FIT"
+    },
+    {
+      "tag": "p",
+      "t": "Box2Fit is more than a boxing gym. It’s a family-driven boxing community built on passion, hard work, and growth. What started over ten years ago as a father and daughter training together in a park has grown into three thriving boxing clubs rooted in a love for the sport. Today, our team of dedicated coaches combines world-class training with that same family-first foundation, helping men, women, and children build strength, confidence, and skill in a supportive, high-energy environment."
+    },
+    {
+      "tag": "h2",
+      "t": "INSTAGRAM"
+    }
+  ],
+  "images": [
+    "/img/home/00.png",
+    "/img/home/01.png",
+    "/img/home/02.jpg",
+    "/img/home/03.jpg",
+    "/img/home/04.jpg",
+    "/img/home/05.jpg",
+    "/img/home/06.jpg",
+    "/img/home/07.avif",
+    "/img/home/08.jpg",
+    "/img/home/09.png",
+    "/img/home/10.jpg",
+    "/img/home/11.png"
+  ],
+  "iframes": [
+    "https://box2fit.com/web-pixels@d4a53066w2b0955a2p2349baaeme3f4b52d/custom/web-pixel-shopify-custom-pixel@0540/sandbox/legacy/"
+  ]
+}

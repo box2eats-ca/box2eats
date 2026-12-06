@@ -1,0 +1,16 @@
+{
+  "slug": "contact",
+  "url": "https://box2fit.com/pages/contact-us",
+  "title": "Contact Us – Box 2 FIt",
+  "metaDescription": "Our Customer Service is ready to assist you. Feel free to send us an email or contact us through our contact form. You can also call us at (778)-384-6284.  ",
+  "blocks": [
+    {
+      "tag": "h2",
+      "t": "CONTACT BOX 2 FIT"
+    }
+  ],
+  "images": [],
+  "iframes": [
+    "https://box2fit.com/web-pixels@d4a53066w2b0955a2p2349baaeme3f4b52d/custom/web-pixel-shopify-custom-pixel@0540/sandbox/legacy/pages/contact-us"
+  ]
+}
