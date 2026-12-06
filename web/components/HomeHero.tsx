@@ -4,13 +4,13 @@ import { LOCATIONS } from "@/content/locations";
 
 const RED = "#E11D2A";
 
-// Stat boxes. REAL facts only: three gyms, first class free, and "over ten
-// years ago" from the About copy. No invented member counts or ratings.
-type Stat = { value: string; label: string; variant: "red" | "white" | "dark" };
+// Stat card facts. REAL only: three gyms, first class free, and "over ten years
+// ago" from the About copy. No invented member counts or ratings.
+type Stat = { value: string; label: string };
 const STATS: Stat[] = [
-  { value: "3", label: "Gyms", variant: "red" },
-  { value: "$0", label: "First class", variant: "white" },
-  { value: "10+", label: "Years", variant: "dark" },
+  { value: "3", label: "Gyms" },
+  { value: "$0", label: "First class" },
+  { value: "10+", label: "Years" },
 ];
 
 export default function HomeHero() {
@@ -77,42 +77,49 @@ export default function HomeHero() {
               ))}
             </p>
 
-            {/* Stats: a row under the content on mobile. */}
-            <StatRow className="mt-10 flex gap-3 lg:hidden" />
+            {/* Stat card: three stats in a row under the content on mobile. */}
+            <div className="mt-10 lg:hidden">
+              <StatCard layout="row" />
+            </div>
           </div>
 
-          {/* Stats: stacked on the right edge, vertically centered on desktop. */}
-          <StatRow className="hidden lg:flex lg:flex-col lg:gap-4" />
+          {/* Stat card: on the right edge, vertically centered on desktop. */}
+          <div className="hidden shrink-0 lg:block lg:w-56">
+            <StatCard layout="column" />
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-function StatRow({ className }: { className: string }) {
+/**
+ * Single red card with a chamfered (diagonally cut) top-left corner. On desktop
+ * the three stats stack vertically with horizontal dividers; on mobile they sit
+ * in one row of three columns with vertical dividers.
+ */
+function StatCard({ layout }: { layout: "row" | "column" }) {
+  const isRow = layout === "row";
+  const cut = isRow ? 22 : 28;
   return (
-    <div className={className}>
-      {STATS.map((s) => (
-        <StatBox key={s.label} stat={s} />
-      ))}
-    </div>
-  );
-}
-
-function StatBox({ stat }: { stat: Stat }) {
-  const base = "flex-1 rounded-xl px-4 py-4 text-center lg:w-44 lg:flex-none lg:px-6 lg:py-5 lg:text-left";
-  const styles: Record<Stat["variant"], { className: string; style?: React.CSSProperties }> = {
-    red: { className: "text-white", style: { backgroundColor: RED } },
-    white: { className: "bg-white text-black" },
-    dark: { className: "border bg-neutral-950 text-white", style: { borderColor: RED } },
-  };
-  const v = styles[stat.variant];
-  const caption = stat.variant === "white" ? "text-black/60" : "text-white/70";
-  return (
-    <div className={`${base} ${v.className}`} style={v.style}>
-      <div className="text-3xl font-black leading-none tracking-tight lg:text-4xl">{stat.value}</div>
-      <div className={`mt-1.5 text-xs font-semibold uppercase tracking-wide ${caption}`}>
-        {stat.label}
+    <div
+      className="w-full text-white"
+      style={{
+        backgroundColor: RED,
+        clipPath: `polygon(${cut}px 0, 100% 0, 100% 100%, 0 100%, 0 ${cut}px)`,
+      }}
+    >
+      <div className={isRow ? "flex divide-x divide-white/25" : "flex flex-col divide-y divide-white/25"}>
+        {STATS.map((s) => (
+          <div key={s.label} className={isRow ? "flex-1 px-3 py-4 sm:px-4" : "px-7 py-5"}>
+            <div className="text-2xl font-black leading-none tracking-tight sm:text-3xl lg:text-4xl">
+              {s.value}
+            </div>
+            <div className="mt-1.5 text-[11px] font-semibold uppercase tracking-widest text-white/85">
+              {s.label}
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );
