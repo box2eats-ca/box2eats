@@ -163,7 +163,8 @@ export default async function LocationPage({
         <div className="grid gap-4 sm:grid-cols-2">
           <Link
             href="/classes"
-            className="group flex flex-col rounded-lg border border-white/15 bg-neutral-950 p-6 transition hover:border-white/40"
+            className="group relative flex flex-col overflow-hidden border border-white/15 bg-neutral-950 p-6 transition hover:border-white/40"
+            style={{ clipPath: "polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 18px)" }}
           >
             <h3 className="text-xl font-black uppercase tracking-tight" style={{ color: RED }}>
               Available Programs
@@ -179,7 +180,8 @@ export default async function LocationPage({
 
           <Link
             href="/schedule"
-            className="group flex flex-col rounded-lg border border-white/15 bg-neutral-950 p-6 transition hover:border-white/40"
+            className="group relative flex flex-col overflow-hidden border border-white/15 bg-neutral-950 p-6 transition hover:border-white/40"
+            style={{ clipPath: "polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 18px)" }}
           >
             <h3 className="text-xl font-black uppercase tracking-tight" style={{ color: RED }}>
               Class Schedules

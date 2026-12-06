@@ -73,7 +73,8 @@ export default function PrivateTrainingPage() {
           {OFFERINGS.map((item) => (
             <div
               key={item.title}
-              className="flex flex-col rounded-lg border border-black/10 bg-neutral-50 p-6"
+              className="relative flex flex-col overflow-hidden border border-black/10 bg-neutral-50 p-6"
+              style={{ clipPath: "polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 18px)" }}
             >
               <h3
                 className="text-lg font-black uppercase tracking-tight"
@@ -84,6 +85,11 @@ export default function PrivateTrainingPage() {
               <p className="mt-3 text-sm leading-relaxed text-black/70">
                 {item.body}
               </p>
+              <span
+                aria-hidden
+                className="absolute bottom-0 right-0 h-7 w-7"
+                style={{ backgroundColor: RED, clipPath: "polygon(100% 0, 100% 100%, 0 100%)" }}
+              />
             </div>
           ))}
         </div>

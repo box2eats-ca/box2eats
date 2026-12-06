@@ -65,7 +65,10 @@ export default function Page() {
         title="A Registered Boxing BC Club"
         intro="Box2Fit is a registered Boxing BC competitive boxing club with an active competitive boxing team. We are not simply a fitness facility that incorporates boxing into workouts. We teach the sport of boxing and provide opportunities for athletes to develop and compete."
       >
-        <div className="flex flex-col items-start gap-6 rounded-lg border border-black/10 bg-neutral-50 p-6 sm:flex-row sm:items-center sm:p-8">
+        <div
+          className="relative overflow-hidden flex flex-col items-start gap-6 border border-black/10 bg-neutral-50 p-6 sm:flex-row sm:items-center sm:p-8"
+          style={{ clipPath: "polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 18px)" }}
+        >
           {BOXING_BC_LOGO ? (
             // Official Boxing BC color wordmark on a white proof panel. Shown
             // only when BOXING_BC_LOGO is set; swap back to the text badge by
@@ -105,18 +108,16 @@ export default function Page() {
           {OFFERINGS.map((o) => (
             <div
               key={o.title}
-              className="rounded-lg border border-white/10 bg-white/5 p-6"
+              className="relative overflow-hidden border border-white/10 bg-white/5 p-6"
+              style={{ clipPath: "polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 18px)" }}
             >
-              <div
-                className="mb-3 h-1 w-10 rounded"
-                style={{ backgroundColor: RED }}
-              />
               <h3 className="text-xl font-bold uppercase tracking-tight">
                 {o.title}
               </h3>
               <p className="mt-3 text-base leading-relaxed text-white/75">
                 {o.body}
               </p>
+              <span aria-hidden className="absolute bottom-0 right-0 h-7 w-7" style={{ backgroundColor: RED, clipPath: "polygon(100% 0, 100% 100%, 0 100%)" }} />
             </div>
           ))}
         </div>
@@ -139,8 +140,10 @@ export default function Page() {
 
       {/* Important factual note: nobody is required to spar or compete */}
       <Section>
-        <div className="rounded-lg border border-black/10 bg-neutral-50 p-6 sm:p-8">
-          <div className="mb-4 h-1 w-12 rounded" style={{ backgroundColor: RED }} />
+        <div
+          className="relative overflow-hidden border border-black/10 bg-neutral-50 p-6 sm:p-8"
+          style={{ clipPath: "polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 18px)" }}
+        >
           <h2 className="text-2xl font-black uppercase tracking-tight sm:text-3xl">
             Boxing For Everyone
           </h2>
@@ -152,6 +155,7 @@ export default function Page() {
             Competitive participation and sparring are subject to applicable
             Boxing BC registration, eligibility and coaching requirements.
           </p>
+          <span aria-hidden className="absolute bottom-0 right-0 h-7 w-7" style={{ backgroundColor: RED, clipPath: "polygon(100% 0, 100% 100%, 0 100%)" }} />
         </div>
       </Section>
 
@@ -179,7 +183,8 @@ export default function Page() {
           ].map(([title, body], i) => (
             <li
               key={title}
-              className="rounded-lg border border-white/10 bg-white/5 p-6"
+              className="relative overflow-hidden border border-white/10 bg-white/5 p-6"
+              style={{ clipPath: "polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 18px)" }}
             >
               <div
                 className="mb-3 text-3xl font-black"

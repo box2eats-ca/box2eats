@@ -77,10 +77,18 @@ export default function AboutPage() {
       >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {VALUES.map((v) => (
-            <div key={v.title} className="flex flex-col rounded-lg border border-black/10 bg-neutral-50 p-6">
-              <span aria-hidden className="h-1 w-10 rounded" style={{ backgroundColor: RED }} />
-              <h3 className="mt-4 text-lg font-black uppercase tracking-tight">{v.title}</h3>
+            <div
+              key={v.title}
+              className="relative flex flex-col overflow-hidden border border-black/10 bg-neutral-50 p-6"
+              style={{ clipPath: "polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 18px)" }}
+            >
+              <h3 className="text-lg font-black uppercase tracking-tight">{v.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-black/70">{v.body}</p>
+              <span
+                aria-hidden
+                className="absolute bottom-0 right-0 h-7 w-7"
+                style={{ backgroundColor: RED, clipPath: "polygon(100% 0, 100% 100%, 0 100%)" }}
+              />
             </div>
           ))}
         </div>
