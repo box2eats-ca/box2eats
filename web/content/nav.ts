@@ -36,15 +36,12 @@ export const LOCATION_LINKS: NavLink[] = [
   { label: "Cloverdale", href: "/locations/cloverdale" },
 ];
 
-export const ABOUT_LINKS: NavLink[] = [
-  { label: "About Us", href: "/about" },
-  { label: "Box2Eats", href: "/box2eats" },
-];
-
-// "Explore More" dropdown. Only Punch Out Parkinson's for now (whether Box2Eats
-// / Box 2 Fit Online also belong here is still an open question with the user).
+// "Explore More" dropdown: Punch Out Parkinson's, Box2Eats and Box 2 Fit Online
+// (user approved moving the latter two here out of About).
 export const EXPLORE_LINKS: NavLink[] = [
   { label: "Punch Out Parkinson's", href: "/punch-out-parkinsons" },
+  { label: "Box2Eats", href: "/box2eats" },
+  { label: "Box 2 Fit Online", href: "/online" },
 ];
 
 // Main navigation: 6 grouped items. "Explore More" carries href
@@ -55,7 +52,7 @@ export const NAV: NavLink[] = [
   { label: "Pricing", href: "/memberships" },
   { label: "Locations", href: "/locations", children: LOCATION_LINKS },
   { label: "Fight Team", href: "/competitive-boxing" },
-  { label: "About", href: "/about", children: ABOUT_LINKS },
+  { label: "About", href: "/about" },
   { label: "Explore More", href: "/punch-out-parkinsons", children: EXPLORE_LINKS },
 ];
 

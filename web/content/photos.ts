@@ -80,4 +80,20 @@ export const PROGRAM_CARD_IMAGES = {
   "/punch-out-parkinsons": "/programs/punch-out-parkinsons.webp",
 } as const;
 
+// Nav dropdown ONLY: illustrated, cel-shaded "game loading screen" cards
+// (AI-generated, user-requested; sunset reds/oranges, thick outlines). These
+// replace the real photos in the Programs mega menu only. Everywhere else on
+// the site (homepage, /classes) keeps PROGRAM_CARD_IMAGES above. 800x400 (2:1).
+export const NAV_CARD_IMAGES = {
+  "/fitness-boxing": "/photos/nav/fitness-boxing.webp",
+  "/beast-camp": "/photos/nav/beast-camp.webp",
+  "/kids-boxing": "/photos/nav/kids-boxing.webp",
+  "/youth-program": "/photos/nav/youth-program.webp",
+  "/competitive-boxing": "/photos/nav/competitive-boxing.webp",
+  "/technical-boxing": "/photos/nav/technical-boxing.webp",
+  "/she-hits": "/photos/nav/she-hits.webp",
+  "/private-training": "/photos/nav/private-training.webp",
+  "/personal-training": "/photos/nav/personal-training.webp",
+} as const;
+
 export default PHOTOS;

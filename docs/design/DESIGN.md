@@ -136,7 +136,7 @@ Logo `/brand/box2fit-logo.png`. Hero video `/video/hero.mp4` (poster `/img/home/
 
 ### Hard rules (repeat for every page and every design option)
 - Black / white / red `#E11D2A` only. One accent. No decorative gradients.
-- Real client photography and video only. No stock, no AI imagery.
+- Real client photography and video only. No stock, no AI imagery. Approved exception: the nav Programs mega-menu uses user-requested AI illustrations (cel-shaded, sunset reds/oranges) in `/photos/nav/`, keyed by `NAV_CARD_IMAGES`; the rest of the site keeps real photos.
 - Real facts only. Never invent member counts, ratings or numbers.
 - Oswald uppercase display, Geist Sans body. No em dashes.
 - `web/` is owned by the website build; design explorations live outside it.
