@@ -15,7 +15,7 @@ const STATS: Stat[] = [
 
 export default function HomeHero() {
   return (
-    <section className="relative isolate flex min-h-[72vh] items-center overflow-hidden bg-black text-white lg:min-h-[86vh]">
+    <section className="relative isolate flex min-h-[72dvh] items-center overflow-hidden bg-black text-white lg:min-h-[86dvh]">
       <video
         className="absolute inset-0 -z-20 h-full w-full object-cover"
         autoPlay

@@ -10,7 +10,7 @@ const RED = "#E11D2A";
  */
 export default function StickyMobileCTA() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-black/95 p-3 backdrop-blur md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-black/95 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden">
       <Link
         href="/free-class"
         className="block rounded px-5 py-3 text-center text-sm font-bold uppercase tracking-wide text-white transition hover:brightness-110"

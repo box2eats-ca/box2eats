@@ -56,13 +56,13 @@ export default function FreeTrialForm({ compact = false }: { compact?: boolean }
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4 text-left" noValidate>
+    <form onSubmit={onSubmit} className="space-y-4 text-left">
       <div className={compact ? "space-y-4" : "grid gap-4 sm:grid-cols-2"}>
-        <Field name="name" label="Name" required />
-        <Field name="email" label="Email" type="email" required />
+        <Field name="name" label="Name" required autoComplete="name" />
+        <Field name="email" label="Email" type="email" required autoComplete="email" inputMode="email" />
       </div>
       <div className={compact ? "space-y-4" : "grid gap-4 sm:grid-cols-2"}>
-        <Field name="phone" label="Phone" type="tel" required />
+        <Field name="phone" label="Phone" type="tel" required autoComplete="tel" inputMode="tel" />
         <div>
           <label htmlFor="location" className="mb-1 block text-sm font-semibold">
             Preferred location <span style={{ color: RED }}>*</span>
@@ -72,7 +72,7 @@ export default function FreeTrialForm({ compact = false }: { compact?: boolean }
             name="location"
             required
             defaultValue=""
-            className="w-full rounded border border-black/20 bg-white px-3 py-2 outline-none focus:border-black"
+            className="w-full rounded border border-black/20 bg-white px-3 py-2 text-base text-neutral-900 outline-none focus:border-black focus-visible:ring-2 focus-visible:ring-black/50"
           >
             <option value="" disabled>
               Choose a gym
@@ -93,7 +93,7 @@ export default function FreeTrialForm({ compact = false }: { compact?: boolean }
           id="program"
           name="program"
           defaultValue={PROGRAM_OPTIONS[0]}
-          className="w-full rounded border border-black/20 bg-white px-3 py-2 outline-none focus:border-black"
+          className="w-full rounded border border-black/20 bg-white px-3 py-2 text-base text-neutral-900 outline-none focus:border-black focus-visible:ring-2 focus-visible:ring-black/50"
         >
           {PROGRAM_OPTIONS.map((p) => (
             <option key={p} value={p}>
@@ -129,11 +129,15 @@ function Field({
   label,
   type = "text",
   required = false,
+  autoComplete,
+  inputMode,
 }: {
   name: string;
   label: string;
   type?: string;
   required?: boolean;
+  autoComplete?: string;
+  inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"];
 }) {
   return (
     <div>
@@ -145,7 +149,9 @@ function Field({
         name={name}
         type={type}
         required={required}
-        className="w-full rounded border border-black/20 px-3 py-2 outline-none focus:border-black"
+        autoComplete={autoComplete}
+        inputMode={inputMode}
+        className="w-full rounded border border-black/20 px-3 py-2 text-base text-neutral-900 outline-none focus:border-black focus-visible:ring-2 focus-visible:ring-black/50"
       />
     </div>
   );

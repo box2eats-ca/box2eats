@@ -42,6 +42,7 @@ export default function ThreeGyms({
               <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
                 <Link
                   href={`/locations/${l.slug}`}
+                  aria-label={`${l.city} gym details`}
                   className={`${text} underline underline-offset-4 hover:opacity-70`}
                 >
                   Gym details
@@ -50,11 +51,16 @@ export default function ThreeGyms({
                   href={l.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`Directions to Box2Fit ${l.city}`}
                   className={`${text} underline underline-offset-4 hover:opacity-70`}
                 >
                   Directions
                 </a>
-                <a href={SITE.phoneHref} className={`${text} underline underline-offset-4 hover:opacity-70`}>
+                <a
+                  href={SITE.phoneHref}
+                  aria-label={`Call Box2Fit ${l.city}`}
+                  className={`${text} underline underline-offset-4 hover:opacity-70`}
+                >
                   Call
                 </a>
               </div>

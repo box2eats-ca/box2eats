@@ -30,12 +30,20 @@ function firstPara(c: PageContent): string {
 // one per program, replacing the earlier AI-generated card images.
 const CARD_IMAGES: Record<string, string> = PROGRAM_CARD_IMAGES;
 
+// Curated blurbs that win over the scraped first paragraph, for pages where the
+// scrape picked up a pricing/inclusion note instead of a real description. Copy
+// is drawn from the program page's own description.
+const BLURB_OVERRIDES: Record<string, string> = {
+  "/she-hits":
+    "Our women-only boxing program for real confidence, real skill and real community. Learn proper fundamentals, self-defense and conditioning.",
+};
+
 function prog(label: string, href: string, c: PageContent, imgIndex = 2): Program {
   const imgs = (c as PageContent).images;
   // Prefer the custom card image; otherwise fall back to a scraped photo
   // (indexes 0-1 are the barbed-wire hero graphic, real photos start ~2).
   const image = CARD_IMAGES[href] ?? imgs[imgIndex] ?? imgs[imgs.length - 1] ?? imgs[0];
-  return { label, href, image, blurb: firstPara(c as PageContent) };
+  return { label, href, image, blurb: BLURB_OVERRIDES[href] ?? firstPara(c as PageContent) };
 }
 
 export const PROGRAMS: Program[] = [

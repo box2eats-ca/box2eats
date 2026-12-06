@@ -25,24 +25,28 @@ export default function FamilyCalculator() {
           <button
             type="button"
             aria-label="Fewer members"
+            disabled={members <= 1}
             onClick={() => setMembers((m) => Math.max(1, m - 1))}
-            className="h-9 w-9 rounded border border-white/20 text-lg font-bold text-white transition hover:bg-white/10"
+            className="h-9 w-9 rounded border border-white/20 text-lg font-bold text-white transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/60 disabled:opacity-40 disabled:hover:bg-transparent"
           >
             -
           </button>
-          <span className="w-8 text-center text-2xl font-black tabular-nums">{members}</span>
+          <span className="w-8 text-center text-2xl font-black tabular-nums" aria-label={`${members} family members`}>
+            {members}
+          </span>
           <button
             type="button"
             aria-label="More members"
+            disabled={members >= 8}
             onClick={() => setMembers((m) => Math.min(8, m + 1))}
-            className="h-9 w-9 rounded border border-white/20 text-lg font-bold text-white transition hover:bg-white/10"
+            className="h-9 w-9 rounded border border-white/20 text-lg font-bold text-white transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/60 disabled:opacity-40 disabled:hover:bg-transparent"
           >
             +
           </button>
         </div>
       </div>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-3">
+      <div className="mt-6 grid gap-4 sm:grid-cols-3" aria-live="polite">
         <Stat label="Monthly total" value={`$${money(monthly)}`} />
         <Stat label="Average per person" value={`$${money(perPerson)}`} highlight />
         <Stat label="Saved per year" value={`$${money(annualSaving)}`} />
