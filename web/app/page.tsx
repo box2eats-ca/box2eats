@@ -1,9 +1,9 @@
 export default function Home() {
   return (
-    <main
+    <section
       data-testid="home"
       style={{
-        minHeight: "100vh",
+        minHeight: "calc(100vh - 8rem)",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -21,6 +21,6 @@ export default function Home() {
       <p style={{ opacity: 0.7, maxWidth: "42ch" }}>
         New site in progress &mdash; rebuilt on Next.js + Vercel.
       </p>
-    </main>
+    </section>
   );
 }

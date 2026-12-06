@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main
+    <section
       data-testid="not-found"
       style={{
         minHeight: "70vh",
@@ -22,6 +22,6 @@ export default function NotFound() {
       <Link href="/" style={{ textDecoration: "underline", fontWeight: 600 }}>
         Back to Box 2 Fit
       </Link>
-    </main>
+    </section>
   );
 }
