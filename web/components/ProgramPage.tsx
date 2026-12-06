@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import ThreeGyms from "@/components/ThreeGyms";
@@ -14,12 +15,39 @@ type ProgramPageProps = {
   /** Override the hero subtitle. Defaults to the lead paragraph; when set, the
    *  full lead paragraph is kept in the What To Expect body so nothing is lost. */
   heroSubtitle?: string;
+  /** Real photo shown beside the What To Expect intro. Pass a curated real photo
+   *  (PHOTOS / PROGRAM_CARD_IMAGES) rather than relying on content.images, whose
+   *  first entries are the decorative barbed-wire plates. Falls back to the first
+   *  real gallery photo when omitted. */
+  featureImage?: string;
   /** Append the boxing "three gyms" + "get started" modules. Off for non-program
    *  pages such as Box2Eats. */
   appendModules?: boolean;
 };
 
 const RED = "#E11D2A";
+// Feature-photo frame: chamfer on the top-left and bottom-right corners.
+const FRAME_CHAMFER =
+  "polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px)";
+// Red corner-triangle, top-right of the feature photo.
+const TRI_CLIP = "polygon(100% 0, 0 0, 100% 100%)";
+
+// The barbed-wire background plates used as the old program heroes (hash-
+// verified, not photos): one shared red graphic that sits at 00.png and 01.png
+// in each boxing program, plus the magenta she-hits plate at 00.jpg. They are
+// dropped from the feature image and the gallery so only real photos show.
+const NON_PHOTO_IMAGES = new Set<string>([
+  ...[
+    "fitness-boxing",
+    "kids-boxing",
+    "youth-program",
+    "technical-boxing",
+    "beast-camp",
+    "personal-training",
+    "punch-out-parkinsons",
+  ].flatMap((p) => [`/img/${p}/00.png`, `/img/${p}/01.png`]),
+  "/img/she-hits/00.jpg",
+]);
 
 export function cleanTitle(t: string): string {
   // Strip only the site-name suffix: the " | <descriptor>" tail and the
@@ -132,6 +160,7 @@ export default function ProgramPage({
   heroImage,
   heroArt,
   heroSubtitle,
+  featureImage,
   appendModules = true,
 }: ProgramPageProps) {
   const blocks = cleanBlocks(content);
@@ -153,7 +182,21 @@ export default function ProgramPage({
         }
       : null;
   const hero = heroImage ?? content.images[0];
-  const gallery = content.images.slice(1, 4);
+  // Centred wire-art heroes give the title less room than a left-aligned photo
+  // hero, so step long multi-word titles (e.g. "Beast Camp Boxing Training")
+  // down a size to clear the wire at every width.
+  const compactTitle = Boolean(heroArt) && cleanTitle(content.title).split(/\s+/).length >= 3;
+
+  // Real photos only, de-duplicated, with the barbed-wire plates removed.
+  const photos = [...new Set(content.images)].filter((src) => !NON_PHOTO_IMAGES.has(src));
+  // Program-page treatment: feature photo beside the intro + a white gallery.
+  // Off for Box2Eats (appendModules === false), which keeps its original layout.
+  const programLayout = appendModules;
+  // Intro photo: the page's curated real photo, or the first real gallery photo.
+  const featurePhoto = programLayout ? featureImage ?? photos[0] : undefined;
+  const gallery = programLayout
+    ? photos.filter((src) => src !== featurePhoto).slice(0, 3)
+    : content.images.slice(1, 4);
 
   return (
     <>
@@ -167,28 +210,52 @@ export default function ProgramPage({
           { label: "View Schedule", href: "/schedule" },
         ]}
         align={heroArt ? "center" : "left"}
+        compactTitle={compactTitle}
         minH="58vh"
       />
 
       <section className="bg-white text-black">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
-          <p className="mb-3 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
-            What To Expect
-          </p>
+          <div className={featurePhoto ? "grid items-center gap-10 lg:grid-cols-2 lg:gap-14" : ""}>
+            <div className={featurePhoto ? "" : "max-w-[760px]"}>
+              <p className="mb-3 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
+                What To Expect
+              </p>
 
-          {expect.heading && (
-            <h2 className="max-w-[760px] text-3xl font-black uppercase tracking-tight text-balance sm:text-4xl">
-              {expect.heading}
-            </h2>
-          )}
+              {expect.heading && (
+                <h2 className="text-3xl font-black uppercase tracking-tight text-balance sm:text-4xl">
+                  {expect.heading}
+                </h2>
+              )}
 
-          {expect.intro.length > 0 && (
-            <div className="mt-5 max-w-[760px] space-y-4 text-lg leading-relaxed text-neutral-700">
-              {expect.intro.map((t, i) => (
-                <p key={i}>{t}</p>
-              ))}
+              {expect.intro.length > 0 && (
+                <div className="mt-5 space-y-4 text-lg leading-relaxed text-neutral-700">
+                  {expect.intro.map((t, i) => (
+                    <p key={i}>{t}</p>
+                  ))}
+                </div>
+              )}
             </div>
-          )}
+
+            {featurePhoto && (
+              <div className="relative mx-auto w-full max-w-[560px] lg:mx-0 lg:ml-auto">
+                <span
+                  aria-hidden
+                  className="absolute top-0 right-0 z-10 h-[52px] w-[52px]"
+                  style={{ backgroundColor: RED, clipPath: TRI_CLIP }}
+                />
+                <div className="relative aspect-[4/3] overflow-hidden" style={{ clipPath: FRAME_CHAMFER }}>
+                  <Image
+                    src={featurePhoto}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 560px, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+            )}
+          </div>
 
           {expect.benefits.length > 0 && (
             <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -276,16 +343,46 @@ export default function ProgramPage({
         </section>
       )}
 
-      {gallery.length > 0 && (
-        <section className="bg-black">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-2 px-5 pb-16 sm:grid-cols-3">
-            {gallery.map((src) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={src} src={src} alt="" className="h-64 w-full rounded object-cover" />
-            ))}
-          </div>
-        </section>
-      )}
+      {gallery.length > 0 &&
+        (programLayout ? (
+          <section className="bg-white text-black">
+            <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
+              <div className="mb-10 max-w-3xl">
+                <p className="mb-3 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
+                  Inside The Class
+                </p>
+                <h2 className="text-3xl font-black uppercase tracking-tight text-balance sm:text-4xl">
+                  {cleanTitle(content.title)} At Box2Fit
+                </h2>
+                <p className="mt-4 text-lg leading-relaxed text-neutral-700">
+                  A look at the training, the coaching and the community.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {gallery.map((src) => (
+                  <div key={src} className="relative aspect-[4/3] overflow-hidden bg-neutral-100">
+                    <Image
+                      src={src}
+                      alt=""
+                      fill
+                      sizes="(min-width: 640px) 33vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : (
+          <section className="bg-black">
+            <div className="mx-auto grid max-w-7xl grid-cols-1 gap-2 px-5 pb-16 sm:grid-cols-3">
+              {gallery.map((src) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={src} src={src} alt="" className="h-64 w-full rounded object-cover" />
+              ))}
+            </div>
+          </section>
+        ))}
 
       {appendModules && (
         <>

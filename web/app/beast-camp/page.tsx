@@ -14,6 +14,9 @@ export default function Page() {
   return (
     <ProgramPage
       content={content}
+      heroArt="/photos/heroes/wire-beast-camp.webp"
+      featureImage="/photos/programs/beast-camp-tire-flip.webp"
+      heroSubtitle="Beast Camp is a high-intensity, month-to-month training program designed to challenge your strength, conditioning, and mental toughness."
     />
   );
 }

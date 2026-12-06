@@ -14,6 +14,9 @@ export default function Page() {
   return (
     <ProgramPage
       content={content}
+      heroArt="/photos/heroes/wire-fitness-boxing.webp"
+      featureImage="/photos/programs/fitness-boxing-shadow.webp"
+      heroSubtitle="Our Fitness Boxing program delivers a high-energy, full-body workout that combines boxing-based cardio, strength training, and conditioning."
     />
   );
 }

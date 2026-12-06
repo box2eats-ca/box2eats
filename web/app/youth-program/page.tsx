@@ -14,6 +14,9 @@ export default function Page() {
   return (
     <ProgramPage
       content={content}
+      heroArt="/photos/heroes/wire-youth-program.webp"
+      featureImage="/photos/programs/youth-boxing-heavy-bags.webp"
+      heroSubtitle="Our Youth Program is designed to help kids and teens build confidence, discipline, and strength through structured boxing and fitness training."
     />
   );
 }

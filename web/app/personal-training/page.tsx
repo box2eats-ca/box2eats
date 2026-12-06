@@ -14,6 +14,9 @@ export default function Page() {
   return (
     <ProgramPage
       content={content}
+      heroArt="/photos/heroes/wire-personal-training.webp"
+      featureImage="/programs/personal-training.webp"
+      heroSubtitle="Our Personal Training program delivers customized, one-on-one or small-group coaching designed to help you reach your specific fitness goals efficiently and safely."
     />
   );
 }

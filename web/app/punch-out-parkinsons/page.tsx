@@ -15,6 +15,7 @@ export default function Page() {
     <ProgramPage
       content={content}
       heroArt="/photos/heroes/wire-punch-out-parkinsons.webp"
+      featureImage="/photos/parkinsons/group-class.webp"
       heroSubtitle="Punch-Out Parkinson’s is a non-contact boxing and movement program designed to help individuals living with Parkinson’s disease stay active, confident, and engaged."
     />
   );

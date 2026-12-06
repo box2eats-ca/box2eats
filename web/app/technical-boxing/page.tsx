@@ -14,6 +14,9 @@ export default function Page() {
   return (
     <ProgramPage
       content={content}
+      heroArt="/photos/heroes/wire-technical-boxing.webp"
+      featureImage="/photos/programs/technical-boxing-sparring.webp"
+      heroSubtitle="Our Technical Training program is designed to improve boxing fundamentals through focused, coach-led instruction."
     />
   );
 }

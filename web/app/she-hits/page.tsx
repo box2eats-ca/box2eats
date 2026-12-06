@@ -14,6 +14,8 @@ export default function Page() {
   return (
     <ProgramPage
       content={content}
+      heroArt="/photos/heroes/wire-she-hits.webp"
+      featureImage="/photos/programs/she-hits-group.webp"
       heroSubtitle="She Hits is our women-only boxing program built for real confidence, real skill, and real community."
     />
   );
