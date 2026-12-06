@@ -80,3 +80,49 @@ html {
   transform: rotate(-45deg);
   pointer-events: none;
 }
+
+/* Outlined chamfer chip (filter buttons): same idea at a 10px cut and a 1.5px
+   border. The diagonal colour tracks the border via --chamfer-line, set per
+   state (default grey, hover ink, pressed red). */
+.chip-chamfer-tl {
+  position: relative;
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px);
+}
+.chip-chamfer-tl::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9.25px;
+  width: 16px;
+  height: 1.5px;
+  background: var(--chamfer-line, currentColor);
+  transform-origin: left center;
+  transform: rotate(-45deg) translateY(1px);
+  pointer-events: none;
+}
+
+/* Program card: red corner-triangle accent, top-right of the photo, grows a
+   little on hover. */
+.prog-card-tri {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 36px 36px 0;
+  border-color: transparent #e11d2a transparent transparent;
+  transition: border-width 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.group:hover .prog-card-tri {
+  border-width: 0 46px 46px 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .prog-card-tri {
+    transition: none;
+  }
+  .group:hover .prog-card-tri {
+    border-width: 0 36px 36px 0;
+  }
+}
