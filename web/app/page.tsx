@@ -5,6 +5,7 @@ import Section from "@/components/Section";
 import PricingCTA from "@/components/PricingCTA";
 import HomeHero from "@/components/HomeHero";
 import PricingStepper from "@/components/PricingStepper";
+import InstagramSection from "@/components/InstagramSection";
 import FaqDark from "@/components/FaqDark";
 import HomeFreeClassSplit from "@/components/HomeFreeClassSplit";
 import { PROGRAMS } from "@/content/programs";
@@ -277,6 +278,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* 12. Instagram feed (light grey, between white About and dark FAQ) */}
+      <InstagramSection />
 
       {/* 13. FAQ (dark, two-column: red panel + accordion) */}
       <section id="faq" className="scroll-mt-24 border-t border-white/10" style={{ backgroundColor: "#0b0b0d", color: "#fff" }}>
