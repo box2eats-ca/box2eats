@@ -36,8 +36,14 @@ const VALUES = [
   },
 ];
 
-// Real-photo gallery: community + coaches imagery, decorative only.
-const GALLERY = [...PHOTOS.community, ...PHOTOS.coaches];
+// Real-photo gallery, decorative. Drops community[0] (women-hand-wraps), which
+// is now the Our Story photo above, so it does not appear twice, and tops the
+// grid back up to eight (4x2) with another real community photo.
+const GALLERY = [
+  ...PHOTOS.community.filter((p) => p.src !== PHOTOS.community[0].src),
+  ...PHOTOS.coaches,
+  PHOTOS.events[0],
+];
 
 export default function AboutPage() {
   return (
@@ -137,9 +143,13 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      {/* Real-photo gallery (decorative) */}
-      <section className="bg-black">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-2 px-5 py-16 sm:grid-cols-4">
+      {/* Real-photo community gallery (decorative), white with a standard intro. */}
+      <Section
+        eyebrow="Our Community"
+        title="Life Inside Box2Fit"
+        intro="Classes, training and the people who make our three gyms feel like family."
+      >
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {GALLERY.map((photo) => (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -150,7 +160,7 @@ export default function AboutPage() {
             />
           ))}
         </div>
-      </section>
+      </Section>
 
       {/* Final CTA */}
       <PricingCTA
