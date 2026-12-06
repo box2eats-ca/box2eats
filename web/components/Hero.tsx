@@ -58,7 +58,11 @@ export default function Hero({
       )}
       <div
         className={`mx-auto w-full max-w-7xl py-20 ${
-          art ? "px-[22%] sm:px-5" : "px-5"
+          // Art heroes fit the wire to the width, so its framing sits ~20% in
+          // from each edge at every size. Inset the content ~22% at all widths
+          // so the text block stays in the empty centre and never overlaps the
+          // wire, from phones up through desktop.
+          art ? "px-[22%]" : "px-5"
         } ${align === "center" ? "text-center" : "text-left"}`}
       >
         <h1 className="text-4xl font-black uppercase leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">

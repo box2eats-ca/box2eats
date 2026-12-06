@@ -42,7 +42,7 @@ export default function MembershipsPage() {
         title="Memberships & Pricing"
         subtitle="Simple, transparent pricing. One membership gives you access to all three Box2Fit gyms, with no long-term contract."
         art="/photos/heroes/wire-memberships.webp"
-        align="left"
+        align="center"
         minH="52vh"
         ctas={[
           { label: "Start With A Free Class", href: SITE.freeClass },
@@ -57,6 +57,7 @@ export default function MembershipsPage() {
         eyebrow="Simple, Transparent Pricing"
         title={FAMILY.headline}
         intro={FAMILY.blurb}
+        center
         className="border-b border-neutral-200"
       >
         <PricingStepper />

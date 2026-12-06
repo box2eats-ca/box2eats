@@ -8,8 +8,10 @@ import { INDIVIDUAL, familyMonthly, money } from "@/content/pricing";
 const RED = "#E11D2A";
 const MIN = 1;
 const MAX = 8; // matches the existing calculator cap
-// One bold chamfer: cut the top-left and bottom-left corners of the dark card.
-const CARD_CUT = "polygon(24px 0, 100% 0, 100% 100%, 24px 100%, 0 calc(100% - 24px), 0 24px)";
+// One bold chamfer: cut the top-right and bottom-left corners of the dark card
+// (top-left stays square). Padding is symmetric and larger than the cut, so no
+// content clips at either cut.
+const CARD_CUT = "polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px))";
 
 /**
  * Live "stepper card": a members stepper (1 to 8) drives the monthly total,
