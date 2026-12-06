@@ -61,8 +61,8 @@ export default function LocationsGyms() {
     <section className="bg-white text-black">
       {/* Bottom padding is trimmed (vs the standard py-16 sm:py-20) to pull the
           following white GetStarted section up: the gap to its eyebrow is cut
-          ~20% at both breakpoints. GetStarted is shared, so it is left alone. */}
-      <div className="mx-auto max-w-7xl px-5 pt-16 pb-[38px] sm:pt-20 sm:pb-12">
+          ~30% at both breakpoints. GetStarted is shared, so it is left alone. */}
+      <div className="mx-auto max-w-7xl px-5 pt-16 pb-[26px] sm:pt-20 sm:pb-8">
         <header className="mb-9 max-w-3xl">
           <p className="mb-2 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
             Three Gyms, One Community
