@@ -4,14 +4,144 @@ import { LOCATIONS } from "@/content/locations";
 
 const RED = "#E11D2A";
 
-// Stat card facts. REAL only: three gyms, first class free, and "over ten years
-// ago" from the About copy. No invented member counts or ratings.
-type Stat = { value: string; label: string };
+// Hero stat tiles (design: Option 5, "stacked cut-corner tiles with icons").
+// REAL facts only: three gyms, first class free, "over ten years ago" (About).
+// Red / white / red; only the middle First Class tile steps out further left,
+// the Gyms and Years tiles share a width so their left edges line up.
+type IconName = "pin" | "ticket" | "shield";
+type Stat = { value: string; label: string; tile: "red" | "white"; icon: IconName; w: number };
+const INK = "#111111"; // near-black text on the white tile
 const STATS: Stat[] = [
-  { value: "3", label: "Gyms" },
-  { value: "$0", label: "First class" },
-  { value: "10+", label: "Years" },
+  { value: "3", label: "Gyms", tile: "red", icon: "pin", w: 240 },
+  { value: "$0", label: "First Class", tile: "white", icon: "ticket", w: 280 },
+  { value: "10+", label: "Years", tile: "red", icon: "shield", w: 240 },
 ];
+
+function Icon({ name, size, stroke }: { name: IconName; size: number; stroke: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={stroke}
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      style={{ flex: "0 0 auto" }}
+    >
+      {name === "pin" && (
+        <>
+          <path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z" />
+          <circle cx="12" cy="11" r="2.2" />
+        </>
+      )}
+      {name === "ticket" && (
+        <>
+          <path d="M4 7.5h16v3a1.8 1.8 0 0 0 0 3.6v3.4H4v-3.4a1.8 1.8 0 0 0 0-3.6z" />
+          <path d="M14.5 7.5v10" />
+        </>
+      )}
+      {name === "shield" && <path d="M12 3.5l6.5 2.4v5.3c0 4.3-3 7.3-6.5 8.8-3.5-1.5-6.5-4.5-6.5-8.8V5.9z" />}
+    </svg>
+  );
+}
+
+const CLIP = (cut: number) =>
+  `polygon(${cut}px 0, 100% 0, 100% 100%, ${cut}px 100%, 0 calc(100% - ${cut}px), 0 ${cut}px)`;
+
+/** Desktop: three chamfered tiles stacked, flush to the right edge; the middle
+ *  (white) tile steps out further left than the matched red Gyms/Years tiles. */
+function HeroStatsDesktop() {
+  return (
+    <ul aria-label="Box2Fit by the numbers" className="m-0 flex list-none flex-col items-end p-0" style={{ gap: 10 }}>
+      {STATS.map((s) => {
+        const white = s.tile === "white";
+        const ink = white ? INK : "#fff";
+        return (
+          <li
+            key={s.label}
+            className="relative flex items-center"
+            style={{
+              width: s.w,
+              gap: 16,
+              padding: "16px 26px 16px 22px",
+              background: white ? "#ffffff" : RED,
+              clipPath: CLIP(18),
+            }}
+          >
+            <Icon name={s.icon} size={30} stroke={white ? RED : "#fff"} />
+            <span className="flex min-w-0 flex-col">
+              <span className="font-display" style={{ fontWeight: 700, fontSize: 44, lineHeight: 0.86, letterSpacing: "-.01em", color: ink }}>
+                {s.value}
+              </span>
+              <span
+                className="font-display"
+                style={{
+                  marginTop: 6,
+                  fontWeight: 600,
+                  fontSize: 13,
+                  lineHeight: 1,
+                  textTransform: "uppercase",
+                  letterSpacing: ".16em",
+                  whiteSpace: "nowrap",
+                  color: ink,
+                }}
+              >
+                {s.label}
+              </span>
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** Mobile: a flush-right row of three equal chamfered cells under the buttons
+ *  (red / white / red). */
+function HeroStatsMobile() {
+  return (
+    <ul aria-label="Box2Fit by the numbers" className="m-0 flex list-none p-0" style={{ gap: 8 }}>
+      {STATS.map((s, i) => {
+        const white = s.tile === "white";
+        const ink = white ? INK : "#fff";
+        const last = i === STATS.length - 1;
+        return (
+          <li
+            key={s.label}
+            className="relative flex flex-1 flex-col items-start"
+            style={{
+              gap: 8,
+              padding: last ? "12px 20px 12px 16px" : "12px 16px",
+              background: white ? "#ffffff" : RED,
+              clipPath: CLIP(14),
+            }}
+          >
+            <Icon name={s.icon} size={24} stroke={white ? RED : "#fff"} />
+            <span className="font-display" style={{ fontWeight: 700, fontSize: 34, lineHeight: 0.86, letterSpacing: "-.01em", color: ink }}>
+              {s.value}
+            </span>
+            <span
+              className="font-display"
+              style={{
+                fontWeight: 600,
+                fontSize: 11,
+                lineHeight: 1.1,
+                textTransform: "uppercase",
+                letterSpacing: ".12em",
+                color: ink,
+              }}
+            >
+              {s.label}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 export default function HomeHero() {
   return (
@@ -76,53 +206,17 @@ export default function HomeHero() {
             ))}
           </p>
 
-          {/* Stat card: three stats in a row under the content on mobile, flush to
-              the right viewport edge (negative margin cancels the container padding). */}
+          {/* Mobile stat tiles: flush to the right viewport edge under the buttons. */}
           <div className="mt-10 -mr-5 lg:hidden">
-            <StatCard layout="row" />
+            <HeroStatsMobile />
           </div>
         </div>
       </div>
 
-      {/* Stat card (desktop): flush to the right viewport edge, vertically
-          centered. Broken out of the max-width container so its right side meets
-          the browser edge; the section's overflow-hidden guards against scroll. */}
-      <div className="absolute right-0 top-1/2 hidden w-56 -translate-y-1/2 lg:block">
-        <StatCard layout="column" />
+      {/* Desktop stat tiles: flush right, vertically centered. */}
+      <div className="absolute right-0 top-1/2 hidden -translate-y-1/2 lg:block">
+        <HeroStatsDesktop />
       </div>
     </section>
-  );
-}
-
-/**
- * Single red card with both LEFT corners diagonally cut (clip-path) to match the
- * reference; the right side stays square because it meets the screen edge. On
- * desktop the three stats stack vertically with thin white dividers; on mobile
- * they sit in one row of three with vertical dividers.
- */
-function StatCard({ layout }: { layout: "row" | "column" }) {
-  const isRow = layout === "row";
-  const cut = isRow ? 22 : 28;
-  return (
-    <div
-      className="w-full text-white"
-      style={{
-        backgroundColor: RED,
-        clipPath: `polygon(${cut}px 0, 100% 0, 100% 100%, ${cut}px 100%, 0 calc(100% - ${cut}px), 0 ${cut}px)`,
-      }}
-    >
-      <div className={isRow ? "flex divide-x divide-white/25" : "flex flex-col divide-y divide-white/25"}>
-        {STATS.map((s) => (
-          <div key={s.label} className={isRow ? "flex-1 px-3 py-4 sm:px-4" : "px-7 py-5"}>
-            <div className="text-2xl font-black leading-none tracking-tight sm:text-3xl lg:text-4xl">
-              {s.value}
-            </div>
-            <div className="mt-1.5 text-[11px] font-semibold uppercase tracking-widest text-white/85">
-              {s.label}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
   );
 }
