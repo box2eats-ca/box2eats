@@ -1,0 +1,130 @@
+{
+  "slug": "schedule",
+  "url": "https://box2fit.com/pages/our-schedule",
+  "title": "Our Schedule – Box 2 FIt",
+  "metaDescription": "Box2Fit class schedule featuring boxing, fitness boxing, and Beast Camp programs in White Rock, Cloverdale, and Langley.",
+  "blocks": [
+    {
+      "tag": "h2",
+      "t": "BOX2FIT CLASS SCHEDULES"
+    },
+    {
+      "tag": "h3",
+      "t": "BOX2FIT - WHITEROCK"
+    },
+    {
+      "tag": "p",
+      "t": "1522 Finley Street, Unit 216 White Rock, BC"
+    },
+    {
+      "tag": "h3",
+      "t": "BOX2FIT - CLOVERDALE"
+    },
+    {
+      "tag": "p",
+      "t": "17767 64 Avenue, Unit 102, Cloverdale, BC"
+    },
+    {
+      "tag": "h3",
+      "t": "BOX2FIT - LANGLEY"
+    },
+    {
+      "tag": "p",
+      "t": "20560 Langley Bypass, Langley, BC"
+    },
+    {
+      "tag": "h3",
+      "t": "Monday"
+    },
+    {
+      "tag": "h3",
+      "t": "Tuesday"
+    },
+    {
+      "tag": "h3",
+      "t": "Wednesday"
+    },
+    {
+      "tag": "h3",
+      "t": "Thursday"
+    },
+    {
+      "tag": "h3",
+      "t": "Friday"
+    },
+    {
+      "tag": "h3",
+      "t": "Saturday"
+    },
+    {
+      "tag": "h3",
+      "t": "Sunday"
+    },
+    {
+      "tag": "h3",
+      "t": "Monday"
+    },
+    {
+      "tag": "h3",
+      "t": "Tuesday"
+    },
+    {
+      "tag": "h3",
+      "t": "Wednesday"
+    },
+    {
+      "tag": "h3",
+      "t": "Thursday"
+    },
+    {
+      "tag": "h3",
+      "t": "Friday"
+    },
+    {
+      "tag": "h3",
+      "t": "Saturday"
+    },
+    {
+      "tag": "h3",
+      "t": "Sunday"
+    },
+    {
+      "tag": "h3",
+      "t": "Monday"
+    },
+    {
+      "tag": "h3",
+      "t": "Tuesday"
+    },
+    {
+      "tag": "h3",
+      "t": "Wednesday"
+    },
+    {
+      "tag": "h3",
+      "t": "Thursday"
+    },
+    {
+      "tag": "h3",
+      "t": "Friday"
+    },
+    {
+      "tag": "h3",
+      "t": "Saturday"
+    },
+    {
+      "tag": "h3",
+      "t": "Sunday"
+    }
+  ],
+  "images": [
+    "/img/schedule/00.png",
+    "/img/schedule/01.png",
+    "/img/schedule/02.png",
+    "/img/schedule/03.png",
+    "/img/schedule/04.png"
+  ],
+  "iframes": [
+    "https://box2fit.com/web-pixels@d4a53066w2b0955a2p2349baaeme3f4b52d/custom/web-pixel-shopify-custom-pixel@0540/sandbox/legacy/pages/our-schedule"
+  ]
+}

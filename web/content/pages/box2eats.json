@@ -1,0 +1,111 @@
+{
+  "slug": "box2eats",
+  "url": "https://box2fit.com/pages/box2fit-training-programs",
+  "title": "Box2Eats | Healthy Meals for Training, Performance & Recovery – Box 2 FIt",
+  "metaDescription": "Box2Eats provides clean, convenient meals designed to fuel training, recovery, and performance. Eat better, train harder, stay consistent.",
+  "blocks": [
+    {
+      "tag": "h2",
+      "t": "BOX2EATS"
+    },
+    {
+      "tag": "h2",
+      "t": "Fuel Built to Support Your Results"
+    },
+    {
+      "tag": "p",
+      "t": "Box2Eats delivers chef-prepared, performance-focused meals designed to support active lifestyles, busy schedules, and real results. Our meals are crafted with high-quality ingredients and balanced macros to help fuel training, speed up recovery, and make healthy eating simple and consistent."
+    },
+    {
+      "tag": "p",
+      "t": "Whether your goal is building muscle, leaning out, or staying energized throughout the day, Box2Eats takes the guesswork out of nutrition. With convenient, ready-to-eat meals made to fit your routine, you can spend less time cooking and more time focused on training, work, and life."
+    },
+    {
+      "tag": "p",
+      "t": "Eat with purpose. Stay consistent. Fuel your results with Box2Eats."
+    },
+    {
+      "tag": "h2",
+      "t": "Photo gallery"
+    },
+    {
+      "tag": "li",
+      "t": "PERFORMANCE-DRIVEN NUTRITIONChef-prepared meals designed to fuel performance, support recovery, and fit seamlessly into an active lifestyle without sacrificing flavour."
+    },
+    {
+      "tag": "h3",
+      "t": "PERFORMANCE-DRIVEN NUTRITION"
+    },
+    {
+      "tag": "p",
+      "t": "Chef-prepared meals designed to fuel performance, support recovery, and fit seamlessly into an active lifestyle without sacrificing flavour."
+    },
+    {
+      "tag": "li",
+      "t": "BALANCED & MACRO-FRIENDLYThoughtfully portioned meals made with quality ingredients to support energy, strength, and consistency whether you train hard or stay on the go."
+    },
+    {
+      "tag": "h3",
+      "t": "BALANCED & MACRO-FRIENDLY"
+    },
+    {
+      "tag": "p",
+      "t": "Thoughtfully portioned meals made with quality ingredients to support energy, strength, and consistency whether you train hard or stay on the go."
+    },
+    {
+      "tag": "li",
+      "t": "CONVENIENT & RELIABLEFresh, ready-to-eat meals that save time, remove guesswork, and help you stay on track with your nutrition goals week after week."
+    },
+    {
+      "tag": "h3",
+      "t": "CONVENIENT & RELIABLE"
+    },
+    {
+      "tag": "p",
+      "t": "Fresh, ready-to-eat meals that save time, remove guesswork, and help you stay on track with your nutrition goals week after week."
+    },
+    {
+      "tag": "h3",
+      "t": "Who is Box2Eats for?"
+    },
+    {
+      "tag": "p",
+      "t": "Box2Eats is for busy individuals, athletes, and everyday professionals who want convenient, high-quality meals that support performance, recovery, and a healthy lifestyle."
+    },
+    {
+      "tag": "h3",
+      "t": "What can I expect from Box2Eats meals?"
+    },
+    {
+      "tag": "p",
+      "t": "You can expect fresh, chef-prepared meals made with quality ingredients, balanced portions, and flavours designed to keep you fuelled without the hassle of cooking or meal planning."
+    },
+    {
+      "tag": "h3",
+      "t": "Do I need to track macros or follow a specific diet?"
+    },
+    {
+      "tag": "p",
+      "t": "No. Box2Eats meals are designed to be balanced and macro-friendly, making them easy to fit into most nutrition goals without strict tracking."
+    },
+    {
+      "tag": "h3",
+      "t": "How should I store and prepare my meals?"
+    },
+    {
+      "tag": "p",
+      "t": "Meals arrive fresh and ready to eat. Simply store them in the fridge and heat when ready to enjoy. No prep, no cleanup, no guesswork."
+    }
+  ],
+  "images": [
+    "/img/box2eats/00.jpg",
+    "/img/box2eats/01.png",
+    "/img/box2eats/02.png",
+    "/img/box2eats/03.png",
+    "/img/box2eats/04.png",
+    "/img/box2eats/05.png"
+  ],
+  "iframes": [
+    "https://box2fit.com/web-pixels@d4a53066w2b0955a2p2349baaeme3f4b52d/custom/web-pixel-shopify-custom-pixel@0540/sandbox/legacy/pages/box2fit-training-programs"
+  ]
+}

@@ -3,7 +3,7 @@
 // Run: PLAYWRIGHT_BROWSERS_PATH=./.playwright-browsers node scripts/scrape-live.mjs
 import { chromium } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
-import { createWriteStream } from "node:fs";
+import { createWriteStream, existsSync } from "node:fs";
 import { pipeline } from "node:stream/promises";
 import path from "node:path";
 
@@ -102,9 +102,25 @@ const run = async () => {
   const summary = [];
 
   for (const [slug, url] of PAGES) {
+    if (process.env.RESUME && existsSync(path.join(CONTENT_ROOT, `${slug}.json`))) {
+      console.log("SKIP " + slug + " (already scraped)");
+      continue;
+    }
     try {
-      await page.goto(url, { waitUntil: "networkidle", timeout: 45000 });
-      await page.waitForTimeout(1500);
+      // Retry goto — the site throttles bursts and is sometimes slow.
+      let navigated = false;
+      for (let attempt = 1; attempt <= 3 && !navigated; attempt++) {
+        try {
+          await page.goto(url, { waitUntil: "commit", timeout: 60000 });
+          navigated = true;
+        } catch (e) {
+          if (attempt === 3) throw e;
+          await page.waitForTimeout(3000 * attempt);
+        }
+      }
+      // PageFly/Shopify render client-side; wait for content then settle.
+      await page.waitForSelector("main, h1", { timeout: 20000 }).catch(() => {});
+      await page.waitForTimeout(3500);
       // trigger lazy images / bg
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
       await page.waitForTimeout(1200);
@@ -140,6 +156,7 @@ const run = async () => {
       console.log(`FAIL ${slug}: ${e.message}`);
       summary.push(`${slug}: FAILED ${e.message}`);
     }
+    await page.waitForTimeout(1500); // be gentle between pages
   }
 
   await browser.close();
