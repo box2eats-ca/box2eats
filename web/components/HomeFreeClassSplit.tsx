@@ -14,7 +14,7 @@ const RED = "#E11D2A";
  */
 export default function HomeFreeClassSplit() {
   return (
-    <section className="bg-white">
+    <section className="bg-white" style={{ backgroundColor: "#ffffff" }}>
       <div className="lg:flex">
         {/* Left: free class panel */}
         <div
@@ -58,8 +58,11 @@ export default function HomeFreeClassSplit() {
           </div>
         </div>
 
-        {/* Right: proof panel (white) */}
-        <div className="flex flex-1 flex-col justify-center bg-white px-6 py-12 text-neutral-900 sm:px-12 sm:py-16">
+        {/* Right: proof panel (pure white, edge to edge) */}
+        <div
+          className="flex flex-1 flex-col justify-center px-6 py-12 text-neutral-900 sm:px-12 sm:py-16"
+          style={{ backgroundColor: "#ffffff" }}
+        >
           <div className="flex items-start justify-between gap-4 border-b border-neutral-200 pb-5">
             <div>
               <p
@@ -99,7 +102,7 @@ export default function HomeFreeClassSplit() {
 
           <div
             className="mt-7 flex items-center gap-3 self-start rounded-xl border border-dashed p-3.5"
-            style={{ borderColor: RED }}
+            style={{ borderColor: RED, backgroundColor: "#ffffff" }}
           >
             {BOXING_BC_LOGO && (
               // eslint-disable-next-line @next/next/no-img-element
