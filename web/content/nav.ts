@@ -2,7 +2,8 @@
 //
 // Main nav consolidated to 6 top-level items with dropdowns (user approved
 // adjusting the brief section 13 labels):
-//   Programs, Pricing, Locations, Fight Team, About, Shop.
+//   Programs, Pricing, Locations, Fight Team, About, Explore More.
+// (Shop was removed from the header and footer at the user's request.)
 //
 // Phase 2 dedicated pages are now live: Memberships (/memberships), Locations
 // (/locations + /locations/<slug>), Fight Team (/competitive-boxing), Private
@@ -17,6 +18,7 @@ export type NavLink = {
 
 export const PROGRAM_LINKS: NavLink[] = [
   { label: "All Programs", href: "/classes" },
+  { label: "Class Schedules", href: "/schedule" },
   { label: "Boxing & Fitness", href: "/fitness-boxing" },
   { label: "Technical Boxing", href: "/technical-boxing" },
   { label: "Competitive Boxing Team", href: "/competitive-boxing" },
@@ -32,33 +34,29 @@ export const LOCATION_LINKS: NavLink[] = [
   { label: "White Rock", href: "/locations/white-rock" },
   { label: "Langley Bypass", href: "/locations/langley-bypass" },
   { label: "Cloverdale", href: "/locations/cloverdale" },
-  { label: "Class Schedules", href: "/schedule" },
 ];
 
 export const ABOUT_LINKS: NavLink[] = [
   { label: "About Us", href: "/about" },
-  { label: "Punch Out Parkinson's", href: "/punch-out-parkinsons" },
   { label: "Box2Eats", href: "/box2eats" },
 ];
 
-export const SHOP_LINKS: NavLink[] = [
-  { label: "T-Shirts", href: "https://box2fit.com/collections/box-2-fit-t-shirts", external: true },
-  { label: "Long Sleeves", href: "https://box2fit.com/collections/box-2-fit-long-sleeve-tees", external: true },
-  { label: "Hoodies", href: "https://box2fit.com/collections/box-2-fit-hoodies", external: true },
-  { label: "Zip-Up Hoodies", href: "https://box2fit.com/collections/box-2-fit-zip-up-hoodies", external: true },
-  { label: "Crewneck Sweaters", href: "https://box2fit.com/collections/box-2-fit-crewneck-sweaters", external: true },
-  { label: "Gloves", href: "https://box2fit.com/collections/gloves", external: true },
-  { label: "Hand Wraps", href: "https://box2fit.com/collections/hand-wraps", external: true },
+// "Explore More" dropdown. Only Punch Out Parkinson's for now (whether Box2Eats
+// / Box 2 Fit Online also belong here is still an open question with the user).
+export const EXPLORE_LINKS: NavLink[] = [
+  { label: "Punch Out Parkinson's", href: "/punch-out-parkinsons" },
 ];
 
-// Main navigation: 6 grouped items.
+// Main navigation: 6 grouped items. "Explore More" carries href
+// /punch-out-parkinsons (its only child for now) so the top-level item itself is
+// a real, keyboard-reachable link, consistent with the other dropdown triggers.
 export const NAV: NavLink[] = [
   { label: "Programs", href: "/classes", children: PROGRAM_LINKS },
   { label: "Pricing", href: "/memberships" },
   { label: "Locations", href: "/locations", children: LOCATION_LINKS },
   { label: "Fight Team", href: "/competitive-boxing" },
   { label: "About", href: "/about", children: ABOUT_LINKS },
-  { label: "Shop", href: "https://box2fit.com/collections", external: true, children: SHOP_LINKS },
+  { label: "Explore More", href: "/punch-out-parkinsons", children: EXPLORE_LINKS },
 ];
 
 // Flat list for the footer, which lists everything rather than grouping.
@@ -71,7 +69,6 @@ export const FOOTER_LINKS: NavLink[] = [
   { label: "Private Training", href: "/private-training" },
   { label: "About Us", href: "/about" },
   { label: "Punch Out Parkinson's", href: "/punch-out-parkinsons" },
-  { label: "Shop", href: "https://box2fit.com/collections", external: true },
 ];
 
 // Secondary links for the footer.
