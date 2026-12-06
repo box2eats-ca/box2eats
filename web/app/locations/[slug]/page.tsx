@@ -45,6 +45,16 @@ export function generateStaticParams() {
   return LOCATIONS.map((l) => ({ slug: l.slug }));
 }
 
+// This route is URL-specific from the hero (above the fold) down: the title,
+// address, intro and exterior photo all depend on the slug, and only the two
+// trailing static sections are shared across gyms. Per the Next docs
+// (messages/instant-shell-url-data.md), generateStaticParams does not clear the
+// instant-navigation insight, and wrapping the URL read in <Suspense> would put
+// the hero behind an empty above-the-fold shell. The documented fix for "the
+// route needs URL data high in the tree and cannot provide a shared App Shell"
+// is to let the segment block. The pages still prerender statically.
+export const instant = false;
+
 export async function generateMetadata({
   params,
 }: {
