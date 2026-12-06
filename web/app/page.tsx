@@ -9,7 +9,7 @@ import HomeFreeClassSplit from "@/components/HomeFreeClassSplit";
 import { PROGRAMS } from "@/content/programs";
 import { SITE } from "@/content/nav";
 import { LOCATIONS } from "@/content/locations";
-import { INDIVIDUAL, FAMILY, GST_NOTE } from "@/content/pricing";
+import { INDIVIDUAL, FAMILY, GST_NOTE, money } from "@/content/pricing";
 import { FAQ } from "@/content/faq";
 import type { PageContent } from "@/content/types";
 import homeData from "@/content/pages/home.json";
@@ -33,6 +33,11 @@ const CARD_ORDER = ["/personal-training", "/she-hits", "/kids-boxing", "/fitness
 const programCards = CARD_ORDER.map((href) => PROGRAMS.find((p) => p.href === href)).filter(
   (p): p is (typeof PROGRAMS)[number] => Boolean(p),
 );
+// Per-card crop focal points: some photos frame the subject high, so the fixed
+// card height would otherwise chop a head off. Default stays centered.
+const CARD_FOCAL: Record<string, string> = {
+  "/fitness-boxing": "center 20%",
+};
 
 export default function Home() {
   return (
@@ -93,13 +98,25 @@ export default function Home() {
                 panel reaches the section top) */}
             <div className="grid gap-6 pt-10 sm:grid-cols-2 lg:col-span-2 lg:pt-20">
               {programCards.map((p) => (
-                <Link
+                // Wrapper carries the shadow as a drop-shadow filter so it
+                // follows the card's cut (top-left) shape instead of being
+                // clipped away by the Link's clip-path.
+                <div
                   key={p.href}
-                  href={p.href}
-                  className="group relative flex flex-col overflow-hidden bg-white shadow-[0_2px_16px_rgba(0,0,0,0.08)] transition hover:shadow-[0_8px_28px_rgba(0,0,0,0.16)]"
+                  className="group flex transition-[filter] duration-200 [filter:drop-shadow(0_2px_12px_rgba(0,0,0,0.10))] hover:[filter:drop-shadow(0_10px_24px_rgba(0,0,0,0.16))]"
                 >
+                  <Link
+                    href={p.href}
+                    className="relative flex flex-1 flex-col overflow-hidden bg-white"
+                    style={{ clipPath: "polygon(22px 0, 100% 0, 100% 100%, 0 100%, 0 22px)" }}
+                  >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.image} alt="" className="h-44 w-full object-cover" />
+                  <img
+                    src={p.image}
+                    alt=""
+                    className="h-44 w-full object-cover"
+                    style={{ objectPosition: CARD_FOCAL[p.href] ?? "center" }}
+                  />
                   <div className="flex flex-1 flex-col p-6">
                     <h3
                       className="text-lg font-black uppercase tracking-tight"
@@ -126,7 +143,8 @@ export default function Home() {
                     className="absolute bottom-0 right-0 h-8 w-8"
                     style={{ backgroundColor: RED, clipPath: "polygon(100% 0, 100% 100%, 0 100%)" }}
                   />
-                </Link>
+                  </Link>
+                </div>
               ))}
             </div>
           </div>
@@ -136,8 +154,8 @@ export default function Home() {
       {/* 2 + 3. Free class split: selling points, rating slot and Boxing BC badge */}
       <HomeFreeClassSplit />
 
-      {/* 5. Membership pricing + family discounts + calculator */}
-      <section id="pricing" className="scroll-mt-24 border-t border-white/10 bg-black text-white">
+      {/* 5. Membership pricing + family discounts + calculator (light) */}
+      <section id="pricing" className="scroll-mt-24 border-t border-neutral-200 bg-white text-neutral-900">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
           <div className="mb-10 max-w-3xl">
             <p className="mb-2 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
@@ -146,20 +164,20 @@ export default function Home() {
             <h2 className="text-3xl font-black uppercase tracking-tight sm:text-4xl">
               {FAMILY.headline}
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-white/70">{FAMILY.blurb}</p>
+            <p className="mt-4 text-base leading-relaxed text-neutral-600">{FAMILY.blurb}</p>
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
             {/* Individual plan */}
-            <div className="flex flex-col rounded-xl border border-white/15 bg-neutral-950 p-6 sm:p-8">
+            <div className="flex flex-col rounded-xl border border-neutral-200 bg-white p-6 shadow-[0_2px_16px_rgba(0,0,0,0.06)] sm:p-8">
               <h3 className="text-xl font-black uppercase tracking-tight">Individual membership</h3>
               <div className="mt-4 flex items-baseline gap-2">
                 <span className="text-5xl font-black tabular-nums">${INDIVIDUAL.price}</span>
-                <span className="text-white/60">/ {INDIVIDUAL.period} {INDIVIDUAL.gstLabel}</span>
+                <span className="text-neutral-500">/ {INDIVIDUAL.period} {INDIVIDUAL.gstLabel}</span>
               </div>
               <ul className="mt-6 space-y-3">
                 {INDIVIDUAL.features.map((f) => (
-                  <li key={f} className="flex items-start gap-3 text-white/85">
+                  <li key={f} className="flex items-start gap-3 text-neutral-700">
                     <span aria-hidden className="mt-0.5 text-sm font-black" style={{ color: RED }}>
                       ✓
                     </span>
@@ -179,7 +197,7 @@ export default function Home() {
                   href={SITE.membershipCheckout}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded border border-white/30 px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white/10"
+                  className="rounded border border-neutral-300 px-6 py-3 text-sm font-bold uppercase tracking-wide text-neutral-900 transition hover:bg-neutral-100"
                 >
                   Join Now
                 </a>
@@ -188,21 +206,21 @@ export default function Home() {
 
             {/* Family table + calculator */}
             <div className="space-y-6">
-              <div className="overflow-hidden rounded-xl border border-white/15">
+              <div className="overflow-hidden rounded-xl border border-neutral-200">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-white/5 text-xs uppercase tracking-wide text-white/60">
+                  <thead className="bg-neutral-100 text-xs uppercase tracking-wide text-neutral-500">
                     <tr>
                       <th className="px-4 py-3 font-semibold">Family members</th>
                       <th className="px-4 py-3 font-semibold">Monthly total</th>
                       <th className="px-4 py-3 font-semibold">Average per person</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/10">
+                  <tbody className="divide-y divide-neutral-200">
                     {FAMILY.rows.map((r) => (
                       <tr key={r.members}>
                         <td className="px-4 py-3 font-semibold tabular-nums">{r.members}</td>
-                        <td className="px-4 py-3 tabular-nums">${r.monthly}</td>
-                        <td className="px-4 py-3 tabular-nums">${r.perPerson}</td>
+                        <td className="px-4 py-3 tabular-nums">${money(r.monthly)}</td>
+                        <td className="px-4 py-3 tabular-nums">${money(r.perPerson)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -211,7 +229,7 @@ export default function Home() {
               <FamilyCalculator />
             </div>
           </div>
-          <p className="mt-6 text-xs text-white/50">{GST_NOTE}</p>
+          <p className="mt-6 text-xs text-neutral-500">{GST_NOTE}</p>
         </div>
       </section>
 

@@ -5,6 +5,18 @@
 
 export const GST_NOTE = "All prices are subject to GST.";
 
+/**
+ * Format a CAD amount for display. Whole dollars stay plain ($189), amounts
+ * with cents show exactly two decimals ($151.50, $155.67). Shared by the
+ * homepage pricing table, the /memberships table and the family calculator so
+ * money reads consistently everywhere.
+ */
+export const money = (n: number) =>
+  n.toLocaleString("en-CA", {
+    minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+    maximumFractionDigits: 2,
+  });
+
 export const INDIVIDUAL = {
   price: 189,
   period: "month",
