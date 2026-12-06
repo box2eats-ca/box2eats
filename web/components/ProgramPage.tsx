@@ -32,10 +32,12 @@ const FRAME_CHAMFER =
 // Red corner-triangle, top-right of the feature photo.
 const TRI_CLIP = "polygon(100% 0, 0 0, 100% 100%)";
 
-// The barbed-wire background plates used as the old program heroes (hash-
-// verified, not photos): one shared red graphic that sits at 00.png and 01.png
-// in each boxing program, plus the magenta she-hits plate at 00.jpg. They are
-// dropped from the feature image and the gallery so only real photos show.
+// Images kept out of the feature photo and the gallery, so only candid real
+// photos show. The barbed-wire background plates used as the old program heroes
+// (hash-verified, not photos): one shared red graphic at 00.png and 01.png in
+// each boxing program, plus the magenta she-hits plate at 00.jpg. Also the
+// she-hits promo banner at 01.jpg, a real photo but a logo/text marketing
+// composite that reads oddly in an "Inside The Class" candid gallery.
 const NON_PHOTO_IMAGES = new Set<string>([
   ...[
     "fitness-boxing",
@@ -47,6 +49,7 @@ const NON_PHOTO_IMAGES = new Set<string>([
     "punch-out-parkinsons",
   ].flatMap((p) => [`/img/${p}/00.png`, `/img/${p}/01.png`]),
   "/img/she-hits/00.jpg",
+  "/img/she-hits/01.jpg",
 ]);
 
 export function cleanTitle(t: string): string {
@@ -345,7 +348,12 @@ export default function ProgramPage({
 
       {gallery.length > 0 &&
         (programLayout ? (
-          <section className="bg-white text-black">
+          // A white Details (tail) section sits directly above the gallery only
+          // when the page has leftover logistics (currently just /she-hits). A
+          // neutral-200 hairline keeps the two white sections reading as separate.
+          <section
+            className={`bg-white text-black${expect.tail.length > 0 ? " border-t border-neutral-200" : ""}`}
+          >
             <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
               <div className="mb-10 max-w-3xl">
                 <p className="mb-3 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
