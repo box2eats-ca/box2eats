@@ -1,0 +1,152 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { LOCATIONS } from "@/content/locations";
+
+const RED = "#E11D2A";
+
+// Program options for the booking form. Matches the brief's program list and
+// stays independent of the program card data so it is easy to edit.
+const PROGRAM_OPTIONS = [
+  "Not sure yet, help me choose",
+  "Boxing & Fitness",
+  "Technical Boxing",
+  "Competitive Boxing Team",
+  "Kids Boxing",
+  "Youth Boxing",
+  "Women's Boxing (She Hits)",
+  "Beast Camp",
+  "Private Boxing Lessons",
+  "Personal Training",
+  "Punch Out Parkinson's",
+];
+
+type Status = "idle" | "sending" | "error";
+
+export default function FreeTrialForm({ compact = false }: { compact?: boolean }) {
+  const router = useRouter();
+  const [status, setStatus] = useState<Status>("idle");
+  const [error, setError] = useState("");
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form).entries());
+    setStatus("sending");
+    setError("");
+    try {
+      const res = await fetch("/api/free-trial", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.ok) {
+        setStatus("error");
+        setError(json.error || "Something went wrong. Please try again.");
+        return;
+      }
+      // Booked. Send the visitor straight to the waiver, the last step.
+      router.push("/forms#waiver");
+    } catch {
+      setStatus("error");
+      setError("Network error. Please try again or call (778) 384-6284.");
+    }
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="space-y-4 text-left" noValidate>
+      <div className={compact ? "space-y-4" : "grid gap-4 sm:grid-cols-2"}>
+        <Field name="name" label="Name" required />
+        <Field name="email" label="Email" type="email" required />
+      </div>
+      <div className={compact ? "space-y-4" : "grid gap-4 sm:grid-cols-2"}>
+        <Field name="phone" label="Phone" type="tel" required />
+        <div>
+          <label htmlFor="location" className="mb-1 block text-sm font-semibold">
+            Preferred location <span style={{ color: RED }}>*</span>
+          </label>
+          <select
+            id="location"
+            name="location"
+            required
+            defaultValue=""
+            className="w-full rounded border border-black/20 bg-white px-3 py-2 outline-none focus:border-black"
+          >
+            <option value="" disabled>
+              Choose a gym
+            </option>
+            {LOCATIONS.map((l) => (
+              <option key={l.slug} value={l.name}>
+                {l.name}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+      <div>
+        <label htmlFor="program" className="mb-1 block text-sm font-semibold">
+          Program of interest
+        </label>
+        <select
+          id="program"
+          name="program"
+          defaultValue={PROGRAM_OPTIONS[0]}
+          className="w-full rounded border border-black/20 bg-white px-3 py-2 outline-none focus:border-black"
+        >
+          {PROGRAM_OPTIONS.map((p) => (
+            <option key={p} value={p}>
+              {p}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {status === "error" && (
+        <p role="alert" className="rounded bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+          {error}
+        </p>
+      )}
+
+      <button
+        type="submit"
+        disabled={status === "sending"}
+        className="w-full rounded px-7 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:brightness-110 disabled:opacity-60"
+        style={{ backgroundColor: RED }}
+      >
+        {status === "sending" ? "Booking..." : "Book My Free Class"}
+      </button>
+      <p className="text-xs text-black/50">
+        After booking you will complete a quick waiver. Your first group class is free.
+      </p>
+    </form>
+  );
+}
+
+function Field({
+  name,
+  label,
+  type = "text",
+  required = false,
+}: {
+  name: string;
+  label: string;
+  type?: string;
+  required?: boolean;
+}) {
+  return (
+    <div>
+      <label htmlFor={name} className="mb-1 block text-sm font-semibold">
+        {label} {required && <span style={{ color: RED }}>*</span>}
+      </label>
+      <input
+        id={name}
+        name={name}
+        type={type}
+        required={required}
+        className="w-full rounded border border-black/20 px-3 py-2 outline-none focus:border-black"
+      />
+    </div>
+  );
+}

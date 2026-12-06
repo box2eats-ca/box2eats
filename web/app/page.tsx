@@ -4,8 +4,14 @@ import Section from "@/components/Section";
 import ClassCard from "@/components/ClassCard";
 import PricingCTA from "@/components/PricingCTA";
 import VideoBackground from "@/components/VideoBackground";
+import FamilyCalculator from "@/components/FamilyCalculator";
+import FaqAccordion from "@/components/FaqAccordion";
+import HomeFreeClassSplit from "@/components/HomeFreeClassSplit";
 import { PROGRAMS } from "@/content/programs";
 import { SITE } from "@/content/nav";
+import { LOCATIONS } from "@/content/locations";
+import { INDIVIDUAL, FAMILY, GST_NOTE } from "@/content/pricing";
+import { FAQ } from "@/content/faq";
 import type { PageContent } from "@/content/types";
 import homeData from "@/content/pages/home.json";
 
@@ -13,48 +19,60 @@ const home = homeData as PageContent;
 const RED = "#E11D2A";
 
 export const metadata: Metadata = {
-  title: "Box 2 Fit - Boxing & Fitness Studio in Cloverdale",
+  title: "Box 2 Fit - Boxing & Fitness Club in White Rock, Langley & Cloverdale",
   description:
-    "High-energy boxing and performance training for all levels across three locations. Classes, personal training, youth programs, Punch Out Parkinson's and on-demand workouts.",
+    "Three gyms, one membership, one community. A registered Boxing BC club with a competitive team. Boxing and fitness for all ages and levels. Your first class is free.",
 };
 
 const aboutText =
   home.blocks.find((b) => /more than a boxing gym/i.test(b.t))?.t ??
-  "Box2Fit is more than a boxing gym. It's a family-driven boxing community built on passion, discipline and hard work.";
+  "Box2Fit is more than a boxing gym. It is a family-driven boxing community built on passion, discipline and hard work.";
 
 export default function Home() {
   return (
     <>
-      <VideoBackground videoSrc="/video/hero.mp4" poster="/img/home/00.png" minH="82vh">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/box2fit-logo.png" alt="Box 2 Fit" className="mx-auto mb-6 h-14 w-auto sm:h-20" />
+      {/* 1. Main video banner + free trial button */}
+      <VideoBackground videoSrc="/video/hero.mp4" poster="/img/home/00.png" minH="86vh">
         <h1 className="text-4xl font-black uppercase leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
           Three Gyms. One Membership. One Community.
         </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-lg text-white/80">
-          High-energy boxing and performance training for all levels. Step in, put in the work, and level up.
+        <p className="mx-auto mt-5 max-w-2xl text-lg font-bold uppercase tracking-wide text-white sm:text-xl">
+          Real Boxing. Real Fitness. Real Community.
+        </p>
+        <p className="mx-auto mt-3 max-w-2xl text-base text-white/80">
+          From your first class to your first fight. All ages. All fitness levels. No experience
+          necessary.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
-          <a
-            href={SITE.membershipCheckout}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href={SITE.freeClass}
             className="rounded px-8 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:brightness-110"
             style={{ backgroundColor: RED }}
           >
-            Free Trial
-          </a>
+            Book Your Free Class
+          </Link>
           <Link
             href="/schedule"
-            className="self-center text-sm font-bold uppercase tracking-wide text-white underline underline-offset-4 hover:text-white/80"
+            className="rounded border border-white/40 px-8 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white/10"
           >
-            View Schedule
+            View Class Schedules
           </Link>
         </div>
+        <p className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm font-semibold uppercase tracking-widest text-white/70">
+          {LOCATIONS.map((l, i) => (
+            <span key={l.slug} className="flex items-center gap-3">
+              {i > 0 && <span aria-hidden className="text-white/30">|</span>}
+              {l.city}
+            </span>
+          ))}
+        </p>
       </VideoBackground>
 
-      {/* Programs - dark */}
-      <section className="bg-black text-white">
+      {/* 2 + 3. Free class split: selling points, rating slot and Boxing BC badge */}
+      <HomeFreeClassSplit />
+
+      {/* 4. Boxing programs */}
+      <section className="border-t border-white/10 bg-black text-white">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
           <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-3xl">
@@ -65,84 +83,226 @@ export default function Home() {
                 Programs For Every Level
               </h2>
               <p className="mt-4 text-base leading-relaxed text-white/70">
-                Boxing, strength and conditioning designed for all levels, goals and training styles.
+                Boxing, strength and conditioning for all levels, goals and training styles, from
+                complete beginners to competitive athletes.
               </p>
             </div>
             <Link
               href="/classes"
               className="shrink-0 rounded border-2 border-white px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white hover:text-black"
             >
-              View All Classes
+              View All Programs
             </Link>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {PROGRAMS.slice(0, 6).map((p) => (
+            {PROGRAMS.map((p) => (
               <ClassCard key={p.href} title={p.label} blurb={p.blurb} href={p.href} image={p.image} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* Three locations band */}
-      <section className="border-t border-white/10 bg-black text-white">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:grid-cols-3">
-          {[
-            ["Three Locations", "One Membership gives you access to the full Box2Fit experience across all of our gyms."],
-            ["Coach-Led Training", "Every session is led by experienced coaches who meet you at your level."],
-            ["A Real Community", "Family-driven, built on passion, discipline and hard work."],
-          ].map(([h, p]) => (
-            <div key={h}>
-              <h3 className="text-xl font-black uppercase tracking-tight" style={{ color: RED }}>
-                {h}
-              </h3>
-              <p className="mt-2 text-white/75">{p}</p>
+      {/* 5. Membership pricing + family discounts + calculator */}
+      <section id="pricing" className="scroll-mt-24 border-t border-white/10 bg-black text-white">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
+          <div className="mb-10 max-w-3xl">
+            <p className="mb-2 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
+              Simple, Transparent Pricing
+            </p>
+            <h2 className="text-3xl font-black uppercase tracking-tight sm:text-4xl">
+              {FAMILY.headline}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-white/70">{FAMILY.blurb}</p>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            {/* Individual plan */}
+            <div className="flex flex-col rounded-xl border border-white/15 bg-neutral-950 p-6 sm:p-8">
+              <h3 className="text-xl font-black uppercase tracking-tight">Individual membership</h3>
+              <div className="mt-4 flex items-baseline gap-2">
+                <span className="text-5xl font-black tabular-nums">${INDIVIDUAL.price}</span>
+                <span className="text-white/60">/ {INDIVIDUAL.period} {INDIVIDUAL.gstLabel}</span>
+              </div>
+              <ul className="mt-6 space-y-3">
+                {INDIVIDUAL.features.map((f) => (
+                  <li key={f} className="flex items-start gap-3 text-white/85">
+                    <span aria-hidden className="mt-0.5 text-sm font-black" style={{ color: RED }}>
+                      ✓
+                    </span>
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href={SITE.freeClass}
+                  className="rounded px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:brightness-110"
+                  style={{ backgroundColor: RED }}
+                >
+                  Start With A Free Class
+                </Link>
+                <a
+                  href={SITE.membershipCheckout}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded border border-white/30 px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white/10"
+                >
+                  Join Now
+                </a>
+              </div>
             </div>
-          ))}
+
+            {/* Family table + calculator */}
+            <div className="space-y-6">
+              <div className="overflow-hidden rounded-xl border border-white/15">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-white/5 text-xs uppercase tracking-wide text-white/60">
+                    <tr>
+                      <th className="px-4 py-3 font-semibold">Family members</th>
+                      <th className="px-4 py-3 font-semibold">Monthly total</th>
+                      <th className="px-4 py-3 font-semibold">Average per person</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/10">
+                    {FAMILY.rows.map((r) => (
+                      <tr key={r.members}>
+                        <td className="px-4 py-3 font-semibold tabular-nums">{r.members}</td>
+                        <td className="px-4 py-3 tabular-nums">${r.monthly}</td>
+                        <td className="px-4 py-3 tabular-nums">${r.perPerson}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <FamilyCalculator />
+            </div>
+          </div>
+          <p className="mt-6 text-xs text-white/50">{GST_NOTE}</p>
         </div>
       </section>
 
-      {/* Online + Box2Eats callouts - dark */}
-      <section className="border-t border-white/10 bg-black text-white">
+      {/*
+        6. Scrolling Google reviews and member testimonials.
+        TODO (Phase 3): render a live Google review carousel once the review
+        integration is wired. No ratings, counts or testimonials are shown until
+        real data is available (client guardrail).
+      */}
+
+      {/* 7. Competitive boxing team and Boxing BC registration */}
+      <section id="competitive" className="scroll-mt-24 border-t border-white/10 bg-neutral-950 text-white">
+        <div className="mx-auto max-w-5xl px-5 py-16 text-center sm:py-20">
+          <p className="mb-3 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
+            Registered with Boxing BC
+          </p>
+          <h2 className="text-3xl font-black uppercase tracking-tight sm:text-4xl">
+            More Than Fitness. We Are A Boxing Club.
+          </h2>
+          <p className="mx-auto mt-5 max-w-2xl text-lg text-white/80">
+            Whether you are putting on boxing gloves for the first time or preparing to step into the
+            ring, Box2Fit provides the coaching, training and environment to help you develop as a
+            boxer. We teach the sport of boxing and give athletes real opportunities to compete.
+          </p>
+          <p className="mx-auto mt-4 max-w-2xl text-sm text-white/60">
+            Members are never required to spar or compete. Boxing for fitness and recreational boxing
+            stay open to everyone. Competitive participation is subject to Boxing BC registration,
+            eligibility and coaching requirements.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <Link
+              href={SITE.freeClass}
+              className="rounded px-7 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:brightness-110"
+              style={{ backgroundColor: RED }}
+            >
+              Start Your Boxing Journey
+            </Link>
+          </div>
+          {/* TODO (Phase 2): fighter profiles, coach bios, fight photos and
+              upcoming events on a dedicated Competitive Boxing page, once the
+              client supplies real fighter and event data. */}
+        </div>
+      </section>
+
+      {/* 8. Three gym locations */}
+      <section id="locations" className="scroll-mt-24 border-t border-white/10 bg-black text-white">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
-          <h2 className="mb-8 text-3xl font-black uppercase tracking-tight sm:text-4xl">More Than The Mat</h2>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <FeatureCard
-              title="Box 2 Fit Online"
-              body="Stream boxing and fitness workouts on demand, anywhere. New sessions added regularly."
-              href="/online"
-              cta="Train Online"
-            />
-            <FeatureCard
-              title="Box2Eats"
-              body="Fresh, performance-focused meals built to support training intensity and recovery."
-              href="/box2eats"
-              cta="Explore Box2Eats"
-            />
+          <div className="mb-10 max-w-3xl">
+            <p className="mb-2 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
+              Three Gyms, One Membership
+            </p>
+            <h2 className="text-3xl font-black uppercase tracking-tight sm:text-4xl">Our Locations</h2>
+            <p className="mt-4 text-base leading-relaxed text-white/70">
+              One membership gives you access to the full Box2Fit experience across all three gyms.
+              Train wherever works for you.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {LOCATIONS.map((l) => (
+              <div key={l.slug} className="flex flex-col rounded-lg border border-white/15 bg-neutral-950 p-6">
+                <h3 className="text-xl font-black uppercase tracking-tight" style={{ color: RED }}>
+                  {l.city}
+                </h3>
+                <p className="mt-2 flex-1 text-sm text-white/75">{l.address}</p>
+                <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
+                  <a
+                    href={l.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white underline underline-offset-4 hover:text-white/70"
+                  >
+                    Directions
+                  </a>
+                  <a href={SITE.phoneHref} className="text-white underline underline-offset-4 hover:text-white/70">
+                    Call
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8">
+            <Link
+              href="/schedule"
+              className="inline-block rounded border-2 border-white px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white hover:text-black"
+            >
+              View Class Schedules
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* About */}
-      <Section dark eyebrow="About Box2Fit" title="A Boxing Family" center>
-        <p className="mx-auto max-w-2xl text-center text-lg leading-relaxed text-white/80">{aboutText}</p>
-      </Section>
+      {/* 11. Our story (short intro; full coaching team added in Phase 2) */}
+      <section id="about" className="scroll-mt-24 border-t border-white/10 bg-neutral-950 text-white">
+        <div className="mx-auto max-w-3xl px-5 py-16 text-center sm:py-20">
+          <p className="mb-3 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
+            About Box2Fit
+          </p>
+          <h2 className="text-3xl font-black uppercase tracking-tight sm:text-4xl">A Boxing Family</h2>
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white/80">{aboutText}</p>
+        </div>
+      </section>
 
-      <PricingCTA />
+      {/* 13. FAQ */}
+      <section id="faq" className="scroll-mt-24 bg-white text-black">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
+          <div className="mb-10 text-center">
+            <p className="mb-2 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
+              Good To Know
+            </p>
+            <h2 className="text-3xl font-black uppercase tracking-tight sm:text-4xl">
+              Frequently Asked Questions
+            </h2>
+          </div>
+          <FaqAccordion items={FAQ} />
+        </div>
+      </section>
+
+      {/* 14. Final free trial booking section */}
+      <PricingCTA
+        title="Your first class is free"
+        subtitle="Book in about a minute. All ages, all levels, no experience necessary."
+        primaryLabel="Book Your Free Class"
+        primaryHref={SITE.freeClass}
+        primaryExternal={false}
+      />
     </>
-  );
-}
-
-function FeatureCard({ title, body, href, cta }: { title: string; body: string; href: string; cta: string }) {
-  return (
-    <Link
-      href={href}
-      className="group rounded-lg border border-white/15 bg-neutral-950 p-8 transition hover:border-white/40"
-    >
-      <h3 className="text-2xl font-black uppercase tracking-tight">{title}</h3>
-      <p className="mt-2 text-white/70">{body}</p>
-      <span className="mt-4 inline-block text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
-        {cta} →
-      </span>
-    </Link>
   );
 }

@@ -1,6 +1,13 @@
-// Site navigation + contact info, matching the live box2fit.com mega-menu
-// structure. Internal routes use clean slugs. "Shop" links out to the existing
-// Shopify store (no store in this rebuild) - update if the store moves domains.
+// Site navigation + contact info.
+//
+// Brief section 13: keep the main nav clean. Programs, Memberships & Pricing,
+// Locations, Class Schedules, Competitive Boxing / Fight Team, Private Training,
+// About Us, Punch Out Parkinson's, Shop, plus a prominent Book Your Free Class
+// button (rendered separately in the header). Box2Eats, forms and policies live
+// in the footer.
+//
+// Some destinations are dedicated pages built in Phase 2. Until then they point
+// at the closest existing target (noted inline) so there are no dead links.
 
 export type NavLink = {
   label: string;
@@ -9,15 +16,15 @@ export type NavLink = {
   children?: NavLink[];
 };
 
-export const CLASS_LINKS: NavLink[] = [
-  { label: "All Classes", href: "/classes" },
-  { label: "Fitness Boxing", href: "/fitness-boxing" },
-  { label: "Kids Boxing", href: "/kids-boxing" },
-  { label: "Youth Program", href: "/youth-program" },
-  { label: "She Hits", href: "/she-hits" },
+export const PROGRAM_LINKS: NavLink[] = [
+  { label: "All Programs", href: "/classes" },
+  { label: "Boxing & Fitness", href: "/fitness-boxing" },
   { label: "Technical Boxing", href: "/technical-boxing" },
-  { label: "Personal Training", href: "/personal-training" },
+  { label: "Kids Boxing", href: "/kids-boxing" },
+  { label: "Youth Boxing", href: "/youth-program" },
+  { label: "She Hits (Women's Boxing)", href: "/she-hits" },
   { label: "Beast Camp", href: "/beast-camp" },
+  { label: "Personal Training", href: "/personal-training" },
 ];
 
 export const SHOP_LINKS: NavLink[] = [
@@ -30,31 +37,29 @@ export const SHOP_LINKS: NavLink[] = [
   { label: "Hand Wraps", href: "https://box2fit.com/collections/hand-wraps", external: true },
 ];
 
-export const EXPLORE_LINKS: NavLink[] = [
+// Main navigation (brief section 13).
+export const NAV: NavLink[] = [
+  { label: "Programs", href: "/classes", children: PROGRAM_LINKS },
+  { label: "Memberships & Pricing", href: "/#pricing" }, // Phase 2: /memberships
+  { label: "Locations", href: "/#locations" }, // Phase 2: /locations
+  { label: "Class Schedules", href: "/schedule" },
+  { label: "Competitive Boxing", href: "/#competitive" }, // Phase 2: /competitive-boxing
+  { label: "Private Training", href: "/personal-training" }, // Phase 2: /private-training
+  { label: "About Us", href: "/#about" }, // Phase 2: /about
   { label: "Punch Out Parkinson's", href: "/punch-out-parkinsons" },
+  { label: "Shop", href: "https://box2fit.com/collections", external: true, children: SHOP_LINKS },
+];
+
+// Secondary links for the footer (kept out of the main nav per brief section 13).
+export const SECONDARY_LINKS: NavLink[] = [
+  { label: "Box2Eats", href: "/box2eats" },
   { label: "Box 2 Fit Online", href: "/online" },
-  { label: "Our Locations", href: "/schedule" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 export const FORM_LINKS: NavLink[] = [
   { label: "Waiver Form", href: "/forms#waiver" },
   { label: "Cancellation Form", href: "/forms#cancellation" },
-];
-
-export const CONTACT_LINKS: NavLink[] = [
-  { label: "Contact Page", href: "/contact" },
-  { label: "Call (778) 384-6284", href: "tel:+17783846284", external: true },
-  { label: "Email Us", href: "mailto:box2fit@gmail.com", external: true },
-];
-
-export const NAV: NavLink[] = [
-  { label: "Our Classes", href: "/classes", children: CLASS_LINKS },
-  { label: "Schedule", href: "/schedule" },
-  { label: "Box2Eats", href: "/box2eats" },
-  { label: "Shop", href: "https://box2fit.com/collections", external: true, children: SHOP_LINKS },
-  { label: "Explore More", href: "/punch-out-parkinsons", children: EXPLORE_LINKS },
-  { label: "Contact Us", href: "/contact", children: CONTACT_LINKS },
-  { label: "Forms", href: "/forms" },
 ];
 
 export const SITE = {
@@ -63,6 +68,7 @@ export const SITE = {
   phoneHref: "tel:+17783846284",
   email: "box2fit@gmail.com",
   emailHref: "mailto:box2fit@gmail.com",
+  freeClass: "/free-class",
   social: {
     facebook: "https://www.facebook.com/box2fit",
     instagram: "https://www.instagram.com/box_2_fit/",

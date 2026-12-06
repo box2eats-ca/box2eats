@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { NAV, FORM_LINKS, SITE } from "@/content/nav";
+import { NAV, SECONDARY_LINKS, FORM_LINKS, SITE } from "@/content/nav";
 
 const RED = "#E11D2A";
 const YEAR = new Date().getFullYear();
@@ -14,11 +14,15 @@ export default function Footer() {
             Box<span style={{ color: RED }}>2</span>Fit
           </Link>
           <p className="mt-3 text-sm text-white/60">
-            Boxing, fitness &amp; community in Cloverdale.
+            Three gyms. One membership. One community. Boxing, fitness and family in White Rock,
+            Langley Bypass and Cloverdale.
+          </p>
+          <p className="mt-4 text-xs font-bold uppercase tracking-widest text-white/70">
+            Registered with Boxing BC
           </p>
         </div>
 
-        <nav aria-label="Main" className="text-sm">
+        <nav aria-label="Explore" className="text-sm">
           <h3 className="mb-3 font-bold uppercase tracking-wide">Explore</h3>
           <ul className="space-y-2 text-white/70">
             {NAV.map((n) =>
@@ -39,8 +43,18 @@ export default function Footer() {
           </ul>
         </nav>
 
-        <nav aria-label="Forms" className="text-sm">
-          <h3 className="mb-3 font-bold uppercase tracking-wide">Forms</h3>
+        <nav aria-label="More" className="text-sm">
+          <h3 className="mb-3 font-bold uppercase tracking-wide">More</h3>
+          <ul className="space-y-2 text-white/70">
+            {SECONDARY_LINKS.map((n) => (
+              <li key={n.label}>
+                <Link href={n.href} className="hover:text-white">
+                  {n.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <h3 className="mb-3 mt-6 font-bold uppercase tracking-wide">Forms &amp; Policies</h3>
           <ul className="space-y-2 text-white/70">
             {FORM_LINKS.map((n) => (
               <li key={n.label}>
@@ -66,7 +80,14 @@ export default function Footer() {
               </a>
             </li>
           </ul>
-          <div className="mt-4 flex gap-4 text-white/70">
+          <Link
+            href={SITE.freeClass}
+            className="mt-4 inline-block rounded px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition hover:brightness-110"
+            style={{ backgroundColor: RED }}
+          >
+            Book Your Free Class
+          </Link>
+          <div className="mt-5 flex gap-4 text-white/70">
             <a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-white">
               Facebook
             </a>
@@ -93,6 +114,8 @@ export default function Footer() {
           </a>
         </span>
       </div>
+      {/* Spacer so the mobile sticky CTA never hides the footer's last line. */}
+      <div className="h-16 md:hidden" aria-hidden />
     </footer>
   );
 }

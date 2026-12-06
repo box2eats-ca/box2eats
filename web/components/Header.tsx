@@ -38,7 +38,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 text-white">
-      {/* Top bar: logo + Join / mobile toggle */}
+      {/* Top bar: logo + phone + Book Your Free Class / mobile toggle */}
       <div className="border-b border-white/10 bg-black">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3">
           <Link href="/" className="flex items-center" onClick={() => setOpen(false)} aria-label="Box 2 Fit home">
@@ -46,22 +46,28 @@ export default function Header() {
             <img src="/brand/box2fit-logo.png" alt="Box 2 Fit" className="h-9 w-auto sm:h-11" />
           </Link>
 
-          <a
-            href={SITE.membershipCheckout}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden rounded px-5 py-2 text-sm font-bold uppercase tracking-wide text-white transition hover:brightness-110 lg:inline-block"
-            style={{ backgroundColor: RED }}
-          >
-            Join
-          </a>
+          <div className="hidden items-center gap-4 xl:flex">
+            <a
+              href={SITE.phoneHref}
+              className="text-sm font-semibold text-white/80 transition hover:text-white"
+            >
+              {SITE.phone}
+            </a>
+            <Link
+              href={SITE.freeClass}
+              className="rounded px-5 py-2 text-sm font-bold uppercase tracking-wide text-white transition hover:brightness-110"
+              style={{ backgroundColor: RED }}
+            >
+              Book Your Free Class
+            </Link>
+          </div>
 
           <button
             type="button"
             aria-label="Toggle menu"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded border border-white/20 lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded border border-white/20 xl:hidden"
           >
             <span className="sr-only">Menu</span>
             <div className="space-y-1.5">
@@ -73,18 +79,18 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Red navigation bar (desktop) */}
-      <nav className="hidden lg:block" style={{ backgroundColor: RED }}>
-        <div className="mx-auto flex max-w-7xl items-center justify-center gap-1 px-5">
+      {/* Red navigation bar (desktop, xl and up: 9 items need the width) */}
+      <nav className="hidden xl:block" style={{ backgroundColor: RED }}>
+        <div className="mx-auto flex max-w-7xl items-center justify-center gap-0.5 px-4">
           {NAV.map((item) => (
             <DesktopItem key={item.label} item={item} />
           ))}
         </div>
       </nav>
 
-      {/* Mobile drawer */}
+      {/* Mobile drawer (below xl) */}
       {open && (
-        <div className="border-t border-white/10 bg-black lg:hidden">
+        <div className="border-t border-white/10 bg-black xl:hidden">
           <nav className="mx-auto max-w-7xl px-5 py-3">
             {NAV.map((item) => (
               <MobileItem
@@ -99,11 +105,18 @@ export default function Header() {
               href={SITE.membershipCheckout}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 block rounded px-4 py-3 text-center text-sm font-bold uppercase tracking-wide"
-              style={{ backgroundColor: RED }}
+              className="mt-3 block rounded border border-white/30 px-4 py-3 text-center text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white/10"
             >
               Join / Membership
             </a>
+            <Link
+              href={SITE.freeClass}
+              onClick={() => setOpen(false)}
+              className="mt-3 block rounded px-4 py-3 text-center text-sm font-bold uppercase tracking-wide"
+              style={{ backgroundColor: RED }}
+            >
+              Book Your Free Class
+            </Link>
             <div className="mt-4 flex flex-col gap-1 border-t border-white/10 pt-4 text-sm text-white/70">
               <a href={SITE.phoneHref}>{SITE.phone}</a>
               <a href={SITE.emailHref}>{SITE.email}</a>
@@ -117,7 +130,7 @@ export default function Header() {
 
 function DesktopItem({ item }: { item: NavLink }) {
   const linkClass =
-    "flex items-center gap-1 px-4 py-3 text-[15px] font-semibold text-white/95 hover:text-white";
+    "flex items-center gap-1 whitespace-nowrap font-display px-2.5 py-3 text-[13px] font-semibold uppercase tracking-wide text-white/95 hover:text-white";
   if (!item.children) {
     return (
       <NavAnchor item={item} className={linkClass}>
@@ -138,7 +151,7 @@ function DesktopItem({ item }: { item: NavLink }) {
           <NavAnchor
             key={c.label}
             item={c}
-            className="block rounded px-3 py-2 text-sm text-white/80 hover:bg-white/10 hover:text-white"
+            className="block rounded px-3 py-2 font-display text-sm uppercase tracking-wide text-white/80 hover:bg-white/10 hover:text-white"
           >
             {c.label}
           </NavAnchor>
@@ -162,7 +175,7 @@ function MobileItem({
   return (
     <div className="border-b border-white/5">
       <div className="flex items-center justify-between">
-        <NavAnchor item={item} onClick={onNavigate} className="block flex-1 py-3 text-sm font-semibold uppercase tracking-wide">
+        <NavAnchor item={item} onClick={onNavigate} className="block flex-1 py-3 font-display text-sm font-semibold uppercase tracking-wide">
           {item.label}
         </NavAnchor>
         {item.children && (
@@ -173,14 +186,14 @@ function MobileItem({
             onClick={onToggle}
             className="px-3 py-3 text-white/60"
           >
-            {expanded ? "–" : "+"}
+            {expanded ? "-" : "+"}
           </button>
         )}
       </div>
       {item.children && expanded && (
         <div className="pb-2 pl-3">
           {item.children.map((c) => (
-            <NavAnchor key={c.label} item={c} onClick={onNavigate} className="block py-2 text-sm text-white/70">
+            <NavAnchor key={c.label} item={c} onClick={onNavigate} className="block py-2 font-display text-sm uppercase tracking-wide text-white/70">
               {c.label}
             </NavAnchor>
           ))}

@@ -7,6 +7,7 @@ import technical from "./pages/technical-boxing.json";
 import personal from "./pages/personal-training.json";
 import beast from "./pages/beast-camp.json";
 import pop from "./pages/punch-out-parkinsons.json";
+import { PROGRAM_CARD_IMAGES } from "./photos";
 
 export type Program = {
   label: string;
@@ -25,15 +26,9 @@ function firstPara(c: PageContent): string {
   return (p?.t ?? c.metaDescription).slice(0, 140);
 }
 
-// Custom on-brand card images (dark cinematic boxing style). Kids Boxing
-// keeps its real photo since image generators refuse images of children.
-const CARD_IMAGES: Record<string, string> = {
-  "/fitness-boxing": "/programs/fitness-boxing.webp",
-  "/youth-program": "/programs/youth-program.webp",
-  "/she-hits": "/programs/she-hits.webp",
-  "/technical-boxing": "/programs/technical-boxing.webp",
-  "/personal-training": "/programs/personal-training.webp",
-};
+// Real curated gym photos for the program cards (see content/photos.ts),
+// one per program, replacing the earlier AI-generated card images.
+const CARD_IMAGES: Record<string, string> = PROGRAM_CARD_IMAGES;
 
 function prog(label: string, href: string, c: PageContent, imgIndex = 2): Program {
   const imgs = (c as PageContent).images;
