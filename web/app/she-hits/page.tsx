@@ -11,5 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ProgramPage content={content} eyebrow="She Hits - Women's Boxing" />;
+  return (
+    <ProgramPage
+      content={content}
+      audience="Women's boxing for all levels, in a supportive and welcoming environment."
+    />
+  );
 }

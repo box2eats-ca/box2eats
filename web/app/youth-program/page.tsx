@@ -11,5 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ProgramPage content={content} eyebrow="Youth Program" />;
+  return (
+    <ProgramPage
+      content={content}
+      audience="For youth and teens developing skills, discipline and fitness through boxing."
+    />
+  );
 }

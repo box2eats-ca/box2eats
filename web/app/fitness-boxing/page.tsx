@@ -11,5 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ProgramPage content={content} eyebrow="Fitness Boxing" />;
+  return (
+    <ProgramPage
+      content={content}
+      audience="For all fitness levels and complete beginners who want a boxing-based workout. No experience necessary."
+    />
+  );
 }

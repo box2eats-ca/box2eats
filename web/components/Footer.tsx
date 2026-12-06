@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { NAV, SECONDARY_LINKS, FORM_LINKS, SITE } from "@/content/nav";
+import { FOOTER_LINKS, SECONDARY_LINKS, FORM_LINKS, SITE } from "@/content/nav";
 
 const RED = "#E11D2A";
 const YEAR = new Date().getFullYear();
@@ -25,7 +25,7 @@ export default function Footer() {
         <nav aria-label="Explore" className="text-sm">
           <h3 className="mb-3 font-bold uppercase tracking-wide">Explore</h3>
           <ul className="space-y-2 text-white/70">
-            {NAV.map((n) =>
+            {FOOTER_LINKS.map((n) =>
               n.external ? (
                 <li key={n.label}>
                   <a href={n.href} target="_blank" rel="noopener noreferrer" className="hover:text-white">

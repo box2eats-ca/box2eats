@@ -1,13 +1,16 @@
 import Hero from "@/components/Hero";
-import PricingCTA from "@/components/PricingCTA";
+import ThreeGyms from "@/components/ThreeGyms";
+import GetStarted from "@/components/GetStarted";
 import type { PageContent, ContentBlock } from "@/content/types";
 
 type ProgramPageProps = {
   content: PageContent;
-  eyebrow?: string;
+  /** Short "who it's for" line. Kept factual, no invented claims. */
+  audience?: string;
   heroImage?: string;
-  cta?: boolean;
-  /** CTA label/href for the hero (defaults to Join / schedule) */
+  /** Append the boxing "three gyms" + "get started" modules. Off for non-program
+   *  pages such as Box2Eats. */
+  appendModules?: boolean;
 };
 
 const RED = "#E11D2A";
@@ -45,9 +48,9 @@ function firstParagraph(blocks: ContentBlock[]): ContentBlock | undefined {
 
 export default function ProgramPage({
   content,
-  eyebrow,
+  audience,
   heroImage,
-  cta = true,
+  appendModules = true,
 }: ProgramPageProps) {
   const blocks = cleanBlocks(content);
   const lead = firstParagraph(blocks);
@@ -62,20 +65,29 @@ export default function ProgramPage({
         subtitle={lead?.t}
         image={hero}
         ctas={[
-          { label: "Join Now", href: "/online", external: false },
+          { label: "Book Your Free Class", href: "/free-class" },
           { label: "View Schedule", href: "/schedule" },
         ]}
         align="left"
         minH="58vh"
       />
 
+      {audience && (
+        <section className="bg-black text-white">
+          <div className="mx-auto max-w-3xl px-5 py-14 sm:py-16">
+            <p className="mb-3 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
+              Who It&rsquo;s For
+            </p>
+            <p className="text-lg leading-relaxed text-white/85">{audience}</p>
+          </div>
+        </section>
+      )}
+
       <section className="bg-white text-black">
         <div className="mx-auto max-w-3xl px-5 py-16 sm:py-20">
-          {eyebrow && (
-            <p className="mb-3 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
-              {eyebrow}
-            </p>
-          )}
+          <p className="mb-3 text-sm font-bold uppercase tracking-widest" style={{ color: RED }}>
+            What To Expect
+          </p>
           <Prose blocks={body} />
         </div>
       </section>
@@ -91,7 +103,12 @@ export default function ProgramPage({
         </section>
       )}
 
-      {cta && <PricingCTA />}
+      {appendModules && (
+        <>
+          <ThreeGyms />
+          <GetStarted />
+        </>
+      )}
     </>
   );
 }

@@ -46,7 +46,7 @@ export default function Header() {
             <img src="/brand/box2fit-logo.png" alt="Box 2 Fit" className="h-9 w-auto sm:h-11" />
           </Link>
 
-          <div className="hidden items-center gap-4 xl:flex">
+          <div className="hidden items-center gap-4 lg:flex">
             <a
               href={SITE.phoneHref}
               className="text-sm font-semibold text-white/80 transition hover:text-white"
@@ -67,7 +67,7 @@ export default function Header() {
             aria-label="Toggle menu"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded border border-white/20 xl:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded border border-white/20 lg:hidden"
           >
             <span className="sr-only">Menu</span>
             <div className="space-y-1.5">
@@ -79,18 +79,18 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Red navigation bar (desktop, xl and up: 9 items need the width) */}
-      <nav className="hidden xl:block" style={{ backgroundColor: RED }}>
-        <div className="mx-auto flex max-w-7xl items-center justify-center gap-0.5 px-4">
+      {/* Red navigation bar (desktop, lg and up: 6 grouped items fit the width) */}
+      <nav className="hidden lg:block" style={{ backgroundColor: RED }}>
+        <div className="mx-auto flex max-w-7xl items-center justify-center gap-1 px-5">
           {NAV.map((item) => (
             <DesktopItem key={item.label} item={item} />
           ))}
         </div>
       </nav>
 
-      {/* Mobile drawer (below xl) */}
+      {/* Mobile drawer (below lg) */}
       {open && (
-        <div className="border-t border-white/10 bg-black xl:hidden">
+        <div className="border-t border-white/10 bg-black lg:hidden">
           <nav className="mx-auto max-w-7xl px-5 py-3">
             {NAV.map((item) => (
               <MobileItem
@@ -130,7 +130,7 @@ export default function Header() {
 
 function DesktopItem({ item }: { item: NavLink }) {
   const linkClass =
-    "flex items-center gap-1 whitespace-nowrap font-display px-2.5 py-3 text-[13px] font-semibold uppercase tracking-wide text-white/95 hover:text-white";
+    "flex items-center gap-1 whitespace-nowrap font-display px-3.5 py-3 text-[15px] font-semibold uppercase tracking-wide text-white/95 hover:text-white";
   if (!item.children) {
     return (
       <NavAnchor item={item} className={linkClass}>

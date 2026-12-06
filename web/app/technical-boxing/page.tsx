@@ -11,5 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ProgramPage content={content} eyebrow="Technical Boxing" />;
+  return (
+    <ProgramPage
+      content={content}
+      audience="For anyone who wants to learn real boxing technique, from first-timers to boxers sharpening their skills."
+    />
+  );
 }

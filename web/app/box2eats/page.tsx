@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ProgramPage content={content} eyebrow="Box2Eats" />;
+  return <ProgramPage content={content} appendModules={false} />;
 }
