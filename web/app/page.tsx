@@ -8,7 +8,7 @@ import PricingStepper from "@/components/PricingStepper";
 import InstagramSection from "@/components/InstagramSection";
 import FaqDark from "@/components/FaqDark";
 import HomeFreeClassSplit from "@/components/HomeFreeClassSplit";
-import { PROGRAMS } from "@/content/programs";
+import { PROGRAMS, type Program } from "@/content/programs";
 import { SITE } from "@/content/nav";
 import { LOCATIONS } from "@/content/locations";
 import { FAMILY, GST_NOTE } from "@/content/pricing";
@@ -35,11 +35,73 @@ const CARD_ORDER = ["/personal-training", "/she-hits", "/kids-boxing", "/fitness
 const programCards = CARD_ORDER.map((href) => PROGRAMS.find((p) => p.href === href)).filter(
   (p): p is (typeof PROGRAMS)[number] => Boolean(p),
 );
+
+// Mobile/tablet (below lg) swipe-row order: Youth Boxing leads, then She Hits,
+// Personal Training and Fitness Boxing; Kids Boxing is kept last so nothing from
+// the desktop set disappears on mobile. Desktop keeps CARD_ORDER unchanged.
+const MOBILE_CARD_ORDER = [
+  "/youth-program",
+  "/she-hits",
+  "/personal-training",
+  "/fitness-boxing",
+  "/kids-boxing",
+];
+const mobileProgramCards = MOBILE_CARD_ORDER.map((href) =>
+  PROGRAMS.find((p) => p.href === href),
+).filter((p): p is (typeof PROGRAMS)[number] => Boolean(p));
+
 // Per-card crop focal points: some photos frame the subject high, so the fixed
 // card height would otherwise chop a head off. Default stays centered.
 const CARD_FOCAL: Record<string, string> = {
   "/fitness-boxing": "center 20%",
 };
+
+// One "Programs For Every Level" photo card (chamfered corner, image, red title,
+// Learn More). Shared by the mobile swipe row and the desktop 2x2 grid.
+function ProgramCard({ p }: { p: Program }) {
+  return (
+    // Wrapper carries the shadow as a drop-shadow filter so it follows the card's
+    // cut (top-left) shape instead of being clipped away by the Link's clip-path.
+    <div className="group flex flex-1 transition-[filter] duration-200 [filter:drop-shadow(0_2px_12px_rgba(0,0,0,0.10))] hover:[filter:drop-shadow(0_10px_24px_rgba(0,0,0,0.16))]">
+      <Link
+        href={p.href}
+        className="relative flex flex-1 flex-col overflow-hidden bg-white"
+        style={{ clipPath: "polygon(22px 0, 100% 0, 100% 100%, 0 100%, 0 22px)" }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={p.image}
+          alt=""
+          className="h-44 w-full object-cover"
+          style={{ objectPosition: CARD_FOCAL[p.href] ?? "center" }}
+        />
+        <div className="flex flex-1 flex-col p-6">
+          <h3 className="text-lg font-black uppercase tracking-tight" style={{ color: RED }}>
+            {p.label}
+          </h3>
+          <p className="mt-2 flex-1 text-sm leading-relaxed text-neutral-600 line-clamp-2">
+            {p.blurb}
+          </p>
+          <span
+            className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest"
+            style={{ color: RED }}
+          >
+            Learn More
+            <span aria-hidden className="transition-transform group-hover:translate-x-1">
+              →
+            </span>
+          </span>
+        </div>
+        {/* Red bottom-right corner accent (reference). */}
+        <span
+          aria-hidden
+          className="absolute bottom-0 right-0 h-8 w-8"
+          style={{ backgroundColor: RED, clipPath: "polygon(100% 0, 100% 100%, 0 100%)" }}
+        />
+      </Link>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
@@ -96,57 +158,24 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right: 2x2 program cards (keep their top offset; only the red
-                panel reaches the section top) */}
-            <div className="grid gap-6 pt-10 sm:grid-cols-2 lg:col-span-2 lg:pt-20">
+            {/* Right: program cards. Below lg, a one-line horizontal swipe row
+                led by Youth Boxing, with the next card peeking at the right edge
+                to signal more. From lg up, the unchanged 2x2 grid (its top offset
+                keeps only the red panel reaching the section top). */}
+            {/* Mobile/tablet (below lg): swipe row. Bleeds to the right viewport
+                edge (-mr-5) so the peek sits at the edge; the first card stays
+                aligned with the section's left padding. */}
+            <ul className="b2f-scroll-row -mr-5 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain py-3 pr-5 lg:hidden">
+              {mobileProgramCards.map((p) => (
+                <li key={p.href} className="flex shrink-0 basis-[82%] snap-start">
+                  <ProgramCard p={p} />
+                </li>
+              ))}
+            </ul>
+            {/* Desktop (lg+): unchanged 2x2 grid, same four cards and order. */}
+            <div className="hidden gap-6 lg:col-span-2 lg:grid lg:grid-cols-2 lg:pt-20">
               {programCards.map((p) => (
-                // Wrapper carries the shadow as a drop-shadow filter so it
-                // follows the card's cut (top-left) shape instead of being
-                // clipped away by the Link's clip-path.
-                <div
-                  key={p.href}
-                  className="group flex transition-[filter] duration-200 [filter:drop-shadow(0_2px_12px_rgba(0,0,0,0.10))] hover:[filter:drop-shadow(0_10px_24px_rgba(0,0,0,0.16))]"
-                >
-                  <Link
-                    href={p.href}
-                    className="relative flex flex-1 flex-col overflow-hidden bg-white"
-                    style={{ clipPath: "polygon(22px 0, 100% 0, 100% 100%, 0 100%, 0 22px)" }}
-                  >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={p.image}
-                    alt=""
-                    className="h-44 w-full object-cover"
-                    style={{ objectPosition: CARD_FOCAL[p.href] ?? "center" }}
-                  />
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3
-                      className="text-lg font-black uppercase tracking-tight"
-                      style={{ color: RED }}
-                    >
-                      {p.label}
-                    </h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-neutral-600 line-clamp-2">
-                      {p.blurb}
-                    </p>
-                    <span
-                      className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest"
-                      style={{ color: RED }}
-                    >
-                      Learn More
-                      <span aria-hidden className="transition-transform group-hover:translate-x-1">
-                        →
-                      </span>
-                    </span>
-                  </div>
-                  {/* Red bottom-right corner accent (reference). */}
-                  <span
-                    aria-hidden
-                    className="absolute bottom-0 right-0 h-8 w-8"
-                    style={{ backgroundColor: RED, clipPath: "polygon(100% 0, 100% 100%, 0 100%)" }}
-                  />
-                  </Link>
-                </div>
+                <ProgramCard key={p.href} p={p} />
               ))}
             </div>
           </div>

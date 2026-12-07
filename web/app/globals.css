@@ -169,3 +169,53 @@ html {
     animation: none;
   }
 }
+
+/* Homepage hero mobile stat tiles: anchored to the hero's bottom edge, they
+   rise UP out of the section bottom (translateY only, no X movement) and fade
+   in, staggered left to right, when the row scrolls into view. Progressive
+   enhancement, driven by components/HeroStatsMobile.tsx: with no JS the tiles
+   stay visible; `b2f-stats-armed` pushes them below the edge (clipped by the
+   hero's overflow-hidden) only once JS runs, then `b2f-stats-in` plays the
+   stagger. Honours reduced motion (tiles just appear, no movement). The row is
+   lg:hidden so no desktop guard is needed. */
+@keyframes b2f-stat-rise {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.b2f-stats-armed .b2f-stat-tile {
+  opacity: 0;
+  transform: translateY(100%);
+}
+.b2f-stats-in .b2f-stat-tile {
+  animation: b2f-stat-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.b2f-stats-in .b2f-stat-tile:nth-child(2) {
+  animation-delay: 0.08s;
+}
+.b2f-stats-in .b2f-stat-tile:nth-child(3) {
+  animation-delay: 0.16s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .b2f-stats-armed .b2f-stat-tile,
+  .b2f-stats-in .b2f-stat-tile {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+/* Horizontal swipe row (homepage mobile program cards): hide the scrollbar and
+   keep iOS momentum scrolling. The snap behaviour and layout are set in markup. */
+.b2f-scroll-row {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox */
+}
+.b2f-scroll-row::-webkit-scrollbar {
+  display: none; /* WebKit/Blink */
+}
