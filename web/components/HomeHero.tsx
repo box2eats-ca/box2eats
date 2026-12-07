@@ -64,9 +64,13 @@ export default function HomeHero() {
         muted
         loop
         playsInline
-        poster="/img/home/00.png"
+        preload="metadata"
+        poster="/img/home/hero-poster.webp"
       >
-        <source src="/video/hero.mp4" />
+        {/* hero-m.mp4: hero.mp4 re-encoded silent (-an), CRF 26, faststart,
+            about 2.8 MB vs 4.9 MB. Poster is the 4096px 00.png as a 1280px webp
+            (66 KB vs 3.9 MB). */}
+        <source src="/video/hero-m.mp4" type="video/mp4" />
       </video>
       {/* Left to right: dark behind the text, video showing through on the right. */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/80 to-black/25" />

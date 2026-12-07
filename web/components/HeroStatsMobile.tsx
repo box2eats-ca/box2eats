@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { STATS, Icon, CLIP, INK, RED } from "./heroStats";
+import { STATS, Icon, INK, RED } from "./heroStats";
+
+const TOP_CUT_CLIP = (cut: number) =>
+  `polygon(${cut}px 0, calc(100% - ${cut}px) 0, 100% ${cut}px, 100% 100%, 0 100%, 0 ${cut}px)`;
 
 /** Mobile: a row of three equal chamfered cells (red / white / red) anchored to
  *  the hero's bottom edge. They rise up out of the section bottom and fade in,
- *  staggered left to right, when the row scrolls into view (vertical only, no X
+ *  staggered left to right, right after load (vertical only, no X
  *  movement). Progressive enhancement: with no JS the tiles stay visible;
  *  `b2f-stats-armed` hides them (below the edge) only once JS is running, then
  *  `b2f-stats-in` plays the stagger. The keyframe, stagger delays and
@@ -27,17 +30,11 @@ export default function HeroStatsMobile() {
       return;
     }
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          play();
-          io.disconnect();
-        }
-      },
-      { threshold: 0.3 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
+    // Play straight away on load (next frame, so the armed state paints first)
+    // rather than waiting for a scroll-into-view: the row sits in the first
+    // screen on phones, and waiting made the tiles feel slow to appear.
+    const raf = requestAnimationFrame(() => requestAnimationFrame(play));
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   return (
@@ -58,7 +55,9 @@ export default function HeroStatsMobile() {
               gap: 8,
               padding: "12px 14px",
               background: white ? "#ffffff" : RED,
-              clipPath: CLIP(14),
+              // Mobile: top-left and top-right corners cut, straight bottom so
+              // the tiles sit flush on the hero's bottom edge.
+              clipPath: TOP_CUT_CLIP(14),
             }}
           >
             <Icon name={s.icon} size={24} stroke={white ? RED : "#fff"} />

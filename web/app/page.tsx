@@ -62,19 +62,28 @@ function ProgramCard({ p }: { p: Program }) {
   return (
     // Wrapper carries the shadow as a drop-shadow filter so it follows the card's
     // cut (top-left) shape instead of being clipped away by the Link's clip-path.
-    <div className="group flex flex-1 transition-[filter] duration-200 [filter:drop-shadow(0_2px_12px_rgba(0,0,0,0.10))] hover:[filter:drop-shadow(0_10px_24px_rgba(0,0,0,0.16))]">
+    // The drop-shadow filter is lg+ only: inside the mobile swipe row iOS Safari
+    // repaints filtered cards slowly, leaving them blank while swiping.
+    <div className="group flex flex-1 lg:transition-[filter] lg:duration-200 lg:[filter:drop-shadow(0_2px_12px_rgba(0,0,0,0.10))] lg:hover:[filter:drop-shadow(0_10px_24px_rgba(0,0,0,0.16))]">
       <Link
         href={p.href}
-        className="relative flex flex-1 flex-col overflow-hidden bg-white"
+        className="relative flex flex-1 flex-col overflow-hidden bg-white ring-1 ring-black/5 lg:ring-0"
         style={{ clipPath: "polygon(22px 0, 100% 0, 100% 100%, 0 100%, 0 22px)" }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={p.image}
-          alt=""
-          className="h-44 w-full object-cover"
-          style={{ objectPosition: CARD_FOCAL[p.href] ?? "center" }}
-        />
+        {/* next/image serves a phone-sized, lazy-loaded copy instead of the full
+            original; the hidden desktop grid's copies are never fetched on mobile. */}
+        <div className="relative h-44 w-full bg-neutral-200">
+          {p.image && (
+            <Image
+              src={p.image}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 30vw, 82vw"
+              className="object-cover"
+              style={{ objectPosition: CARD_FOCAL[p.href] ?? "center" }}
+            />
+          )}
+        </div>
         <div className="flex flex-1 flex-col p-6">
           <h3 className="text-lg font-black uppercase tracking-tight" style={{ color: RED }}>
             {p.label}
