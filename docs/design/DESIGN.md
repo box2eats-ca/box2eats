@@ -132,7 +132,7 @@ Dark, athletic, high-contrast, confident but welcoming. "One hard red shape at a
 Box2Fit Red `#E11D2A` (only accent) · Black `#000000` / `#0A0A0A` ground · White `#FFFFFF` · near-black text `#171717` on light.
 
 ### Brand assets
-Logo `/brand/box2fit-logo.png`. Hero video `/video/hero.mp4` (poster `/img/home/00.png`, the red-on-black barbed-wire graphic). Real photos under `web/public/programs`, `web/public/photos`, `web/public/img`; manifest `web/content/photos.ts`. Footer states "Registered with Boxing BC"; the Boxing BC logo is pending brand-usage approval, so treat it as a placeholder until supplied.
+Logo `/brand/box2fit-logo.png`. Hero video `/video/hero.mp4` (poster `/img/home/00.png`, the red-on-black barbed-wire graphic). Real photos under `web/public/programs`, `web/public/photos`, `web/public/img`; manifest `web/content/photos.ts`. Footer states "Registered with Boxing BC"; use of the Boxing BC logo (`/brand/boxingbc-logo-white.png`) was confirmed as permitted on 2026-12-06.
 
 ### Hard rules (repeat for every page and every design option)
 - Black / white / red `#E11D2A` only. One accent. No decorative gradients.
