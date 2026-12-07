@@ -5,12 +5,14 @@ import PricingCTA from "@/components/PricingCTA";
 import { cleanTitle } from "@/components/ProgramPage";
 import type { PageContent } from "@/content/types";
 import data from "@/content/pages/schedule.json";
+import ScheduleTabs from "@/components/ScheduleTabs";
+import { SCHEDULE } from "@/content/schedule";
 
 const content = data as PageContent;
 
 // Pull the three locations (name + address) out of the scraped blocks so the
-// schedule page carries accessible, text-based location info - the class times
-// themselves live inside the timetable images (as on the original site).
+// schedule page carries accessible, text-based location info. The weekly class
+// times come from content/schedule.ts (carried over from the old site).
 const LOCATIONS = (() => {
   // Photos: content.images[0] and the last are decorative barbed-wire graphics;
   // the middle ones are the three gym building exteriors, in location order.
@@ -70,13 +72,7 @@ export default function SchedulePage() {
       )}
 
       <Section dark center title="Class Times">
-        <p className="mx-auto max-w-2xl text-center text-lg text-white/80">
-          For the current weekly class schedule at each location, call{" "}
-          <a href="tel:+17783846284" className="font-semibold underline">
-            (778) 384-6284
-          </a>{" "}
-          or drop in - our team will help you find a class that fits your week.
-        </p>
+        <ScheduleTabs locations={SCHEDULE} />
       </Section>
       <PricingCTA
         title="See a class you like?"
