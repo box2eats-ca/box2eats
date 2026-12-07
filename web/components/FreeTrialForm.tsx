@@ -41,6 +41,12 @@ export default function FreeTrialForm({
   const fieldCls = dark
     ? "w-full rounded border border-white/25 bg-white/[0.06] px-3 py-2 text-base text-white outline-none transition [color-scheme:dark] placeholder:text-white/40 focus:border-white focus-visible:ring-2 focus-visible:ring-white/60"
     : "w-full rounded border border-black/20 bg-white px-3 py-2 text-base text-neutral-900 outline-none focus:border-black focus-visible:ring-2 focus-visible:ring-black/50";
+  // Gender radio pills: checked state is brand red on either surface.
+  const pillCls = `flex cursor-pointer items-center justify-center rounded border px-3 py-2 text-sm font-semibold transition focus-within:ring-2 has-[:checked]:border-[#E11D2A] has-[:checked]:bg-[#E11D2A] has-[:checked]:text-white ${
+    dark
+      ? "border-white/25 text-white/80 hover:border-white/50 focus-within:ring-white/60"
+      : "border-black/20 text-neutral-700 hover:border-black/40 focus-within:ring-black/40"
+  }`;
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -104,6 +110,17 @@ export default function FreeTrialForm({
           ))}
         </select>
       </div>
+      <fieldset>
+        <legend className={labelCls}>Gender</legend>
+        <div className="grid grid-cols-2 gap-3">
+          {["Male", "Female"].map((g) => (
+            <label key={g} className={pillCls}>
+              <input type="radio" name="gender" value={g} className="sr-only" />
+              {g}
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
       {status === "error" && (
         <p role="alert" className="rounded bg-red-50 px-4 py-3 text-sm font-medium text-red-700">

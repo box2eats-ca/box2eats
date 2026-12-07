@@ -9,7 +9,7 @@
 // To route into GoHighLevel instead: POST the payload to GHL_WEBHOOK_URL.
 // To route into the client's JotForm account: set JOTFORM_CONTACT_FORM_ID.
 
-import { submitToJotform, CONTACT_FIELD_MAP } from "@/lib/jotform";
+import { submitToJotform, buildContactBody } from "@/lib/jotform";
 
 type ContactPayload = {
   name?: string;
@@ -58,7 +58,7 @@ ${body.message}`;
     // Fires the form's own notification emails. Throws on failure so we fail
     // closed rather than fall through to another provider.
     if (process.env.JOTFORM_CONTACT_FORM_ID) {
-      await submitToJotform(process.env.JOTFORM_CONTACT_FORM_ID, CONTACT_FIELD_MAP, body);
+      await submitToJotform(process.env.JOTFORM_CONTACT_FORM_ID, buildContactBody(body));
       return Response.json({ ok: true });
     }
 

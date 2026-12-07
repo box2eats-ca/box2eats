@@ -10,12 +10,13 @@
 // is the client's JotForm account (set JOTFORM_FREE_TRIAL_FORM_ID), tried ahead
 // of GHL and Resend.
 
-import { submitToJotform, FREE_TRIAL_FIELD_MAP } from "@/lib/jotform";
+import { submitToJotform, buildFreeTrialBody } from "@/lib/jotform";
 
 type FreeTrialPayload = {
   name?: string;
   email?: string;
   phone?: string;
+  gender?: string;
   location?: string;
   program?: string;
 };
@@ -57,6 +58,7 @@ export async function POST(req: Request) {
 Name: ${body.name}
 Email: ${body.email}
 Phone: ${body.phone}
+Gender: ${body.gender || "-"}
 Preferred location: ${body.location}
 Program of interest: ${body.program || "Not sure yet"}`;
 
@@ -65,7 +67,7 @@ Program of interest: ${body.program || "Not sure yet"}`;
     // Fires the form's own notification emails. Throws on failure so we fail
     // closed rather than fall through to another provider.
     if (process.env.JOTFORM_FREE_TRIAL_FORM_ID) {
-      await submitToJotform(process.env.JOTFORM_FREE_TRIAL_FORM_ID, FREE_TRIAL_FIELD_MAP, body);
+      await submitToJotform(process.env.JOTFORM_FREE_TRIAL_FORM_ID, buildFreeTrialBody(body));
       return Response.json({ ok: true });
     }
 
