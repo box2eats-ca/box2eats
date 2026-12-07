@@ -135,7 +135,7 @@ export default function HomeFreeClassSplit() {
           <div
             aria-hidden
             className="absolute inset-y-0 left-1/2 w-[130px] -translate-x-1/2 sm:w-[170px]"
-            style={{ backgroundColor: RED, clipPath: STRIP_CUT }}
+            style={{ backgroundColor: RED }} /* mobile: square top-left corner (desktop strip keeps STRIP_CUT) */
           />
           <div className="absolute inset-0 flex items-start justify-center">
             <Image
