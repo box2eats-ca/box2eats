@@ -232,11 +232,14 @@ export default function Home() {
               Train wherever works for you.
             </p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-3">
+          {/* Below sm: a one-line swipe row (same pattern as the program cards),
+              bleeding to the right edge so the next gym peeks in. sm+: the
+              unchanged 3-column grid. */}
+          <ul className="b2f-scroll-row -mr-5 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pr-5 sm:mr-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:pr-0">
             {LOCATIONS.map((l) => (
-              <div
+              <li
                 key={l.slug}
-                className="flex flex-col overflow-hidden rounded-lg border border-white/15 bg-neutral-950 text-center"
+                className="flex shrink-0 basis-[82%] snap-start flex-col overflow-hidden rounded-lg border border-white/15 bg-neutral-950 text-center sm:basis-auto"
               >
                 {/* Placeholder Street View exterior (see content/locations.ts) */}
                 <div className="relative aspect-[5/4] w-full bg-neutral-900">
@@ -244,7 +247,7 @@ export default function Home() {
                     src={l.exterior}
                     alt={`${l.name} exterior`}
                     fill
-                    sizes="(min-width: 640px) 33vw, 100vw"
+                    sizes="(min-width: 640px) 33vw, 82vw"
                     className="object-cover"
                   />
                 </div>
@@ -267,9 +270,9 @@ export default function Home() {
                     </a>
                   </div>
                 </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
           <div className="mt-8 text-center">
             <Link
               href="/schedule"
