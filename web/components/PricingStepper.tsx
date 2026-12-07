@@ -20,7 +20,9 @@ const CARD_CUT = "polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 1
  * component; the surrounding section stays server-rendered.
  */
 export default function PricingStepper() {
-  const [count, setCount] = useState(2);
+  const [count, setCount] = useState(1);
+  // Savings only make sense for 2+ members; at 1 they read "$0".
+  const family = count > 1;
   const { monthly, perPerson, annualSaving } = familyMonthly(count);
 
   return (
@@ -81,18 +83,22 @@ export default function PricingStepper() {
                 </span>
                 <span className="mt-1.5 block text-xs uppercase tracking-wide text-white/60">Average per person</span>
               </div>
-              <div className="flex-1 border-l border-white/15 py-4 pl-5 max-[420px]:border-l-0 max-[420px]:border-t max-[420px]:pl-0 max-[420px]:pt-4">
-                <span className="block font-display text-[22px] font-semibold leading-none tabular-nums sm:text-[28px]" style={{ color: RED }}>
-                  ${money(annualSaving)}
-                </span>
-                <span className="mt-1.5 block text-xs uppercase tracking-wide text-white/60">Saved per year</span>
-              </div>
+              {family && (
+                <div className="flex-1 border-l border-white/15 py-4 pl-5 max-[420px]:border-l-0 max-[420px]:border-t max-[420px]:pl-0 max-[420px]:pt-4">
+                  <span className="block font-display text-[22px] font-semibold leading-none tabular-nums sm:text-[28px]" style={{ color: RED }}>
+                    ${money(annualSaving)}
+                  </span>
+                  <span className="mt-1.5 block text-xs uppercase tracking-wide text-white/60">Saved per year</span>
+                </div>
+              )}
             </div>
           </div>
 
-          <p className="text-[13px] leading-relaxed text-white/70">
-            First membership is $189 per month. Save $50 per month on every additional eligible family membership.
-          </p>
+          {family && (
+            <p className="text-[13px] leading-relaxed text-white/70">
+              First membership is $189 per month. Save $50 per month on every additional eligible family membership.
+            </p>
+          )}
         </div>
 
         {/* Right: inclusions + actions */}
