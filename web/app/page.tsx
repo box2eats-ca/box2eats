@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import GoogleReviews from "@/components/GoogleReviews";
 import Section from "@/components/Section";
 import PricingCTA from "@/components/PricingCTA";
 import HomeHero from "@/components/HomeHero";
@@ -212,12 +213,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/*
-        6. Scrolling Google reviews and member testimonials.
-        TODO (Phase 3): render a live Google review carousel once the review
-        integration is wired. No ratings, counts or testimonials are shown until
-        real data is available (client guardrail).
-      */}
+      {/* 6. Google reviews: real, hand-picked reviews (content/reviews.ts). */}
+      <GoogleReviews />
 
       {/* 7. Competitive boxing team and Boxing BC registration */}
       {/* Three gym locations (sits directly above the Fight Team section) */}
