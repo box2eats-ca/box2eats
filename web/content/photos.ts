@@ -74,7 +74,9 @@ export const PROGRAM_CARD_IMAGES = {
   "/technical-boxing": "/programs/technical-boxing.webp",
   "/she-hits": "/programs/she-hits.webp",
   "/youth-program": "/programs/youth-program.webp",
-  "/personal-training": "/programs/personal-training.webp",
+  // Coach on the pads one-on-one with a client (user asked to replace the old
+  // resistance-band photo, 2026-12-06).
+  "/personal-training": "/photos/programs/technical-boxing-partner-drill.webp",
   "/kids-boxing": "/programs/kids-boxing.webp",
   "/beast-camp": "/programs/beast-camp.webp",
   "/punch-out-parkinsons": "/programs/punch-out-parkinsons.webp",

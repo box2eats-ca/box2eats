@@ -54,6 +54,7 @@ const mobileProgramCards = MOBILE_CARD_ORDER.map((href) =>
 // card height would otherwise chop a head off. Default stays centered.
 const CARD_FOCAL: Record<string, string> = {
   "/fitness-boxing": "center 20%",
+  "/personal-training": "center 35%",
 };
 
 // One "Programs For Every Level" photo card (chamfered corner, image, red title,

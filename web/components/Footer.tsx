@@ -10,8 +10,10 @@ export default function Footer() {
       <div className="h-1 w-full" style={{ backgroundColor: RED }} />
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Link href="/" className="text-2xl font-black uppercase tracking-tight">
-            Box<span style={{ color: RED }}>2</span>Fit
+          <Link href="/" className="inline-block" aria-label="Box 2 Fit home">
+            {/* Same brand logo as the header (170x49 source, so kept at header size). */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/box2fit-logo.png" alt="Box 2 Fit" width={170} height={49} className="h-11 w-auto" />
           </Link>
           <p className="mt-3 text-sm text-white/60">
             Three gyms. One membership. One community. Boxing, fitness and family in White Rock,
