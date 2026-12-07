@@ -27,8 +27,8 @@ function week(weekday: ScheduleClass[], saturday: ScheduleClass[]): ScheduleDay[
 const c = (time: string, name: string): ScheduleClass => ({ time, name });
 
 // White Rock: Kids Boxing at 4:00 PM runs Monday, Wednesday and Friday only.
+// The 6:00 AM weekday Beast Camp was removed at the gym's request (2026-12-07).
 const whiteRockWeekday = (kids: boolean): ScheduleClass[] => [
-  c("6:00 AM", "Beast Camp (1-hour class)"),
   c("11:00 AM", "Punch Out Parkinson's"),
   ...(kids ? [c("4:00 PM", "Kids Boxing")] : []),
   c("5:00 PM", "Fitness Boxing"),
