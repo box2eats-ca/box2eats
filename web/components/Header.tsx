@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useCallback, useRef, useState } from "react";
-import { NAV, SITE, type NavLink } from "@/content/nav";
+import { NAV, SITE, FORM_LINKS, type NavLink } from "@/content/nav";
 import {
   PROGRAMS_MENU,
   LOCATIONS_MENU,
@@ -175,6 +175,26 @@ export default function Header() {
                 onToggle={() => setExpanded((e) => (e === item.label ? null : item.label))}
                 onNavigate={() => setOpen(false)}
               />
+            ))}
+            {/* Quick links the gym asked for in the mobile menu. Form links are
+                plain anchors so a same-page hash change still switches the
+                /forms tab (FormsTabs listens for hashchange). */}
+            <Link
+              href="/schedule"
+              onClick={() => setOpen(false)}
+              className="block border-b border-white/5 py-3 font-display text-sm font-semibold uppercase tracking-wide"
+            >
+              Class Schedule
+            </Link>
+            {FORM_LINKS.map((f) => (
+              <a
+                key={f.href}
+                href={f.href}
+                onClick={() => setOpen(false)}
+                className="block border-b border-white/5 py-3 font-display text-sm font-semibold uppercase tracking-wide"
+              >
+                {f.label}
+              </a>
             ))}
             <Link
               href={SITE.freeClass}
