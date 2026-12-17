@@ -70,6 +70,15 @@ export default function Footer() {
 
         <div className="text-sm">
           <h3 className="mb-3 font-bold uppercase tracking-wide">Contact</h3>
+          {/* Registered company address, as on the gym's BC annual report. */}
+          <address className="mb-3 not-italic leading-relaxed text-white/70">
+            <span className="block font-semibold text-white/85">{SITE.company.name}</span>
+            {SITE.company.address.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+          </address>
           <ul className="space-y-2 text-white/70">
             <li>
               <a href={SITE.phoneHref} className="hover:text-white">

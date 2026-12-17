@@ -87,6 +87,11 @@ export const SITE = {
   phoneHref: "tel:+17783846284",
   email: "box2fit@gmail.com",
   emailHref: "mailto:box2fit@gmail.com",
+  // Registered company address (BC annual report), shown in the footer.
+  company: {
+    name: "Box2Fit Wellness Centre Ltd.",
+    address: ["2220 - 164A Street", "Surrey, BC V3S 0L8", "Canada"],
+  },
   freeClass: "/free-class",
   social: {
     facebook: "https://www.facebook.com/box2fit",
