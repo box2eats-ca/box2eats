@@ -28,6 +28,7 @@ const c = (time: string, name: string): ScheduleClass => ({ time, name });
 
 // White Rock: Kids Boxing at 4:00 PM runs Monday, Wednesday and Friday only.
 // The 6:00 AM weekday Beast Camp was removed at the gym's request (2026-12-07).
+// Weekday 9:00 AM She Hits runs at Cloverdale, not Langley (gym request, 2026-12-28).
 const whiteRockWeekday = (kids: boolean): ScheduleClass[] => [
   c("11:00 AM", "Punch Out Parkinson's"),
   ...(kids ? [c("4:00 PM", "Kids Boxing")] : []),
@@ -57,7 +58,6 @@ export const SCHEDULE: LocationSchedule[] = [
     address: "20560 Langley Bypass, Langley, BC",
     days: week(
       [
-        c("9:00 AM", "She Hits"),
         c("9:00 AM", "Fitness Boxing"),
         c("11:00 AM", "Punch Out Parkinson's"),
         c("4:00 PM", "Kids Boxing"),
@@ -75,6 +75,7 @@ export const SCHEDULE: LocationSchedule[] = [
     days: week(
       [
         c("6:00 AM", "Beast Camp"),
+        c("9:00 AM", "She Hits"),
         c("5:00 PM", "Kids Boxing (Ages 6-11)"),
         c("6:00 PM", "Youth Fitness & Confidence"),
         c("7:00 PM", "Beast Camp"),
