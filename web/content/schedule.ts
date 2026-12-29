@@ -28,7 +28,8 @@ const c = (time: string, name: string): ScheduleClass => ({ time, name });
 
 // White Rock: Kids Boxing at 4:00 PM runs Monday, Wednesday and Friday only.
 // The 6:00 AM weekday Beast Camp was removed at the gym's request (2026-12-07).
-// Weekday 9:00 AM She Hits runs at Cloverdale, not Langley (gym request, 2026-12-28).
+// She Hits runs ONLY at Cloverdale, 9:00 AM Monday to Friday. No Langley, no
+// Saturday classes at any gym (gym request, 2026-12-28).
 const whiteRockWeekday = (kids: boolean): ScheduleClass[] => [
   c("11:00 AM", "Punch Out Parkinson's"),
   ...(kids ? [c("4:00 PM", "Kids Boxing")] : []),
@@ -48,7 +49,7 @@ export const SCHEDULE: LocationSchedule[] = [
       { day: "Wednesday", classes: whiteRockWeekday(true) },
       { day: "Thursday", classes: whiteRockWeekday(false) },
       { day: "Friday", classes: whiteRockWeekday(true) },
-      { day: "Saturday", classes: [c("9:00 AM", "She Hits"), c("10:00 AM", "Beast Camp")] },
+      { day: "Saturday", classes: [c("10:00 AM", "Beast Camp")] },
       { day: "Sunday", classes: [] },
     ],
   },
@@ -80,7 +81,7 @@ export const SCHEDULE: LocationSchedule[] = [
         c("6:00 PM", "Youth Fitness & Confidence"),
         c("7:00 PM", "Beast Camp"),
       ],
-      [c("8:00 AM", "Beast Camp"), c("9:00 AM", "She Hits")],
+      [c("8:00 AM", "Beast Camp")],
     ),
   },
 ];
